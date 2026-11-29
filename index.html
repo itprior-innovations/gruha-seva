@@ -62,12 +62,13 @@
   /* hero slides */
   .hero{position:relative;overflow:hidden;border-radius:20px;margin-bottom:14px;box-shadow:0 4px 16px #7c3aed2e}
   .hero .slides{display:flex;transition:transform .45s ease}
-  .hero .slide{flex:0 0 100%;display:flex;align-items:center;gap:14px;padding:20px 18px 26px;color:#fff;cursor:pointer;min-height:158px}
-  .hero .slide.s-clean{background:linear-gradient(135deg,#6d28d9,#8b5cf6)}
-  .hero .slide.s-cook{background:linear-gradient(135deg,#7c3aed,#a855f7)}
-  .hero .slide.s-baby{background:linear-gradient(135deg,#9333ea,#c084fc)}
-  .hero .slide.s-elder{background:linear-gradient(135deg,#5b21b6,#7c3aed)}
-  .hero .hicon{flex:0 0 80px;height:80px;border-radius:22px;background:#fff;display:grid;place-items:center;color:var(--accent);box-shadow:0 3px 10px #0002}
+  .hero .slide{flex:0 0 100%;display:flex;align-items:center;padding:22px 20px 28px;color:#fff;cursor:pointer;min-height:170px;background-size:cover;background-position:center}
+  .hero .slide.s-clean{background-image:linear-gradient(100deg,rgba(76,29,149,.94) 30%,rgba(76,29,149,.55) 62%,rgba(76,29,149,.12)),url(photos/clean.jpg)}
+  .hero .slide.s-cook{background-image:linear-gradient(100deg,rgba(76,29,149,.94) 30%,rgba(76,29,149,.55) 62%,rgba(76,29,149,.12)),url(photos/cook.jpg)}
+  .hero .slide.s-baby{background-image:linear-gradient(100deg,rgba(76,29,149,.94) 30%,rgba(76,29,149,.55) 62%,rgba(76,29,149,.12)),url(photos/baby.jpg)}
+  .hero .slide.s-elder{background-image:linear-gradient(100deg,rgba(76,29,149,.94) 30%,rgba(76,29,149,.55) 62%,rgba(76,29,149,.12)),url(photos/elder.jpg)}
+  .hero .hkicker,.hero h2,.hero p{text-shadow:0 1px 5px #0008}
+  .avimg{flex:0 0 54px;width:54px;height:54px;border-radius:16px;object-fit:cover;background:var(--accent-soft)}
   .hero .htxt{flex:1;min-width:0}
   .hero .hkicker{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;opacity:.85;margin-bottom:3px}
   .hero h2{font-size:18px;line-height:1.25;margin-bottom:4px;max-width:100%}
@@ -252,7 +253,6 @@
   <div class="hero" id="hero">
     <div class="slides" id="heroSlides">
       <div class="slide s-clean" onclick="pickService('clean')">
-        <div class="hicon"><svg class="icn" width="44" height="44"><use href="#i-broom"/></svg></div>
         <div class="htxt">
           <div class="hkicker" data-en="GruhaSeva · Vizag" data-te="గృహసేవ · విశాఖ">GruhaSeva · Vizag</div>
           <h2 data-en="A clean home, every day" data-te="ప్రతిరోజూ శుభ్రమైన ఇల్లు">A clean home, every day</h2>
@@ -261,7 +261,6 @@
         </div>
       </div>
       <div class="slide s-cook" onclick="pickService('cook')">
-        <div class="hicon"><svg class="icn" width="44" height="44"><use href="#i-cook"/></svg></div>
         <div class="htxt">
           <div class="hkicker" data-en="GruhaSeva · Vizag" data-te="గృహసేవ · విశాఖ">GruhaSeva · Vizag</div>
           <h2 data-en="Home-style cooks" data-te="ఇంటి రుచులతో వంటవాళ్ళు">Home-style cooks</h2>
@@ -270,7 +269,6 @@
         </div>
       </div>
       <div class="slide s-baby" onclick="pickService('baby')">
-        <div class="hicon"><svg class="icn" width="44" height="44"><use href="#i-baby"/></svg></div>
         <div class="htxt">
           <div class="hkicker" data-en="GruhaSeva · Vizag" data-te="గృహసేవ · విశాఖ">GruhaSeva · Vizag</div>
           <h2 data-en="Babysitters you can trust" data-te="నమ్మకమైన బేబీసిట్టర్లు">Babysitters you can trust</h2>
@@ -279,7 +277,6 @@
         </div>
       </div>
       <div class="slide s-elder" onclick="pickService('elder')">
-        <div class="hicon"><svg class="icn" width="44" height="44"><use href="#i-elder"/></svg></div>
         <div class="htxt">
           <div class="hkicker" data-en="GruhaSeva · Vizag" data-te="గృహసేవ · విశాఖ">GruhaSeva · Vizag</div>
           <h2 data-en="Gentle care for your elders" data-te="మీ పెద్దలకు ప్రేమతో సంరక్షణ">Gentle care for your elders</h2>
@@ -461,19 +458,20 @@ const AREAS = {
   'Akkayyapalem':[17.760,83.301], 'NAD Junction':[17.747,83.234], 'Gopalapatnam':[17.717,83.216],
   'Pendurthi':[17.770,83.190]
 };
+const PHOTOS = {clean:'photos/clean.jpg', cook:'photos/cook.jpg', cook2:'photos/cook2.jpg', baby:'photos/baby.jpg', baby2:'photos/baby2.jpg', elder:'photos/elder.jpg'};
 const SAMPLES = [
-  {name:'Demo Worker A', skill:'cook',  area:'MVP Colony',     salary:14000, rating:4.9, exp:'6 yrs', phone:'90000 00001'},
-  {name:'Demo Worker B', skill:'clean', area:'Seethammadhara', salary:11000, rating:4.6, exp:'4 yrs', phone:'90000 00002'},
-  {name:'Demo Worker C', skill:'baby',  area:'Dwaraka Nagar',  salary:15000, rating:4.8, exp:'8 yrs', phone:'90000 00003'},
-  {name:'Demo Worker D', skill:'elder', area:'Gajuwaka',       salary:16000, rating:4.7, exp:'5 yrs', phone:'90000 00004'},
-  {name:'Demo Worker E', skill:'cook',  area:'Madhurawada',    salary:12500, rating:4.5, exp:'3 yrs', phone:'90000 00005'},
-  {name:'Demo Worker F', skill:'clean', area:'Akkayyapalem',   salary:10000, rating:4.8, exp:'7 yrs', phone:'90000 00006'},
-  {name:'Demo Worker G', skill:'baby',  area:'Rushikonda',     salary:17000, rating:4.9, exp:'10 yrs',phone:'90000 00007'},
-  {name:'Demo Worker H', skill:'elder', area:'NAD Junction',   salary:15000, rating:4.4, exp:'4 yrs', phone:'90000 00008'},
-  {name:'Demo Worker I', skill:'cook',  area:'Gopalapatnam',   salary:11500, rating:4.6, exp:'5 yrs', phone:'90000 00009'},
-  {name:'Demo Worker J', skill:'clean', area:'MVP Colony',     salary:12000, rating:4.7, exp:'6 yrs', phone:'90000 00010'},
-  {name:'Demo Worker K', skill:'baby',  area:'Seethammadhara', salary:14500, rating:4.5, exp:'5 yrs', phone:'90000 00011'},
-  {name:'Demo Worker L', skill:'elder', area:'Pendurthi',      salary:13500, rating:4.6, exp:'6 yrs', phone:'90000 00012'}
+  {name:'Demo Worker A', skill:'cook',  area:'MVP Colony',     salary:14000, rating:4.9, exp:'6 yrs', phone:'90000 00001', ph:'cook'},
+  {name:'Demo Worker B', skill:'clean', area:'Seethammadhara', salary:11000, rating:4.6, exp:'4 yrs', phone:'90000 00002', ph:'clean'},
+  {name:'Demo Worker C', skill:'baby',  area:'Dwaraka Nagar',  salary:15000, rating:4.8, exp:'8 yrs', phone:'90000 00003', ph:'baby'},
+  {name:'Demo Worker D', skill:'elder', area:'Gajuwaka',       salary:16000, rating:4.7, exp:'5 yrs', phone:'90000 00004', ph:'elder'},
+  {name:'Demo Worker E', skill:'cook',  area:'Madhurawada',    salary:12500, rating:4.5, exp:'3 yrs', phone:'90000 00005', ph:'cook2'},
+  {name:'Demo Worker F', skill:'clean', area:'Akkayyapalem',   salary:10000, rating:4.8, exp:'7 yrs', phone:'90000 00006', ph:'clean'},
+  {name:'Demo Worker G', skill:'baby',  area:'Rushikonda',     salary:17000, rating:4.9, exp:'10 yrs',phone:'90000 00007', ph:'baby2'},
+  {name:'Demo Worker H', skill:'elder', area:'NAD Junction',   salary:15000, rating:4.4, exp:'4 yrs', phone:'90000 00008', ph:'elder'},
+  {name:'Demo Worker I', skill:'cook',  area:'Gopalapatnam',   salary:11500, rating:4.6, exp:'5 yrs', phone:'90000 00009', ph:'cook'},
+  {name:'Demo Worker J', skill:'clean', area:'MVP Colony',     salary:12000, rating:4.7, exp:'6 yrs', phone:'90000 00010', ph:'clean'},
+  {name:'Demo Worker K', skill:'baby',  area:'Seethammadhara', salary:14500, rating:4.5, exp:'5 yrs', phone:'90000 00011', ph:'baby'},
+  {name:'Demo Worker L', skill:'elder', area:'Pendurthi',      salary:13500, rating:4.6, exp:'6 yrs', phone:'90000 00012', ph:'elder'}
 ];
 
 /* ================= STATE ================= */
@@ -564,7 +562,7 @@ function renderWorkers(){
   $('workerList').innerHTML = list.map((w,i)=>{ const ws = SERVICES[w.skill]; return `
     <div class="wcard">
       <div class="wtop">
-        <div class="av"><svg class="icn" width="28" height="28" style="color:var(--accent)"><use href="#${ws.icon}"/></svg></div>
+        <img class="avimg" src="${PHOTOS[w.ph]||PHOTOS[w.skill]}" alt="" loading="lazy">
         <div class="wi">
           <h3>${esc(w.name)}</h3>
           <div class="stars">${'★'.repeat(Math.round(w.rating||4.5))}${'☆'.repeat(5-Math.round(w.rating||4.5))} <span>${(w.rating||4.5).toFixed(1)} · ${esc(w.exp||'')}</span></div>
@@ -716,7 +714,7 @@ function applyLoc(){
 function openBooking(i){
   bookingWorker = window._list[i];
   const s = SERVICES[bookingWorker.skill];
-  $('bkAv').innerHTML = `<svg class="icn" width="24" height="24" style="color:var(--accent)"><use href="#${s.icon}"/></svg>`;
+  $('bkAv').innerHTML = `<img class="avimg" style="width:44px;height:44px;flex:none" src="${PHOTOS[bookingWorker.ph]||PHOTOS[bookingWorker.skill]}" alt="">`;
   $('bkName').textContent = bookingWorker.name;
   $('bkMeta').textContent = `${lang==='te'?s.te:s.en} · ${bookingWorker.area} · ₹${Number(bookingWorker.salary).toLocaleString('en-IN')}${lang==='te'?s.unit_te:s.unit_en}`;
   const d = new Date(Date.now()+86400000);
@@ -749,7 +747,7 @@ function renderBookings(){
   $('bookingList').innerHTML = arr.slice().reverse().map(b=>{
     const s = SERVICES[b.skill] || SERVICES.clean;
     return `<div class="bkcard">
-      <div class="av"><svg class="icn" width="22" height="22" style="color:var(--accent)"><use href="#${s.icon}"/></svg></div>
+      <img class="avimg" style="width:42px;height:42px;flex:none;border-radius:12px" src="${PHOTOS[b.ph]||PHOTOS[b.skill]}" alt="">
       <div><h4>${esc(b.name)}</h4><div class="bm">${lang==='te'?s.te:s.en} · ${esc(b.area)} · ${esc(b.date)} · ${esc(b.slot)}</div></div>
       <span class="pend">${lang==='te'?'నిర్ధారణ పెండింగ్':'Pending confirmation'}</span>
     </div>`;
