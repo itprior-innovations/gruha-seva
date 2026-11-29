@@ -148,6 +148,7 @@
     <symbol id="i-elder" viewBox="0 0 24 24"><circle cx="10.5" cy="4.4" r="2.2" fill="currentColor"/><path fill="currentColor" d="M9.4 7.4c1.9-.6 3.6.3 4.1 2.1l.9 3.2 2.4 1.3c.5.3.7 1 .4 1.5-.3.5-1 .7-1.5.4l-3-1.7-.5-1.8-1.2 3.3 3 2.5v4.6c0 .7-.5 1.2-1.2 1.2s-1.2-.5-1.2-1.2v-3.9l-2.4-2v5.9c0 .7-.5 1.2-1.2 1.2s-1.2-.5-1.2-1.2v-6.6l2.4-6.3c.3-.8 1-1.4 1.9-1.6z" transform="translate(.6 0)"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M19.5 12.5 18 23"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 2.8c.6-.2 1.3.1 1.6.7l1.5 2.8c.3.6.2 1.3-.3 1.8L8.1 9.3c1 2 2.6 3.6 4.6 4.6l1.2-1.3c.5-.5 1.2-.6 1.8-.3l2.8 1.5c.6.3.9 1 .7 1.6l-.9 2.6c-.2.6-.8 1-1.4 1C9.9 18.6 5.4 14.1 5 7.1c0-.6.4-1.2 1-1.4l.6-2.9z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.5 12.3 3 3 6-6.2"/></symbol>
+    <symbol id="i-checkline" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.8 4.5 4.5L19 7"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.2 6.4 11.6 6.7 11.9a1.1 1.1 0 0 0 1.6 0c.3-.3 6.7-6.7 6.7-11.9A7.5 7.5 0 0 0 12 2zm0 10.2a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4z"/></symbol>
     <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m15.5 15.5 5 5"/></symbol>
@@ -422,7 +423,7 @@ function renderWorkers(){
       </div>
       <div class="wactions">
         <a class="btn call" href="tel:+91${(w.phone||'9000000000').replace(/\s/g,'')}"><svg class="icn" width="16" height="16"><use href="#i-phone"/></svg> ${lang==='te'?'కాల్':'Call'}</a>
-        <button class="btn book" onclick="openBooking(${i})"><svg class="icn" width="16" height="16" style="color:#fff"><use href="#i-check"/></svg> ${lang==='te'?'బుక్ చేయండి':'Book'}</button>
+        <button class="btn book" onclick="openBooking(${i})"><svg class="icn" width="16" height="16" style="color:#fff"><use href="#i-checkline"/></svg> ${lang==='te'?'బుక్ చేయండి':'Book'}</button>
       </div>
     </div>`).join('');
   window._list = list;
