@@ -515,11 +515,12 @@ const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&
 /* Hand-drawn flat vector avatars - deterministic per worker name, no photos */
 function avatarSVG(name){
   let h=0; for(const c of String(name)) h=(h*33+c.charCodeAt(0))>>>0;
+  h=Math.imul(h^(h>>>13),0x5bd1e995); h=(h^(h>>>15))>>>0;
   const bg=['#f1eafe','#e0f2fe','#fce7f3','#ecfdf5','#fff7ed'][h%5];
-  const skin=['#f2c9a4','#e3ab7c','#cf905f','#b8764a'][(h>>2)%4];
-  const cloth=['#7c3aed','#db2777','#0891b2','#059669','#d97706','#4f46e5'][(h>>4)%6];
+  const skin=['#f2c9a4','#e3ab7c','#cf905f','#b8764a'][(h>>>3)%4];
+  const cloth=['#7c3aed','#db2777','#0891b2','#059669','#d97706','#4f46e5'][(h>>>7)%6];
   const hair='#2d2340';
-  const bun=(h>>7)%2;
+  const bun=(h>>>12)%2;
   const hairSvg = bun
     ? `<path d="M22 31c0-8 4.5-13 10-13s10 5 10 13c0 1-.2 2-.5 3-1.5-5.5-4.8-8-9.5-8s-8 2.5-9.5 8c-.3-1-.5-2-.5-3z" fill="${hair}"/><circle cx="32" cy="17" r="3.6" fill="${hair}"/>`
     : `<path d="M22 31c0-8 4.5-13 10-13s10 5 10 13c0 1-.2 2-.5 3-1.5-5.5-4.8-8-9.5-8s-8 2.5-9.5 8c-.3-1-.5-2-.5-3z" fill="${hair}"/>`;
