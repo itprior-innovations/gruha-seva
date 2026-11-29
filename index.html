@@ -59,6 +59,51 @@
   .steps div{color:var(--muted);font-size:13.5px;line-height:1.9}
   .steps b{color:var(--accent)}
 
+  /* hero slides */
+  .hero{position:relative;overflow:hidden;border-radius:20px;margin-bottom:14px;box-shadow:0 4px 16px #7c3aed2e}
+  .hero .slides{display:flex;transition:transform .45s ease}
+  .hero .slide{flex:0 0 100%;display:flex;align-items:center;gap:14px;padding:20px 18px 26px;color:#fff;cursor:pointer;min-height:158px}
+  .hero .slide.s-clean{background:linear-gradient(135deg,#6d28d9,#8b5cf6)}
+  .hero .slide.s-cook{background:linear-gradient(135deg,#7c3aed,#a855f7)}
+  .hero .slide.s-baby{background:linear-gradient(135deg,#9333ea,#c084fc)}
+  .hero .slide.s-elder{background:linear-gradient(135deg,#5b21b6,#7c3aed)}
+  .hero .hicon{flex:0 0 84px;height:84px;border-radius:22px;background:rgba(255,255,255,.18);display:grid;place-items:center;color:#fff}
+  .hero .htxt{flex:1;min-width:0}
+  .hero .hkicker{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;opacity:.85;margin-bottom:3px}
+  .hero h2{font-size:19px;line-height:1.25;margin-bottom:4px}
+  .hero p{font-size:12.5px;opacity:.92;margin-bottom:10px}
+  .hero .hcta{display:inline-block;background:#fff;color:var(--accent);font-size:13px;font-weight:800;padding:8px 16px;border-radius:999px}
+  .hero .dots{position:absolute;bottom:9px;right:14px;display:flex;gap:5px}
+  .hero .dots span{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.45);cursor:pointer;transition:width .25s}
+  .hero .dots span.on{background:#fff;width:16px}
+
+  /* demo notice */
+  .demonote{display:flex;gap:8px;align-items:flex-start;background:#fff7ed;border:1px solid #fde3c0;color:#9a3412;font-size:12.5px;line-height:1.45;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+  .demonote svg{flex:0 0 auto;margin-top:1px}
+
+  /* filter chips */
+  .fchips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px;scrollbar-width:none}
+  .fchips::-webkit-scrollbar{display:none}
+  .fchip{flex:0 0 auto;background:var(--card);border:1.5px solid var(--line);color:var(--text);font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer}
+  .fchip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .areagrid{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
+
+  /* login */
+  .loginwrap{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px 16px;overflow-y:auto}
+  .logincard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px;max-width:400px;width:100%;box-shadow:0 8px 30px #1a162612;text-align:center}
+  .logincard .mark{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#a855f7);display:grid;place-items:center;margin:0 auto 12px;color:#fff}
+  .logincard h1{font-size:22px;margin-bottom:2px}
+  .logincard .sub{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+  .lgbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;border-radius:13px;font-size:14.5px;font-weight:700;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--text)}
+  .lgbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .ordiv{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12.5px;margin:14px 0}
+  .ordiv:before,.ordiv:after{content:"";flex:1;height:1px;background:var(--line)}
+  .lginput{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:12px 14px;font-size:15px;outline:none;margin-bottom:10px;background:#fff;color:var(--text)}
+  .lginput:focus{border-color:var(--accent)}
+  .lgnote{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+  .lgerr{color:var(--red);font-size:12.5px;margin-bottom:8px}
+  .avatarbtn{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-weight:800;font-size:14px;cursor:pointer;flex:0 0 auto}
+
   /* worker cards */
   .wcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px #1a16260c}
   .wtop{display:flex;gap:12px;align-items:center}
@@ -166,9 +211,32 @@
   <div class="hd">
     <button class="backbtn hidden" id="backBtn" onclick="goHome()"><svg class="icn" width="22" height="22"><use href="#i-back"/></svg></button>
     <div class="logo"><span class="mark"><svg class="icn" width="18" height="18" style="color:#fff"><use href="#i-home"/></svg></span> <span>GruhaSeva</span></div>
+    <button class="avatarbtn hidden" id="avatarBtn" onclick="openProfile()">D</button>
     <button class="langbtn" id="langToggle" onclick="toggleLang()">తెలుగు</button>
   </div>
 </header>
+
+<!-- LOGIN SCREEN -->
+<div class="loginwrap hidden" id="loginScreen">
+  <div class="logincard">
+    <div class="mark"><svg class="icn" width="28" height="28"><use href="#i-home"/></svg></div>
+    <h1>GruhaSeva</h1>
+    <div class="sub" data-en="Book trusted home workers in Vizag" data-te="విశాఖలో నమ్మకమైన ఇంటి సహాయకులను బుక్ చేయండి">Book trusted home workers in Vizag</div>
+    <input class="lginput" id="lgName" data-ph-en="Your name" data-ph-te="మీ పేరు" placeholder="Your name">
+    <button class="lgbtn" onclick="doLogin('google','')"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.1h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.6z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.9c.9-2.9 3.6-5 6.8-5z"/></svg> <span data-en="Continue with Google" data-te="Google తో కొనసాగండి">Continue with Google</span></button>
+    <div class="ordiv"><span data-en="or" data-te="లేదా">or</span></div>
+    <input class="lginput" id="lgMobile" data-ph-en="Mobile number (10 digits)" data-ph-te="మొబైల్ నంబర్ (10 అంకెలు)" placeholder="Mobile number (10 digits)" inputmode="numeric" maxlength="10">
+    <div id="otpRow" class="hidden">
+      <input class="lginput" id="lgOtp" data-ph-en="Enter OTP" data-ph-te="OTP ఎంటర్ చేయండి" placeholder="Enter OTP" inputmode="numeric" maxlength="6">
+      <div class="lgnote" style="margin-top:-4px" data-en="Demo: no real SMS is sent. Type any 6 numbers." data-te="డెమో: అసలు SMS పోదు. ఏ 6 అంకెలు టైప్ చేయండి.">Demo: no real SMS is sent. Type any 6 numbers.</div>
+    </div>
+    <button class="lgbtn primary" id="otpBtn" onclick="sendOrVerify()">Send OTP</button>
+    <input class="lginput" style="margin-top:10px" id="lgEmail" data-ph-en="Email ID" data-ph-te="ఇమెయిల్ ID" placeholder="Email ID" inputmode="email">
+    <button class="lgbtn" onclick="doLoginEmail()"><span data-en="Continue with email" data-te="ఇమెయిల్ తో కొనసాగండి">Continue with email</span></button>
+    <div class="lgerr hidden" id="lgErr"></div>
+    <div class="lgnote" data-en="Demo login - no real verification yet. Real Google sign-in, OTP SMS and email login connect when the free database is set up." data-te="డెమో లాగిన్ - ఇంకా అసలు ధృవీకరణ లేదు. ఉచిత డేటాబేస్ సెటప్ తర్వాత అసలు Google సైన్-ఇన్, OTP SMS, ఇమెయిల్ లాగిన్ వస్తాయి.">Demo login - no real verification yet. Real Google sign-in, OTP SMS and email login connect when the free database is set up.</div>
+  </div>
+</div>
 
 <!-- HOME VIEW -->
 <div class="view" id="viewHome">
@@ -179,6 +247,48 @@
       <span data-en="Vizag only - tap to choose" data-te="విశాఖపట్నం మాత్రమే - ఎంచుకోవడానికి ట్యాప్ చేయండి">Vizag only - tap to choose</span>
     </div>
     <svg class="icn chev" width="18" height="18"><use href="#i-chev"/></svg>
+  </div>
+
+  <div class="hero" id="hero">
+    <div class="slides" id="heroSlides">
+      <div class="slide s-clean" onclick="pickService('clean')">
+        <div class="hicon"><svg class="icn" width="44" height="44"><use href="#i-broom"/></svg></div>
+        <div class="htxt">
+          <div class="hkicker" data-en="GruhaSeva · Vizag" data-te="గృహసేవ · విశాఖ">GruhaSeva · Vizag</div>
+          <h2 data-en="A clean home, every day" data-te="ప్రతిరోజూ శుభ్రమైన ఇల్లు">A clean home, every day</h2>
+          <p data-en="Verified cleaners near you · from ₹8,000/month" data-te="మీ దగ్గర ధృవీకరించిన సహాయకులు · నెలకు ₹8,000 నుండి">Verified cleaners near you · from ₹8,000/month</p>
+          <span class="hcta" data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</span>
+        </div>
+      </div>
+      <div class="slide s-cook" onclick="pickService('cook')">
+        <div class="hicon"><svg class="icn" width="44" height="44"><use href="#i-cook"/></svg></div>
+        <div class="htxt">
+          <div class="hkicker" data-en="GruhaSeva · Vizag" data-te="గృహసేవ · విశాఖ">GruhaSeva · Vizag</div>
+          <h2 data-en="Home-style cooks on demand" data-te="ఇంటి రుచులతో వంటవాళ్ళు">Home-style cooks on demand</h2>
+          <p data-en="Trusted cooks near you · from ₹9,000/month" data-te="నమ్మకమైన వంటవాళ్ళు · నెలకు ₹9,000 నుండి">Trusted cooks near you · from ₹9,000/month</p>
+          <span class="hcta" data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</span>
+        </div>
+      </div>
+      <div class="slide s-baby" onclick="pickService('baby')">
+        <div class="hicon"><svg class="icn" width="44" height="44"><use href="#i-baby"/></svg></div>
+        <div class="htxt">
+          <div class="hkicker" data-en="GruhaSeva · Vizag" data-te="గృహసేవ · విశాఖ">GruhaSeva · Vizag</div>
+          <h2 data-en="Caring babysitters you can trust" data-te="నమ్మకమైన బేబీసిట్టర్లు">Caring babysitters you can trust</h2>
+          <p data-en="Gentle care for your kids · from ₹600/day" data-te="మీ పిల్లలకు ప్రేమతో సంరక్షణ · రోజుకు ₹600 నుండి">Gentle care for your kids · from ₹600/day</p>
+          <span class="hcta" data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</span>
+        </div>
+      </div>
+      <div class="slide s-elder" onclick="pickService('elder')">
+        <div class="hicon"><svg class="icn" width="44" height="44"><use href="#i-elder"/></svg></div>
+        <div class="htxt">
+          <div class="hkicker" data-en="GruhaSeva · Vizag" data-te="గృహసేవ · విశాఖ">GruhaSeva · Vizag</div>
+          <h2 data-en="Gentle care for your elders" data-te="మీ పెద్దలకు ప్రేమతో సంరక్షణ">Gentle care for your elders</h2>
+          <p data-en="Trained attendants near you · from ₹700/day" data-te="శిక్షణ పొందిన సహాయకులు · రోజుకు ₹700 నుండి">Trained attendants near you · from ₹700/day</p>
+          <span class="hcta" data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</span>
+        </div>
+      </div>
+    </div>
+    <div class="dots" id="heroDots"></div>
   </div>
 
   <div class="search">
@@ -208,6 +318,9 @@
     <svg class="icn chev" width="18" height="18"><use href="#i-chev"/></svg>
   </div>
   <div class="htitle" id="workerTitle">Workers</div>
+  <div class="demonote"><svg class="icn" width="15" height="15"><use href="#i-warn"/></svg><span data-en="Demo app: names and numbers are fake, so calls will not connect. In the real app you call the worker directly - calls only, no WhatsApp or chat." data-te="డెమో యాప్: పేర్లు, నంబర్లు అసలు కావు, కాబట్టి కాల్ కనెక్ట్ కాదు. అసలు యాప్‌లో సహాయకుడికి నేరుగా కాల్ చేస్తారు - వాట్సాప్ లేదా చాట్ ఉండదు.">Demo app: names and numbers are fake, so calls will not connect. In the real app you call the worker directly - calls only, no WhatsApp or chat.</span></div>
+  <div class="fchips" id="filterChips"></div>
+  <div class="fchips" id="sortChips"></div>
   <div id="workerList"></div>
 </div>
 
@@ -234,7 +347,9 @@
     <p class="ssub" data-en="Tap the map to drop a pin, or use GPS" data-te="పిన్ వేయడానికి మ్యాప్ ట్యాప్ చేయండి, లేదా GPS వాడండి">Tap the map to drop a pin, or use GPS</p>
     <div id="mapbox"></div>
     <div class="locerr hidden" id="locErr"></div>
-    <button class="locbtn" onclick="useGPS()"><svg class="icn" width="17" height="17"><use href="#i-target"/></svg> <span data-en="Use my location" data-te="నా లొకేషన్ వాడు">Use my location</span></button>
+    <button class="locbtn" onclick="useGPS()"><svg class="icn" width="17" height="17"><use href="#i-target"/></svg> <span data-en="Use my live location" data-te="నా ప్రస్తుత లొకేషన్ వాడు">Use my live location</span></button>
+    <div class="blabel" data-en="Or choose your area" data-te="లేదా మీ ఏరియా ఎంచుకోండి">Or choose your area</div>
+    <div class="areagrid" id="areaGrid"></div>
     <button class="confirmbtn" onclick="confirmPin()" data-en="Confirm this location" data-te="ఈ లొకేషన్ నిర్ధారించండి">Confirm this location</button>
     <button class="cancelbtn" onclick="closeLocSheet()" data-en="Cancel" data-te="రద్దు">Cancel</button>
   </div>
@@ -293,6 +408,28 @@
 <div class="foot">
   <div class="demoline"><svg class="icn" width="13" height="13" style="color:#b45309"><use href="#i-warn"/></svg> <span data-en="DEMO CONCEPT - sample data only, no real workers or bookings" data-te="డెమో కాన్సెప్ట్ - నమూనా డేటా మాత్రమే">DEMO CONCEPT - sample data only, no real workers or bookings</span></div>
   <div data-en="GruhaSeva by ITPrior Innovations, Visakhapatnam" data-te="ITPrior Innovations, విశాఖపట్నం చే GruhaSeva">GruhaSeva by ITPrior Innovations, Visakhapatnam</div>
+</div>
+
+<!-- PROFILE SHEET -->
+<div class="sheetbg hidden" id="profileSheet">
+  <div class="sheet">
+    <h3 id="pfName">-</h3>
+    <p class="ssub" id="pfVia">-</p>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px" data-en="Demo account stored only on this phone. Real accounts sync when the free database is connected." data-te="డెమో ఖాతా ఈ ఫోన్‌లో మాత్రమే ఉంటుంది. ఉచిత డేటాబేస్ కనెక్ట్ అయ్యాక అసలు ఖాతాలు సింక్ అవుతాయి.">Demo account stored only on this phone. Real accounts sync when the free database is connected.</p>
+    <button class="confirmbtn" onclick="signOut()" data-en="Sign out" data-te="సైన్ అవుట్">Sign out</button>
+    <button class="cancelbtn" onclick="closeProfile()" data-en="Close" data-te="మూసివేయండి">Close</button>
+  </div>
+</div>
+
+<!-- HELP SHEET -->
+  <div class="sheetbg hidden" id="helpSheet">
+  <div class="sheet">
+    <h3 data-en="Help" data-te="సహాయం">Help</h3>
+    <p class="ssub" data-en="Demo app - this is not a real support line" data-te="డెమో యాప్ - ఇది అసలు సహాయ లైన్ కాదు">Demo app - this is not a real support line</p>
+    <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px" data-en="In the real app you call GruhaSeva support or the worker directly. Calls only - no WhatsApp or chat. Demo number: 90000 00000 (will not connect)." data-te="అసలు యాప్‌లో GruhaSeva సహాయానికి లేదా సహాయకుడికి నేరుగా కాల్ చేస్తారు. కాల్ మాత్రమే - వాట్సాప్ లేదా చాట్ ఉండదు. డెమో నంబర్: 90000 00000 (కనెక్ట్ కాదు).">In the real app you call GruhaSeva support or the worker directly. Calls only - no WhatsApp or chat. Demo number: 90000 00000 (will not connect).</p>
+    <a class="confirmbtn" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none" href="tel:+919000000000"><svg class="icn" width="17" height="17"><use href="#i-phone"/></svg> <span data-en="Call support (demo)" data-te="సహాయానికి కాల్ (డెమో)">Call support (demo)</span></a>
+    <button class="cancelbtn" onclick="closeHelp()" data-en="Close" data-te="మూసివేయండి">Close</button>
+  </div>
 </div>
 
 <!-- BOTTOM TAB BAR -->
@@ -354,10 +491,10 @@ function applyLang(){
   document.querySelectorAll('[data-en]').forEach(el=>{
     if(el.dataset.te !== undefined) el.innerHTML = (lang==='te') ? el.dataset.te : el.dataset.en;
   });
-  const sb = $('searchBox');
-  sb.placeholder = (lang==='te') ? sb.dataset.phTe : sb.dataset.phEn;
+  document.querySelectorAll('[data-ph-en]').forEach(el=>{ el.placeholder = (lang==='te') ? el.dataset.phTe : el.dataset.phEn; });
   $('langToggle').textContent = (lang==='te') ? 'English' : 'తెలుగు';
   document.documentElement.lang = lang;
+  updateOtpBtn();
 }
 function toggleLang(){ lang = (lang==='en')?'te':'en'; localStorage.setItem('gs_lang',lang); applyLang(); renderServices(); if(curService) renderWorkers(); renderBookings(); }
 
@@ -370,9 +507,10 @@ function show(id){
   $('backBtn').classList.toggle('hidden', id==='viewHome' || id==='viewBookings');
   window.scrollTo(0,0);
 }
-function goHome(){ curService=null; setTab('tabHome'); show('viewHome'); }
+function goHome(){ curService=null; $('searchBox').value=''; setTab('tabHome'); show('viewHome'); }
 function showBookings(){ setTab('tabBookings'); renderBookings(); show('viewBookings'); }
-function goHelp(){ window.open('https://wa.me/919000000000?text=Hi%20GruhaSeva%2C%20I%20need%20help','_blank'); }
+function goHelp(){ $('helpSheet').classList.remove('hidden'); }
+function closeHelp(){ $('helpSheet').classList.add('hidden'); }
 
 /* ================= SERVICES ================= */
 function renderServices(){
@@ -397,46 +535,126 @@ function getWorkers(){
   const added = (()=>{ try{return JSON.parse(localStorage.getItem('gs_workers')||'[]');}catch(e){return [];} })();
   return SAMPLES.concat(added);
 }
+let sortMode='distance';
+function renderChips(){
+  const items = [['all', lang==='te'?'అన్నీ':'All']].concat(Object.entries(SERVICES).map(([k,s])=>[k, lang==='te'?s.te:s.en]));
+  $('filterChips').innerHTML = items.map(([k,l])=>`<button class="fchip ${curService===k?'on':''}" onclick="chipPick('${k}')">${l}</button>`).join('');
+  const sorts = [['distance', lang==='te'?'దగ్గరలో':'Near me'],['price', lang==='te'?'తక్కువ ధర':'Price ↑'],['rating', lang==='te'?'టాప్ రేటింగ్':'Top rated']];
+  $('sortChips').innerHTML = sorts.map(([k,l])=>`<button class="fchip ${sortMode===k?'on':''}" onclick="sortPick('${k}')">${l}</button>`).join('');
+}
+function sortPick(k){ if(k==='distance' && !userLoc){ openLocSheet(); return; } sortMode=k; renderWorkers(); }
+function chipPick(k){ curService=k; setTab('tabHome'); renderWorkers(); show('viewWorkers'); }
 function renderWorkers(){
-  const s = SERVICES[curService]; if(!s) return;
-  $('workerTitle').textContent = (lang==='te'?s.te:s.en) + ' - ' + (lang==='te'?'విశాఖపట్నం':'Visakhapatnam');
+  if(!curService) return;
+  renderChips();
+  const allMode = (curService==='all');
+  const s = allMode ? null : SERVICES[curService];
+  $('workerTitle').textContent = allMode
+    ? ($('searchBox').value.trim() ? (lang==='te'?'శోధన ఫలితాలు':'Search results') : (lang==='te'?'అన్ని సేవలు - విశాఖపట్నం':'All services - Visakhapatnam'))
+    : (lang==='te'?s.te:s.en) + ' - ' + (lang==='te'?'విశాఖపట్నం':'Visakhapatnam');
   $('locName2').textContent = userLoc ? userLoc.label : (lang==='te'?'లొకేషన్ సెట్ చేయండి':'Set location for distance');
-  let list = getWorkers().filter(w=>w.skill===curService);
+  let list = allMode ? getWorkers() : getWorkers().filter(w=>w.skill===curService);
   const q = ($('searchBox').value||'').toLowerCase().trim();
-  if(q) list = list.filter(w=> (w.name+' '+w.area+' '+s.en+' '+s.te).toLowerCase().includes(q));
-  if(userLoc) list = list.map(w=>({...w, d:distKm(userLoc,{lat:AREAS[w.area]?.[0]??17.726, lng:AREAS[w.area]?.[1]??83.302})})).sort((a,b)=>a.d-b.d);
+  if(q) list = list.filter(w=>{ const ws=SERVICES[w.skill]; return (w.name+' '+w.area+' '+ws.en+' '+ws.te+' '+ws.tte).toLowerCase().includes(q); });
+  if(userLoc) list = list.map(w=>({...w, d:distKm(userLoc,{lat:AREAS[w.area]?.[0]??17.726, lng:AREAS[w.area]?.[1]??83.302})}));
+  if(sortMode==='price') list.sort((a,b)=>Number(a.salary)-Number(b.salary));
+  else if(sortMode==='rating' || !userLoc) list.sort((a,b)=>(b.rating||0)-(a.rating||0));
+  else list.sort((a,b)=>a.d-b.d);
   if(!list.length){ $('workerList').innerHTML = `<div class="empty">${lang==='te'?'ఈ ప్రాంతంలో సహాయకులు లేరు (డెమో డేటా)':'No workers found (demo data)'}</div>`; return; }
-  $('workerList').innerHTML = list.map((w,i)=>`
+  $('workerList').innerHTML = list.map((w,i)=>{ const ws = SERVICES[w.skill]; return `
     <div class="wcard">
       <div class="wtop">
-        <div class="av"><svg class="icn" width="28" height="28" style="color:var(--accent)"><use href="#${s.icon}"/></svg></div>
+        <div class="av"><svg class="icn" width="28" height="28" style="color:var(--accent)"><use href="#${ws.icon}"/></svg></div>
         <div class="wi">
           <h3>${esc(w.name)}</h3>
           <div class="stars">${'★'.repeat(Math.round(w.rating||4.5))}${'☆'.repeat(5-Math.round(w.rating||4.5))} <span>${(w.rating||4.5).toFixed(1)} · ${esc(w.exp||'')}</span></div>
-          <div class="meta">${esc(w.area)}</div>
+          <div class="meta">${allMode ? (lang==='te'?ws.te:ws.en)+' · ' : ''}${esc(w.area)}</div>
         </div>
-        <div class="wprice"><b>₹${Number(w.salary).toLocaleString('en-IN')}</b><span>${lang==='te'?s.unit_te:s.unit_en}</span></div>
+        <div class="wprice"><b>₹${Number(w.salary).toLocaleString('en-IN')}</b><span>${lang==='te'?ws.unit_te:ws.unit_en}</span></div>
       </div>
       <div>
         ${userLoc && w.d!==undefined ? `<span class="wdist"><svg class="icn" width="12" height="12"><use href="#i-pin"/></svg> ${w.d.toFixed(1)} ${lang==='te'?'కి.మీ దూరం':'km away'}</span>` : ''}
-        <span class="wphone"><svg class="icn" width="12" height="12"><use href="#i-phone"/></svg> ${esc(w.phone||'90000 00000')} (${lang==='te'?'డమ్మీ':'dummy'})</span>
+        <span class="wphone"><svg class="icn" width="12" height="12"><use href="#i-phone"/></svg> ${esc(w.phone||'90000 00000')} · ${lang==='te'?'డమ్మీ నంబర్ - కనెక్ట్ కాదు':'demo number - will not connect'}</span>
       </div>
       <div class="wactions">
         <a class="btn call" href="tel:+91${(w.phone||'9000000000').replace(/\s/g,'')}"><svg class="icn" width="16" height="16"><use href="#i-phone"/></svg> ${lang==='te'?'కాల్':'Call'}</a>
         <button class="btn book" onclick="openBooking(${i})"><svg class="icn" width="16" height="16" style="color:#fff"><use href="#i-checkline"/></svg> ${lang==='te'?'బుక్ చేయండి':'Book'}</button>
       </div>
-    </div>`).join('');
+    </div>`; }).join('');
   window._list = list;
 }
 
-/* ================= SEARCH ================= */
-$('searchBox').addEventListener('input', ()=>{ if(curService) renderWorkers(); });
-$('searchBox').addEventListener('keydown', e=>{
-  if(e.key==='Enter' && !curService){
-    const q = e.target.value.toLowerCase();
-    const hit = Object.entries(SERVICES).find(([k,s])=> s.en.toLowerCase().includes(q) || s.te.includes(q));
-    if(hit) pickService(hit[0]);
+/* ================= HERO SLIDES ================= */
+let heroIdx=0, heroTimer=null;
+const HERO_N=4;
+function heroGo(i){
+  heroIdx=((i%HERO_N)+HERO_N)%HERO_N;
+  $('heroSlides').style.transform=`translateX(-${heroIdx*100}%)`;
+  [...$('heroDots').children].forEach((d,j)=>d.classList.toggle('on',j===heroIdx));
+}
+function heroAuto(){ clearInterval(heroTimer); heroTimer=setInterval(()=>heroGo(heroIdx+1),4500); }
+(function initHero(){
+  $('heroDots').innerHTML = Array.from({length:HERO_N},(_,i)=>`<span onclick="heroGo(${i});heroAuto()"></span>`).join('');
+  heroGo(0); heroAuto();
+  let sx=0;
+  const h=$('hero');
+  h.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+  h.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40){heroGo(heroIdx+(dx<0?1:-1));heroAuto();}},{passive:true});
+})();
+
+/* ================= LOGIN (demo) ================= */
+let otpSent=false;
+function getUser(){ try{return JSON.parse(localStorage.getItem('gs_user')||'null');}catch(e){return null;} }
+function requireLogin(){
+  const u=getUser();
+  $('loginScreen').classList.toggle('hidden',!!u);
+  $('avatarBtn').classList.toggle('hidden',!u);
+  if(u) $('avatarBtn').textContent=(u.name||'D')[0].toUpperCase();
+}
+function updateOtpBtn(){ const b=$('otpBtn'); if(b) b.textContent = otpSent ? (lang==='te'?'ధృవీకరించి కొనసాగండి':'Verify & continue') : (lang==='te'?'OTP పంపండి':'Send OTP'); }
+function sendOrVerify(){
+  const err=$('lgErr');
+  if(!otpSent){
+    const m=$('lgMobile').value.trim();
+    if(!/^\d{10}$/.test(m)){ err.textContent = lang==='te'?'సరైన 10-అంకెల నంబర్ ఇవ్వండి':'Enter a valid 10-digit mobile number'; err.classList.remove('hidden'); return; }
+    err.classList.add('hidden'); otpSent=true; $('otpRow').classList.remove('hidden'); updateOtpBtn();
+  } else {
+    const c=$('lgOtp').value.trim();
+    if(!/^\d{6}$/.test(c)){ err.textContent = lang==='te'?'6-అంకెల OTP ఇవ్వండి':'Enter the 6-digit OTP'; err.classList.remove('hidden'); return; }
+    err.classList.add('hidden'); doLogin('mobile', $('lgMobile').value.trim());
   }
+}
+function doLoginEmail(){
+  const e=$('lgEmail').value.trim(), err=$('lgErr');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ err.textContent = lang==='te'?'సరైన ఇమెయిల్ ఇవ్వండి':'Enter a valid email'; err.classList.remove('hidden'); return; }
+  err.classList.add('hidden'); doLogin('email', e);
+}
+function doLogin(via,id){
+  const name=$('lgName').value.trim()||'Demo User';
+  localStorage.setItem('gs_user',JSON.stringify({name,via,id,ts:Date.now()}));
+  requireLogin();
+}
+function openProfile(){
+  const u=getUser(); if(!u) return;
+  $('pfName').textContent=u.name;
+  const viaLabel={google:'Google',mobile:(lang==='te'?'మొబైల్':'Mobile'),email:(lang==='te'?'ఇమెయిల్':'Email')}[u.via]||u.via;
+  $('pfVia').textContent=(lang==='te'?'లాగిన్: ':'Signed in with ')+viaLabel;
+  $('profileSheet').classList.remove('hidden');
+}
+function closeProfile(){ $('profileSheet').classList.add('hidden'); }
+function signOut(){
+  localStorage.removeItem('gs_user'); closeProfile();
+  otpSent=false; $('otpRow').classList.add('hidden'); updateOtpBtn();
+  requireLogin();
+}
+
+/* ================= SEARCH ================= */
+$('searchBox').addEventListener('focus', ()=>{
+  if(!curService){ curService='all'; setTab('tabHome'); renderWorkers(); show('viewWorkers'); }
+});
+$('searchBox').addEventListener('input', ()=>{
+  if(!curService && $('searchBox').value.trim()){ curService='all'; setTab('tabHome'); show('viewWorkers'); }
+  if(curService) renderWorkers();
 });
 
 /* ================= LOCATION ================= */
@@ -463,28 +681,35 @@ function confirmPin(){
   applyLoc(); closeLocSheet();
 }
 function useGPS(){
-  if(localStorage.getItem('gs_loc_declined')==='1'){
-    $('locErr').textContent = lang==='te' ? 'GPS ఆఫ్‌లో ఉంది - మ్యాప్‌లో ఎంచుకోండి' : 'Location is off - please pick on the map';
-    $('locErr').classList.remove('hidden');
-    return;
-  }
   if(!navigator.geolocation){
-    $('locErr').textContent = lang==='te' ? 'ఈ ఫోన్‌లో GPS లేదు - మ్యాప్ వాడండి' : 'GPS not available - please use the map';
+    $('locErr').textContent = lang==='te' ? 'ఈ ఫోన్‌లో GPS లేదు - కింద మీ ఏరియా ఎంచుకోండి' : 'GPS not available on this device - please pick your area below';
     $('locErr').classList.remove('hidden');
     return;
   }
+  $('locErr').textContent = lang==='te' ? 'మీ లొకేషన్ తెలుస్తోంది...' : 'Getting your live location...';
+  $('locErr').classList.remove('hidden');
   navigator.geolocation.getCurrentPosition(pos=>{
-    userLoc = {lat:pos.coords.latitude, lng:pos.coords.longitude, label:(lang==='te'?'నా ప్రస్తుత లొకేషన్':'My current location')};
+    userLoc = {lat:pos.coords.latitude, lng:pos.coords.longitude, label:(lang==='te'?'నా ప్రస్తుత లొకేషన్':'My live location')};
     applyLoc(); closeLocSheet();
   }, err=>{
-    localStorage.setItem('gs_loc_declined','1');
-    $('locErr').textContent = lang==='te' ? 'లొకేషన్ నిరాకరించబడింది - మ్యాప్‌లో ఎంచుకోండి (మళ్ళీ అడగము)' : 'Location declined - please pick on the map (we will not ask again)';
+    $('locErr').textContent = lang==='te'
+      ? 'లొకేషన్ పొందలేకపోయాం. ఫోన్/బ్రౌజర్ సెట్టింగ్స్‌లో ఈ సైట్‌కు లొకేషన్ అనుమతించి మళ్ళీ ప్రయత్నించండి, లేదా కింద మీ ఏరియా ఎంచుకోండి.'
+      : 'Could not get your location. Allow location for this site in your phone or browser settings and try again, or pick your area below.';
     $('locErr').classList.remove('hidden');
-  }, {timeout:8000});
+  }, {timeout:12000, enableHighAccuracy:true});
+}
+function renderAreas(){
+  $('areaGrid').innerHTML = Object.keys(AREAS).map(a=>`<button class="fchip" onclick="pickArea('${a}')">${a}</button>`).join('');
+}
+function pickArea(a){
+  const c = AREAS[a];
+  userLoc = {lat:c[0], lng:c[1], label:a};
+  applyLoc(); closeLocSheet();
 }
 function applyLoc(){
   $('locName').textContent = userLoc.label;
-  if(curService) renderWorkers();
+  if(!curService){ curService='all'; setTab('tabHome'); show('viewWorkers'); }
+  renderWorkers();
 }
 
 /* ================= BOOKING ================= */
@@ -509,8 +734,8 @@ function confirmBooking(){
   localStorage.setItem('gs_bookings', JSON.stringify(arr));
   closeBook();
   $('successText').textContent = lang==='te'
-    ? `${bookingWorker.name} · ${date} · ${slotTe}. అసలు యాప్‌లో ఇది వాట్సాప్ ద్వారా నిర్ధారించబడుతుంది.`
-    : `${bookingWorker.name} · ${date} · ${slot}. In the real app this is confirmed over WhatsApp.`;
+    ? `${bookingWorker.name} · ${date} · ${slotTe}. అసలు యాప్‌లో సహాయకుడు కాల్‌లో నిర్ధారిస్తారు.`
+    : `${bookingWorker.name} · ${date} · ${slot}. In the real app the worker confirms by call.`;
   show('viewSuccess');
 }
 
@@ -570,6 +795,8 @@ function addWorker(){
 
 applyLang();
 renderServices();
+renderAreas();
+requireLogin();
 </script>
 </body>
 </html>
