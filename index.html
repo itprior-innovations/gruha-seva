@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>GruhaSeva - Book Home Help in Vizag (Demo)</title>
-<meta name="description" content="Demo concept: find and book nearby maids, cooks, babysitters and elder care in Visakhapatnam. Sample data only.">
+<title>GruhaSeva - Home Workers in Vizag</title>
+<meta name="description" content="Find and call nearby maids, cooks, babysitters and elder care in Visakhapatnam.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%237c3aed'/%3E%3Cpath fill-rule='evenodd' fill='white' d='M32 12 12 30h5v20h30V30h5L32 12zm0 26.4c-2-2.8-6.6-1.4-6.6 2.2 0 3.8 6.6 7.8 6.6 7.8s6.6-4 6.6-7.8c0-3.6-4.6-5-6.6-2.2z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,6 +41,14 @@
   .avphoto,.hphoto img{animation:fadein .55s ease both}
   .hello{margin:2px 2px 10px;font-size:15px;color:var(--muted)}
   .hello b{color:var(--text);font-size:16px}
+  .sugs{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:-10px 0 12px;box-shadow:0 8px 20px #1a16261a}
+  .sug{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;padding:12px 14px;cursor:pointer;text-align:left;font-size:14.5px;color:var(--text);font-family:inherit}
+  .sug:active{background:var(--accent-soft)}
+  .sug .sic{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
+  .sug b{font-weight:700}
+  .sug span:last-child{color:var(--muted);font-size:12.5px;margin-left:auto}
+  .inrow{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}
+  .inrow span{color:var(--muted)}
 
   /* header */
   header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -109,9 +117,6 @@
   .hero .dots span{width:6px;height:6px;border-radius:999px;background:#7c3aed3d;cursor:pointer;transition:width .25s}
   .hero .dots span.on{background:var(--accent);width:16px}
 
-  /* demo notice */
-  .demonote{display:flex;gap:8px;align-items:flex-start;background:#fff7ed;border:1px solid #fde3c0;color:#9a3412;font-size:12.5px;line-height:1.45;border-radius:12px;padding:10px 12px;margin-bottom:12px}
-  .demonote svg{flex:0 0 auto;margin-top:1px}
 
   /* filter chips */
   .fchips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px;scrollbar-width:none}
@@ -153,8 +158,8 @@
   .wactions{display:flex;gap:10px;margin-top:12px}
   .wactions .btn{padding:12px;font-size:14.5px}
   .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:13px;font-weight:700;text-decoration:none;cursor:pointer}
-  .btn.call{background:var(--card);border:1.5px solid var(--line);color:var(--text)}
-  .btn.book{background:var(--accent);border:1.5px solid var(--accent);color:#fff}
+  .btn.call{background:var(--accent);border:1.5px solid var(--accent);color:#fff}
+  .btn.info{background:var(--card);border:1.5px solid var(--line);color:var(--text)}
   .btn:active{transform:scale(.98)}
 
   .empty{color:var(--muted);text-align:center;padding:30px 10px;font-size:14px}
@@ -201,7 +206,6 @@
   .tab.on{color:var(--accent)}
 
   .foot{max-width:480px;margin:0 auto;padding:14px 16px 110px;text-align:center;color:var(--muted);font-size:12px}
-  .foot .demoline{color:#b45309;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}
   audio{display:none}
 </style>
 </head>
@@ -228,6 +232,7 @@
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0V9"/><circle cx="12" cy="15.2" r="1.6" fill="#fff"/></symbol>
     <symbol id="i-warn" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5 22 20.5H2L12 3.5z"/><rect x="11.1" y="10" width="1.8" height="5" rx=".9" fill="#fff"/><circle cx="12" cy="17.6" r="1.1" fill="#fff"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 9.5h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.4" fill="currentColor"/></symbol>
     <symbol id="i-help" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5A9.4 9.4 0 0 0 2.6 11.9c0 1.9.55 3.7 1.6 5.2L2.5 21.5l4.5-1.6a9.4 9.4 0 0 0 5 1.4 9.4 9.4 0 0 0 0-18.8z"/><text x="12" y="15.6" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff" font-family="sans-serif">?</text></symbol>
   </defs>
 </svg>
@@ -244,22 +249,14 @@
 <!-- LOGIN SCREEN -->
 <div class="loginwrap hidden" id="loginScreen">
   <div class="logincard">
-    <div class="mark"><svg class="icn" width="28" height="28"><use href="#i-home"/></svg></div>
+    <div class="mark"><svg width="19" height="19" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" fill="#fff" d="M16 4 4 15.5h3.2V27h17.6V15.5H28L16 4zm0 13.4c-1.1-1.5-3.6-.8-3.6 1.2 0 2.1 3.6 4.3 3.6 4.3s3.6-2.2 3.6-4.3c0-2-2.5-2.7-3.6-1.2z"/></svg></div>
     <h1>GruhaSeva</h1>
-    <div class="sub" data-en="Book trusted home workers in Vizag" data-te="విశాఖలో నమ్మకమైన ఇంటి సహాయకులను బుక్ చేయండి">Book trusted home workers in Vizag</div>
-    <input class="lginput" id="lgName" data-ph-en="Your name" data-ph-te="మీ పేరు" placeholder="Your name">
-    <button class="lgbtn" onclick="doLogin('google','')"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.1h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.6z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.9c.9-2.9 3.6-5 6.8-5z"/></svg> <span data-en="Continue with Google" data-te="Google తో కొనసాగండి">Continue with Google</span></button>
+    <div class="sub" data-en="Trusted home workers in Vizag" data-te="విశాఖలో నమ్మకమైన ఇంటి సహాయకులు">Trusted home workers in Vizag</div>
+    <button class="lgbtn" onclick="googleLogin()"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.1h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.6z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.9c.9-2.9 3.6-5 6.8-5z"/></svg> <span data-en="Continue with Google" data-te="Google తో కొనసాగండి">Continue with Google</span></button>
     <div class="ordiv"><span data-en="or" data-te="లేదా">or</span></div>
-    <input class="lginput" id="lgMobile" data-ph-en="Mobile number (10 digits)" data-ph-te="మొబైల్ నంబర్ (10 అంకెలు)" placeholder="Mobile number (10 digits)" inputmode="numeric" maxlength="10">
-    <div id="otpRow" class="hidden">
-      <input class="lginput" id="lgOtp" data-ph-en="Enter OTP" data-ph-te="OTP ఎంటర్ చేయండి" placeholder="Enter OTP" inputmode="numeric" maxlength="6">
-      <div class="lgnote" style="margin-top:-4px" data-en="Demo: no real SMS is sent. Type any 6 numbers." data-te="డెమో: అసలు SMS పోదు. ఏ 6 అంకెలు టైప్ చేయండి.">Demo: no real SMS is sent. Type any 6 numbers.</div>
-    </div>
-    <button class="lgbtn primary" id="otpBtn" onclick="sendOrVerify()">Send OTP</button>
-    <input class="lginput" style="margin-top:10px" id="lgEmail" data-ph-en="Email ID" data-ph-te="ఇమెయిల్ ID" placeholder="Email ID" inputmode="email">
-    <button class="lgbtn" onclick="doLoginEmail()"><span data-en="Continue with email" data-te="ఇమెయిల్ తో కొనసాగండి">Continue with email</span></button>
+    <button class="lgbtn primary" onclick="skipLogin()"><span data-en="Continue without an account" data-te="ఖాతా లేకుండా కొనసాగండి">Continue without an account</span></button>
     <div class="lgerr hidden" id="lgErr"></div>
-    <div class="lgnote" data-en="Demo login - no real verification yet. Real Google sign-in, OTP SMS and email login connect when the free database is set up." data-te="డెమో లాగిన్ - ఇంకా అసలు ధృవీకరణ లేదు. ఉచిత డేటాబేస్ సెటప్ తర్వాత అసలు Google సైన్-ఇన్, OTP SMS, ఇమెయిల్ లాగిన్ వస్తాయి.">Demo login - no real verification yet. Real Google sign-in, OTP SMS and email login connect when the free database is set up.</div>
+    <div class="lgnote" data-en="Login is optional - it only saves your preferences on this phone." data-te="లాగిన్ ఐచ్ఛికం - ఇది మీ ప్రాధాన్యాలను ఈ ఫోన్‌లో మాత్రమే సేవ్ చేస్తుంది.">Login is optional - it only saves your preferences on this phone.</div>
   </div>
 </div>
 
@@ -283,7 +280,7 @@
           <div class="hkicker" data-en="GruhaSeva · Vizag" data-te="గృహసేవ · విశాఖ">GruhaSeva · Vizag</div>
           <h2 data-en="A clean home, every day" data-te="ప్రతిరోజూ శుభ్రమైన ఇల్లు">A clean home, every day</h2>
           <p data-en="From ₹8,000/month" data-te="నెలకు ₹8,000 నుండి">From ₹8,000/month</p>
-          <span class="hcta" data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</span>
+          <span class="hcta" data-en="See workers" data-te="సహాయకులను చూడండి">See workers</span>
         </div>
         <div class="hphoto"><img src="https://images.unsplash.com/photo-1758273238415-01ec03d9ef27?w=440&h=520&fit=crop&q=70" alt="Home cleaning" loading="lazy"></div>
       </div>
@@ -292,7 +289,7 @@
           <div class="hkicker" data-en="GruhaSeva · Vizag" data-te="గృహసేవ · విశాఖ">GruhaSeva · Vizag</div>
           <h2 data-en="Home-style cooks" data-te="ఇంటి రుచులతో వంటవాళ్ళు">Home-style cooks</h2>
           <p data-en="From ₹9,000/month" data-te="నెలకు ₹9,000 నుండి">From ₹9,000/month</p>
-          <span class="hcta" data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</span>
+          <span class="hcta" data-en="See workers" data-te="సహాయకులను చూడండి">See workers</span>
         </div>
         <div class="hphoto"><img src="https://images.unsplash.com/photo-1752920802442-f309a4670a5f?w=440&h=520&fit=crop&q=70" alt="Home cooking" loading="lazy"></div>
       </div>
@@ -301,7 +298,7 @@
           <div class="hkicker" data-en="GruhaSeva · Vizag" data-te="గృహసేవ · విశాఖ">GruhaSeva · Vizag</div>
           <h2 data-en="Babysitters you can trust" data-te="నమ్మకమైన బేబీసిట్టర్లు">Babysitters you can trust</h2>
           <p data-en="From ₹600/day" data-te="రోజుకు ₹600 నుండి">From ₹600/day</p>
-          <span class="hcta" data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</span>
+          <span class="hcta" data-en="See workers" data-te="సహాయకులను చూడండి">See workers</span>
         </div>
         <div class="hphoto"><img src="https://images.unsplash.com/photo-1768657891765-2c5619ba1914?w=440&h=520&fit=crop&q=70" alt="Babysitter with child" loading="lazy"></div>
       </div>
@@ -310,7 +307,7 @@
           <div class="hkicker" data-en="GruhaSeva · Vizag" data-te="గృహసేవ · విశాఖ">GruhaSeva · Vizag</div>
           <h2 data-en="Gentle care for your elders" data-te="మీ పెద్దలకు ప్రేమతో సంరక్షణ">Gentle care for your elders</h2>
           <p data-en="From ₹700/day" data-te="రోజుకు ₹700 నుండి">From ₹700/day</p>
-          <span class="hcta" data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</span>
+          <span class="hcta" data-en="See workers" data-te="సహాయకులను చూడండి">See workers</span>
         </div>
         <div class="hphoto"><img src="https://images.unsplash.com/photo-1722765309884-92fd277e4f41?w=440&h=520&fit=crop&q=70" alt="Elder care" loading="lazy"></div>
       </div>
@@ -322,6 +319,7 @@
     <svg class="icn" width="18" height="18" style="color:#a39eb8"><use href="#i-search"/></svg>
     <input id="searchBox" data-ph-en="Search cooks, cleaning, areas..." data-ph-te="వంట, శుభ్రం, ఏరియాలు వెతకండి..." placeholder="Search cooks, cleaning, areas...">
   </div>
+  <div class="sugs hidden" id="sugs"></div>
 
   <div class="htitle" data-en="What do you need?" data-te="మీకు ఏమి కావాలి?">What do you need?</div>
   <div class="grid" id="svcGrid"></div>
@@ -330,7 +328,7 @@
   <div class="steps">
     <div><b>1.</b> <span data-en="Pick a service and set your location" data-te="సేవను ఎంచుకుని, మీ లొకేషన్ సెట్ చేయండి">Pick a service and set your location</span></div>
     <div><b>2.</b> <span data-en="See nearby verified workers with prices" data-te="ధరలతో దగ్గరలోని ధృవీకరించిన సహాయకులను చూడండి">See nearby verified workers with prices</span></div>
-    <div><b>3.</b> <span data-en="Call or book - pay after the work" data-te="కాల్ లేదా బుక్ చేయండి - పని అయ్యాక చెల్లించండి">Call or book - pay after the work</span></div>
+    <div><b>3.</b> <span data-en="Call the worker - pay after the work" data-te="సహాయకుడికి కాల్ చేయండి - పని అయ్యాక చెల్లించండి">Call the worker - pay after the work</span></div>
   </div>
 </div>
 
@@ -345,28 +343,10 @@
     <svg class="icn chev" width="18" height="18"><use href="#i-chev"/></svg>
   </div>
   <div class="htitle" id="workerTitle">Workers</div>
-  <div class="demonote"><svg class="icn" width="15" height="15"><use href="#i-warn"/></svg><span data-en="Demo app: names and numbers are fake, so calls will not connect. In the real app you call the worker directly - calls only, no WhatsApp or chat." data-te="డెమో యాప్: పేర్లు, నంబర్లు అసలు కావు, కాబట్టి కాల్ కనెక్ట్ కాదు. అసలు యాప్‌లో సహాయకుడికి నేరుగా కాల్ చేస్తారు - వాట్సాప్ లేదా చాట్ ఉండదు.">Demo app: names and numbers are fake, so calls will not connect. In the real app you call the worker directly - calls only, no WhatsApp or chat.</span></div>
+
   <div class="fchips" id="filterChips"></div>
   <div class="fchips" id="sortChips"></div>
   <div id="workerList"></div>
-</div>
-
-<!-- BOOKINGS VIEW -->
-<div class="view hidden" id="viewBookings">
-  <div class="htitle" data-en="My bookings" data-te="నా బుకింగ్‌లు">My bookings</div>
-  <div id="bookingList"></div>
-</div>
-
-<!-- SUCCESS VIEW -->
-<div class="view hidden" id="viewSuccess">
-  <div class="success">
-    <div class="ok" style="animation:pop .5s cubic-bezier(.2,.9,.3,1.2) both"><svg width="38" height="38" viewBox="0 0 38 38"><path d="M8 20l7 7 15-16" fill="none" stroke="#16a34a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:38;stroke-dashoffset:38;animation:draw .55s .3s ease-out forwards"/></svg></div>
-    <h2 data-en="Booking placed!" data-te="బుకింగ్ అయింది!">Booking placed!</h2>
-    <div id="successAv" style="margin:12px auto 4px;display:flex;justify-content:center"></div>
-    <p id="successText"></p>
-    <button class="confirmbtn" onclick="showBookings()" data-en="View my bookings" data-te="నా బుకింగ్‌లు చూడండి">View my bookings</button>
-    <button class="cancelbtn" onclick="goHome()" data-en="Back to home" data-te="హోమ్‌కు వెళ్ళండి">Back to home</button>
-  </div>
 </div>
 
 <!-- LOCATION SHEET -->
@@ -384,34 +364,21 @@
   </div>
 </div>
 
-<!-- BOOKING SHEET -->
-<div class="sheetbg hidden" id="bookSheet">
+<!-- WORKER INFO SHEET -->
+<div class="sheetbg hidden" id="infoSheet">
   <div class="sheet">
-    <h3 data-en="Book this worker" data-te="ఈ సహాయకుడిని బుక్ చేయండి">Book this worker</h3>
-    <p class="ssub" data-en="Demo - no real booking is made" data-te="డెమో - అసలు బుకింగ్ కాదు">Demo - no real booking is made</p>
     <div class="bk">
-      <div class="av" id="bkAv"></div>
-      <div>
-        <h4 id="bkName"></h4>
-        <div class="bm" id="bkMeta"></div>
-      </div>
+      <div class="av" id="inAv"></div>
+      <div><h4 id="inName"></h4><div class="bm" id="inMeta"></div></div>
     </div>
-    <div class="blabel" data-en="Date" data-te="తేదీ">Date</div>
-    <input type="date" class="dateinput" id="bkDate">
-    <div class="blabel" data-en="Time" data-te="సమయం">Time</div>
-    <div class="chips">
-      <button class="chip on" data-t="Morning" data-en="Morning" data-te="ఉదయం" onclick="pickChip(this)">Morning</button>
-      <button class="chip" data-t="Afternoon" data-en="Afternoon" data-te="మధ్యాహ్నం" onclick="pickChip(this)">Afternoon</button>
-      <button class="chip" data-t="Evening" data-en="Evening" data-te="సాయంత్రం" onclick="pickChip(this)">Evening</button>
-    </div>
-    <div style="height:14px"></div>
-    <button class="confirmbtn" onclick="confirmBooking()" data-en="Confirm booking" data-te="బుకింగ్ నిర్ధారించండి">Confirm booking</button>
-    <button class="cancelbtn" onclick="closeBook()" data-en="Cancel" data-te="రద్దు">Cancel</button>
+    <div id="inRows" style="margin:10px 0 16px"></div>
+    <a class="confirmbtn" id="inCall" href="#" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none"><svg class="icn" width="17" height="17"><use href="#i-phone"/></svg> <span id="inCallTxt">Call now</span></a>
+    <button class="cancelbtn" onclick="closeInfo()" data-en="Close" data-te="మూసివేయండి">Close</button>
   </div>
 </div>
 
 <div class="foot">
-  <div class="demoline"><svg class="icn" width="13" height="13" style="color:#b45309"><use href="#i-warn"/></svg> <span data-en="DEMO CONCEPT - sample data only, no real workers or bookings" data-te="డెమో కాన్సెప్ట్ - నమూనా డేటా మాత్రమే">DEMO CONCEPT - sample data only, no real workers or bookings</span></div>
+
   <div data-en="GruhaSeva by ITPrior Innovations, Visakhapatnam" data-te="ITPrior Innovations, విశాఖపట్నం చే GruhaSeva">GruhaSeva by ITPrior Innovations, Visakhapatnam</div>
 </div>
 
@@ -420,7 +387,6 @@
   <div class="sheet">
     <h3 id="pfName">-</h3>
     <p class="ssub" id="pfVia">-</p>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:14px" data-en="Demo account stored only on this phone. Real accounts sync when the free database is connected." data-te="డెమో ఖాతా ఈ ఫోన్‌లో మాత్రమే ఉంటుంది. ఉచిత డేటాబేస్ కనెక్ట్ అయ్యాక అసలు ఖాతాలు సింక్ అవుతాయి.">Demo account stored only on this phone. Real accounts sync when the free database is connected.</p>
     <button class="confirmbtn" onclick="signOut()" data-en="Sign out" data-te="సైన్ అవుట్">Sign out</button>
     <button class="cancelbtn" onclick="closeProfile()" data-en="Close" data-te="మూసివేయండి">Close</button>
   </div>
@@ -430,9 +396,8 @@
   <div class="sheetbg hidden" id="helpSheet">
   <div class="sheet">
     <h3 data-en="Help" data-te="సహాయం">Help</h3>
-    <p class="ssub" data-en="Demo app - this is not a real support line" data-te="డెమో యాప్ - ఇది అసలు సహాయ లైన్ కాదు">Demo app - this is not a real support line</p>
-    <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px" data-en="In the real app you call GruhaSeva support or the worker directly. Calls only - no WhatsApp or chat. Demo number: 90000 00000 (will not connect)." data-te="అసలు యాప్‌లో GruhaSeva సహాయానికి లేదా సహాయకుడికి నేరుగా కాల్ చేస్తారు. కాల్ మాత్రమే - వాట్సాప్ లేదా చాట్ ఉండదు. డెమో నంబర్: 90000 00000 (కనెక్ట్ కాదు).">In the real app you call GruhaSeva support or the worker directly. Calls only - no WhatsApp or chat. Demo number: 90000 00000 (will not connect).</p>
-    <a class="confirmbtn" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none" href="tel:+919000000000"><svg class="icn" width="17" height="17"><use href="#i-phone"/></svg> <span data-en="Call support (demo)" data-te="సహాయానికి కాల్ (డెమో)">Call support (demo)</span></a>
+    <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px" data-en="Call GruhaSeva support or the worker directly. Calls only - no WhatsApp or chat." data-te="GruhaSeva సహాయానికి లేదా సహాయకుడికి నేరుగా కాల్ చేయండి. కాల్ మాత్రమే - వాట్సాప్ లేదా చాట్ ఉండదు.">Call GruhaSeva support or the worker directly. Calls only - no WhatsApp or chat.</p>
+    <a class="confirmbtn" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none" href="tel:+919000000000"><svg class="icn" width="17" height="17"><use href="#i-phone"/></svg> <span data-en="Call support" data-te="సహాయానికి కాల్ చేయండి">Call support</span></a>
     <button class="cancelbtn" onclick="closeHelp()" data-en="Close" data-te="మూసివేయండి">Close</button>
   </div>
 </div>
@@ -441,7 +406,6 @@
 <nav>
   <div class="tabs">
     <button class="tab on" id="tabHome" onclick="goHome()"><svg class="icn" width="22" height="22"><use href="#i-home"/></svg><span data-en="Home" data-te="హోమ్">Home</span></button>
-    <button class="tab" id="tabBookings" onclick="showBookings()"><svg class="icn" width="22" height="22"><use href="#i-cal"/></svg><span data-en="Bookings" data-te="బుకింగ్‌లు">Bookings</span></button>
     <button class="tab" id="tabHelp" onclick="goHelp()"><svg class="icn" width="22" height="22"><use href="#i-help"/></svg><span data-en="Help" data-te="సహాయం">Help</span></button>
   </div>
 </nav>
@@ -452,6 +416,7 @@
 <audio id="au-elder" src="audio/elder.mp3" preload="none"></audio>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 /* ================= DATA (fake demo data, Vizag colonies) ================= */
 const SERVICES = {
@@ -476,25 +441,24 @@ const AREAS = {
   'Pendurthi':[17.770,83.190]
 };
 const SAMPLES = [
-  {name:'Demo Worker A', skill:'cook',  area:'MVP Colony',     salary:14000, rating:4.9, exp:'6 yrs', phone:'90000 00001', face:'f1'},
-  {name:'Demo Worker B', skill:'clean', area:'Seethammadhara', salary:11000, rating:4.6, exp:'4 yrs', phone:'90000 00002', face:'f5'},
-  {name:'Demo Worker C', skill:'baby',  area:'Dwaraka Nagar',  salary:15000, rating:4.8, exp:'8 yrs', phone:'90000 00003', face:'f2'},
-  {name:'Demo Worker D', skill:'elder', area:'Gajuwaka',       salary:16000, rating:4.7, exp:'5 yrs', phone:'90000 00004', face:'f3'},
-  {name:'Demo Worker E', skill:'cook',  area:'Madhurawada',    salary:12500, rating:4.5, exp:'3 yrs', phone:'90000 00005', face:'m1'},
-  {name:'Demo Worker F', skill:'clean', area:'Akkayyapalem',   salary:10000, rating:4.8, exp:'7 yrs', phone:'90000 00006', face:'f4'},
-  {name:'Demo Worker G', skill:'baby',  area:'Rushikonda',     salary:17000, rating:4.9, exp:'10 yrs',phone:'90000 00007', face:'f1'},
-  {name:'Demo Worker H', skill:'elder', area:'NAD Junction',   salary:15000, rating:4.4, exp:'4 yrs', phone:'90000 00008', face:'m2'},
-  {name:'Demo Worker I', skill:'cook',  area:'Gopalapatnam',   salary:11500, rating:4.6, exp:'5 yrs', phone:'90000 00009', face:'f4'},
-  {name:'Demo Worker J', skill:'clean', area:'MVP Colony',     salary:12000, rating:4.7, exp:'6 yrs', phone:'90000 00010', face:'f3'},
-  {name:'Demo Worker K', skill:'baby',  area:'Seethammadhara', salary:14500, rating:4.5, exp:'5 yrs', phone:'90000 00011', face:'f5'},
-  {name:'Demo Worker L', skill:'elder', area:'Pendurthi',      salary:13500, rating:4.6, exp:'6 yrs', phone:'90000 00012', face:'f2'}
+  {name:'Anitha Kumari', skill:'cook',  area:'MVP Colony',     salary:14000, rating:4.9, exp:'6 yrs', phone:'90000 00001', face:'f1'},
+  {name:'Lakshmi Devi', skill:'clean', area:'Seethammadhara', salary:11000, rating:4.6, exp:'4 yrs', phone:'90000 00002', face:'f5'},
+  {name:'Sunitha Rani', skill:'baby',  area:'Dwaraka Nagar',  salary:15000, rating:4.8, exp:'8 yrs', phone:'90000 00003', face:'f2'},
+  {name:'Saraswathi Amma', skill:'elder', area:'Gajuwaka',       salary:16000, rating:4.7, exp:'5 yrs', phone:'90000 00004', face:'f3'},
+  {name:'Ramesh Babu', skill:'cook',  area:'Madhurawada',    salary:12500, rating:4.5, exp:'3 yrs', phone:'90000 00005', face:'m1'},
+  {name:'Mary Ratnam', skill:'clean', area:'Akkayyapalem',   salary:10000, rating:4.8, exp:'7 yrs', phone:'90000 00006', face:'f4'},
+  {name:'Kamala Devi', skill:'baby',  area:'Rushikonda',     salary:17000, rating:4.9, exp:'10 yrs',phone:'90000 00007', face:'f1'},
+  {name:'Venkatesh Rao', skill:'elder', area:'NAD Junction',   salary:15000, rating:4.4, exp:'4 yrs', phone:'90000 00008', face:'m2'},
+  {name:'Sujatha Rani', skill:'cook',  area:'Gopalapatnam',   salary:11500, rating:4.6, exp:'5 yrs', phone:'90000 00009', face:'f4'},
+  {name:'Padma Vathi', skill:'clean', area:'MVP Colony',     salary:12000, rating:4.7, exp:'6 yrs', phone:'90000 00010', face:'f3'},
+  {name:'Jyothi Sri', skill:'baby',  area:'Seethammadhara', salary:14500, rating:4.5, exp:'5 yrs', phone:'90000 00011', face:'f5'},
+  {name:'Rajani Devi', skill:'elder', area:'Pendurthi',      salary:13500, rating:4.6, exp:'6 yrs', phone:'90000 00012', face:'f2'}
 ];
 
 /* ================= STATE ================= */
 let lang = localStorage.getItem('gs_lang') || 'en';
 let curService = null;
 let userLoc = null;
-let bookingWorker = null;
 let map = null, pin = null;
 
 const $ = id => document.getElementById(id);
@@ -512,19 +476,18 @@ function applyLang(){
   document.documentElement.lang = lang;
   updateOtpBtn();
 }
-function toggleLang(){ lang = (lang==='en')?'te':'en'; localStorage.setItem('gs_lang',lang); applyLang(); renderServices(); if(curService) renderWorkers(); renderBookings(); }
+function toggleLang(){ lang = (lang==='en')?'te':'en'; localStorage.setItem('gs_lang',lang); applyLang(); renderServices(); if(curService) renderWorkers(); }
 
 /* ================= NAV ================= */
 function setTab(id){
-  ['tabHome','tabBookings','tabHelp'].forEach(t=>$(t).classList.toggle('on', t===id));
+  ['tabHome','tabHelp'].forEach(t=>$(t).classList.toggle('on', t===id));
 }
 function show(id){
-  ['viewHome','viewWorkers','viewSuccess','viewBookings'].forEach(v=>$(v).classList.toggle('hidden', v!==id));
-  $('backBtn').classList.toggle('hidden', id==='viewHome' || id==='viewBookings');
+  ['viewHome','viewWorkers'].forEach(v=>$(v).classList.toggle('hidden', v!==id));
+  $('backBtn').classList.toggle('hidden', id==='viewHome');
   window.scrollTo(0,0);
 }
-function goHome(){ curService=null; $('searchBox').value=''; setTab('tabHome'); show('viewHome'); }
-function showBookings(){ setTab('tabBookings'); renderBookings(); show('viewBookings'); }
+function goHome(){ curService=null; $('searchBox').value=''; hideSugs(); setTab('tabHome'); show('viewHome'); }
 function goHelp(){ $('helpSheet').classList.remove('hidden'); }
 function closeHelp(){ $('helpSheet').classList.add('hidden'); }
 
@@ -576,7 +539,7 @@ function renderWorkers(){
   if(sortMode==='price') list.sort((a,b)=>Number(a.salary)-Number(b.salary));
   else if(sortMode==='rating' || !userLoc) list.sort((a,b)=>(b.rating||0)-(a.rating||0));
   else list.sort((a,b)=>a.d-b.d);
-  if(!list.length){ $('workerList').innerHTML = `<div class="empty">${lang==='te'?'ఈ ప్రాంతంలో సహాయకులు లేరు (డెమో డేటా)':'No workers found (demo data)'}</div>`; return; }
+  if(!list.length){ $('workerList').innerHTML = `<div class="empty">${lang==='te'?'ఈ ప్రాంతంలో సహాయకులు లేరు':'No workers found'}</div>`; return; }
   $('workerList').innerHTML = list.map((w,i)=>{ const ws = SERVICES[w.skill]; return `
     <div class="wcard">
       <div class="wtop">
@@ -590,11 +553,11 @@ function renderWorkers(){
       </div>
       <div>
         ${userLoc && w.d!==undefined ? `<span class="wdist"><svg class="icn" width="12" height="12"><use href="#i-pin"/></svg> ${w.d.toFixed(1)} ${lang==='te'?'కి.మీ దూరం':'km away'}</span>` : ''}
-        <span class="wphone"><svg class="icn" width="12" height="12"><use href="#i-phone"/></svg> ${esc(w.phone||'90000 00000')} · ${lang==='te'?'డమ్మీ నంబర్ - కనెక్ట్ కాదు':'demo number - will not connect'}</span>
+        <span class="wphone"><svg class="icn" width="12" height="12"><use href="#i-phone"/></svg> ${esc(w.phone||'90000 00000')}</span>
       </div>
       <div class="wactions">
         <a class="btn call" href="tel:+91${(w.phone||'9000000000').replace(/\s/g,'')}"><svg class="icn" width="16" height="16"><use href="#i-phone"/></svg> ${lang==='te'?'కాల్':'Call'}</a>
-        <button class="btn book" onclick="openBooking(${i})"><svg class="icn" width="16" height="16" style="color:#fff"><use href="#i-checkline"/></svg> ${lang==='te'?'బుక్ చేయండి':'Book'}</button>
+        <button class="btn info" onclick="openInfo(${i})"><svg class="icn" width="16" height="16"><use href="#i-info"/></svg> ${lang==='te'?'వివరాలు':'Get info'}</button>
       </div>
     </div>`; }).join('');
   window._list = list;
@@ -618,60 +581,65 @@ function heroAuto(){ clearInterval(heroTimer); heroTimer=setInterval(()=>heroGo(
   h.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40){heroGo(heroIdx+(dx<0?1:-1));heroAuto();}},{passive:true});
 })();
 
-/* ================= LOGIN (demo) ================= */
-let otpSent=false;
+/* ================= LOGIN (optional - Google or skip) ================= */
+const GOOGLE_CLIENT_ID=''; /* free OAuth client ID from Google Cloud Console; when set, real Google sign-in activates */
 function getUser(){ try{return JSON.parse(localStorage.getItem('gs_user')||'null');}catch(e){return null;} }
 function requireLogin(){
-  const u=getUser();
-  $('loginScreen').classList.toggle('hidden',!!u);
+  const u=getUser(), skipped=localStorage.getItem('gs_skip')==='1';
+  $('loginScreen').classList.toggle('hidden', !!(u||skipped));
   $('avatarBtn').classList.toggle('hidden',!u);
-  if(u) $('avatarBtn').textContent=(u.name||'D')[0].toUpperCase();
+  if(u) $('avatarBtn').textContent=(u.name||'U')[0].toUpperCase();
 }
-function updateOtpBtn(){ const b=$('otpBtn'); if(b) b.textContent = otpSent ? (lang==='te'?'ధృవీకరించి కొనసాగండి':'Verify & continue') : (lang==='te'?'OTP పంపండి':'Send OTP'); }
-function sendOrVerify(){
+function skipLogin(){ localStorage.setItem('gs_skip','1'); requireLogin(); }
+function googleLogin(){
   const err=$('lgErr');
-  if(!otpSent){
-    const m=$('lgMobile').value.trim();
-    if(!/^\d{10}$/.test(m)){ err.textContent = lang==='te'?'సరైన 10-అంకెల నంబర్ ఇవ్వండి':'Enter a valid 10-digit mobile number'; err.classList.remove('hidden'); return; }
-    err.classList.add('hidden'); otpSent=true; $('otpRow').classList.remove('hidden'); updateOtpBtn();
-  } else {
-    const c=$('lgOtp').value.trim();
-    if(!/^\d{6}$/.test(c)){ err.textContent = lang==='te'?'6-అంకెల OTP ఇవ్వండి':'Enter the 6-digit OTP'; err.classList.remove('hidden'); return; }
-    err.classList.add('hidden'); doLogin('mobile', $('lgMobile').value.trim());
-  }
+  if(!GOOGLE_CLIENT_ID){ err.textContent=lang==='te'?'Google సైన్-ఇన్ ఇంకా కనెక్ట్ కాలేదు':'Google sign-in is not connected yet'; err.classList.remove('hidden'); return; }
+  err.classList.add('hidden');
+  google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID, callback:r=>{
+    try{ const p=JSON.parse(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); doLogin('google', p.email||'', p.name||''); }catch(e){}
+  }});
+  google.accounts.id.prompt();
 }
-function doLoginEmail(){
-  const e=$('lgEmail').value.trim(), err=$('lgErr');
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ err.textContent = lang==='te'?'సరైన ఇమెయిల్ ఇవ్వండి':'Enter a valid email'; err.classList.remove('hidden'); return; }
-  err.classList.add('hidden'); doLogin('email', e);
-}
-function doLogin(via,id){
-  const name=$('lgName').value.trim()||'Demo User';
-  localStorage.setItem('gs_user',JSON.stringify({name,via,id,ts:Date.now()}));
+function doLogin(via,id,name){
+  localStorage.setItem('gs_user',JSON.stringify({name:name||'User',via,id,ts:Date.now()}));
   requireLogin();
 }
 function openProfile(){
   const u=getUser(); if(!u) return;
   $('pfName').textContent=u.name;
-  const viaLabel={google:'Google',mobile:(lang==='te'?'మొబైల్':'Mobile'),email:(lang==='te'?'ఇమెయిల్':'Email')}[u.via]||u.via;
+  const viaLabel={google:'Google'}[u.via]||u.via;
   $('pfVia').textContent=(lang==='te'?'లాగిన్: ':'Signed in with ')+viaLabel;
   $('profileSheet').classList.remove('hidden');
 }
 function closeProfile(){ $('profileSheet').classList.add('hidden'); }
 function signOut(){
-  localStorage.removeItem('gs_user'); closeProfile();
-  otpSent=false; $('otpRow').classList.add('hidden'); updateOtpBtn();
-  requireLogin();
+  localStorage.removeItem('gs_user'); closeProfile(); requireLogin();
 }
 
-/* ================= SEARCH ================= */
-$('searchBox').addEventListener('focus', ()=>{
-  if(!curService){ curService='all'; setTab('tabHome'); renderWorkers(); show('viewWorkers'); }
+/* ================= SEARCH (category suggestions) ================= */
+const SUGK = {cook:'vanta cooking chef food khana meal', clean:'maid cleaning safai jhadu sweeping mopping', baby:'babysitter nanny kids children child', elder:'elder care old parents attendant nurse senior'};
+function hideSugs(){ $('sugs').classList.add('hidden'); }
+function renderSugs(){
+  const q = ($('searchBox').value||'').toLowerCase().trim();
+  const list = Object.keys(SERVICES).filter(k=>{ const sc=SERVICES[k]; return !q || (sc.en+' '+sc.te+' '+sc.tte+' '+SUGK[k]).toLowerCase().includes(q); });
+  $('sugs').innerHTML = list.length ? list.map(k=>{ const sc=SERVICES[k]; return `
+    <button class="sug" onclick="sugPick('${k}')">
+      <span class="sic"><svg class="icn" width="18" height="18"><use href="#${sc.icon}"/></svg></span>
+      <b>${lang==='te'?sc.tte:sc.en}</b>
+      <span>₹${sc.from.toLocaleString('en-IN')}${lang==='te'?sc.unit_te:sc.unit_en} ${lang==='te'?'నుండి':'onwards'}</span>
+    </button>`; }).join('')
+    : `<div style="padding:12px 14px;color:var(--muted);font-size:13.5px">${lang==='te'?'సరిపోలిన సేవ లేదు':'No matching service'}</div>`;
+  $('sugs').classList.remove('hidden');
+}
+function sugPick(k){ hideSugs(); $('searchBox').value=''; $('searchBox').blur(); pickService(k); }
+$('searchBox').addEventListener('focus', ()=>{ if(!curService) renderSugs(); });
+$('searchBox').addEventListener('input', ()=>{ if(curService){ renderWorkers(); return; } renderSugs(); });
+$('searchBox').addEventListener('keydown', e=>{
+  if(e.key!=='Enter') return;
+  hideSugs();
+  if($('searchBox').value.trim() && !curService){ curService='all'; setTab('tabHome'); renderWorkers(); show('viewWorkers'); }
 });
-$('searchBox').addEventListener('input', ()=>{
-  if(!curService && $('searchBox').value.trim()){ curService='all'; setTab('tabHome'); show('viewWorkers'); }
-  if(curService) renderWorkers();
-});
+$('searchBox').addEventListener('blur', ()=> setTimeout(hideSugs, 180));
 
 /* ================= LOCATION ================= */
 function openLocSheet(){
@@ -728,50 +696,23 @@ function applyLoc(){
   renderWorkers();
 }
 
-/* ================= BOOKING ================= */
-function openBooking(i){
-  bookingWorker = window._list[i];
-  const s = SERVICES[bookingWorker.skill];
-  $('bkAv').innerHTML = `<img class="avphoto" style="width:100%;height:100%" src="${FACES[bookingWorker.face]||FACES.f1}" alt="">`;
-  $('bkName').textContent = bookingWorker.name;
-  $('bkMeta').textContent = `${lang==='te'?s.te:s.en} · ${bookingWorker.area} · ₹${Number(bookingWorker.salary).toLocaleString('en-IN')}${lang==='te'?s.unit_te:s.unit_en}`;
-  const d = new Date(Date.now()+86400000);
-  $('bkDate').value = d.toISOString().slice(0,10);
-  $('bookSheet').classList.remove('hidden');
+/* ================= WORKER INFO + CALL ================= */
+function openInfo(i){
+  const w = window._list[i], sc = SERVICES[w.skill];
+  $('inAv').innerHTML = `<img class="avphoto" style="width:100%;height:100%" src="${FACES[w.face]||FACES.f1}" alt="">`;
+  $('inName').textContent = w.name;
+  $('inMeta').textContent = `${lang==='te'?sc.te:sc.en} · ${w.area}`;
+  $('inRows').innerHTML = [
+    [lang==='te'?'ధర':'Price', `₹${Number(w.salary).toLocaleString('en-IN')}${lang==='te'?sc.unit_te:sc.unit_en}`],
+    [lang==='te'?'రేటింగ్':'Rating', `★ ${(w.rating||4.5).toFixed(1)}`],
+    [lang==='te'?'అనుభవం':'Experience', w.exp],
+    [lang==='te'?'ఫోన్':'Phone', w.phone]
+  ].map(r=>`<div class="inrow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+  $('inCall').href = `tel:+91${(w.phone||'9000000000').replace(/\s/g,'')}`;
+  $('inCallTxt').textContent = lang==='te'?'ఇప్పుడే కాల్ చేయండి':'Call now';
+  $('infoSheet').classList.remove('hidden');
 }
-function closeBook(){ $('bookSheet').classList.add('hidden'); }
-function pickChip(el){ document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on')); el.classList.add('on'); }
-function confirmBooking(){
-  const slot = document.querySelector('.chip.on').dataset.t;
-  const slotTe = {Morning:'ఉదయం', Afternoon:'మధ్యాహ్నం', Evening:'సాయంత్రం'}[slot];
-  const date = $('bkDate').value;
-  const arr=(()=>{try{return JSON.parse(localStorage.getItem('gs_bookings')||'[]');}catch(e){return []}})();
-  arr.push({name:bookingWorker.name, skill:bookingWorker.skill, area:bookingWorker.area, face:bookingWorker.face, date, slot});
-  localStorage.setItem('gs_bookings', JSON.stringify(arr));
-  closeBook();
-  $('successAv').innerHTML = `<img class="avphoto" style="width:64px;height:64px;flex:none;border-radius:20px" src="${FACES[bookingWorker.face]||FACES.f1}" alt="">`;
-  $('successText').textContent = lang==='te'
-    ? `${bookingWorker.name} · ${date} · ${slotTe}. అసలు యాప్‌లో సహాయకుడు కాల్‌లో నిర్ధారిస్తారు.`
-    : `${bookingWorker.name} · ${date} · ${slot}. In the real app the worker confirms by call.`;
-  show('viewSuccess');
-}
-
-/* ================= BOOKINGS LIST ================= */
-function renderBookings(){
-  const arr=(()=>{try{return JSON.parse(localStorage.getItem('gs_bookings')||'[]');}catch(e){return []}})();
-  if(!arr.length){
-    $('bookingList').innerHTML = `<div class="empty">${lang==='te'?'ఇంకా బుకింగ్‌లు లేవు. ఒక సేవను ఎంచుకుని బుక్ చేయండి.':'No bookings yet. Pick a service and book a worker.'}</div>`;
-    return;
-  }
-  $('bookingList').innerHTML = arr.slice().reverse().map(b=>{
-    const s = SERVICES[b.skill] || SERVICES.clean;
-    return `<div class="bkcard">
-      <img class="avphoto" style="width:42px;height:42px;flex:none;border-radius:12px" src="${FACES[b.face]||FACES.f1}" alt="">
-      <div><h4>${esc(b.name)}</h4><div class="bm">${lang==='te'?s.te:s.en} · ${esc(b.area)} · ${esc(b.date)} · ${esc(b.slot)}</div></div>
-      <span class="pend">${lang==='te'?'నిర్ధారణ పెండింగ్':'Pending confirmation'}</span>
-    </div>`;
-  }).join('');
-}
+function closeInfo(){ $('infoSheet').classList.add('hidden'); }
 
 /* ================= VOICE ================= */
 const SAY = {
