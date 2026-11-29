@@ -6,6 +6,9 @@
 <title>GruhaSeva - Book Home Help in Vizag (Demo)</title>
 <meta name="description" content="Demo concept: find and book nearby maids, cooks, babysitters and elder care in Visakhapatnam. Sample data only.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%237c3aed'/%3E%3Cpath fill-rule='evenodd' fill='white' d='M32 12 12 30h5v20h30V30h5L32 12zm0 26.4c-2-2.8-6.6-1.4-6.6 2.2 0 3.8 6.6 7.8 6.6 7.8s6.6-4 6.6-7.8c0-3.6-4.6-5-6.6-2.2z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root{
@@ -15,7 +18,9 @@
     --amber:#f59e0b; --green:#25d366; --red:#dc2626;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  body{font-family:'Inter','Noto Sans Telugu',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  h1,h2,h3,h4,.btn,.hcta,.confirmbtn,.locbtn,.tab,.logo{letter-spacing:-.01em}
+  .hero h2{letter-spacing:-.02em;font-weight:800}
   svg.icn{display:block}
   .hidden{display:none !important}
 
@@ -269,7 +274,7 @@
     <svg class="icn chev" width="18" height="18"><use href="#i-chev"/></svg>
   </div>
 
-  <div class="hello"><b data-en="Namaste!" data-te="నమస్తే!">Namaste!</b> <span data-en="What can we take care of at home today?" data-te="ఈరోజు ఇంట్లో ఏ పని చేయించుకుంటారు?">What can we take care of at home today?</span></div>
+  <div class="hello"><b data-en="Namaste!" data-te="నమస్తే!">Namaste!</b></div>
 
   <div class="hero" id="hero">
     <div class="slides" id="heroSlides">
@@ -277,7 +282,7 @@
         <div class="htxt">
           <div class="hkicker" data-en="GruhaSeva · Vizag" data-te="గృహసేవ · విశాఖ">GruhaSeva · Vizag</div>
           <h2 data-en="A clean home, every day" data-te="ప్రతిరోజూ శుభ్రమైన ఇల్లు">A clean home, every day</h2>
-          <p data-en="Verified cleaners near you · from ₹8,000/month" data-te="మీ దగ్గర ధృవీకరించిన సహాయకులు · నెలకు ₹8,000 నుండి">Verified cleaners near you · from ₹8,000/month</p>
+          <p data-en="From ₹8,000/month" data-te="నెలకు ₹8,000 నుండి">From ₹8,000/month</p>
           <span class="hcta" data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</span>
         </div>
         <div class="hphoto"><img src="https://images.unsplash.com/photo-1758273238415-01ec03d9ef27?w=440&h=520&fit=crop&q=70" alt="Home cleaning" loading="lazy"></div>
@@ -286,7 +291,7 @@
         <div class="htxt">
           <div class="hkicker" data-en="GruhaSeva · Vizag" data-te="గృహసేవ · విశాఖ">GruhaSeva · Vizag</div>
           <h2 data-en="Home-style cooks" data-te="ఇంటి రుచులతో వంటవాళ్ళు">Home-style cooks</h2>
-          <p data-en="Trusted cooks near you · from ₹9,000/month" data-te="నమ్మకమైన వంటవాళ్ళు · నెలకు ₹9,000 నుండి">Trusted cooks near you · from ₹9,000/month</p>
+          <p data-en="From ₹9,000/month" data-te="నెలకు ₹9,000 నుండి">From ₹9,000/month</p>
           <span class="hcta" data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</span>
         </div>
         <div class="hphoto"><img src="https://images.unsplash.com/photo-1752920802442-f309a4670a5f?w=440&h=520&fit=crop&q=70" alt="Home cooking" loading="lazy"></div>
@@ -295,7 +300,7 @@
         <div class="htxt">
           <div class="hkicker" data-en="GruhaSeva · Vizag" data-te="గృహసేవ · విశాఖ">GruhaSeva · Vizag</div>
           <h2 data-en="Babysitters you can trust" data-te="నమ్మకమైన బేబీసిట్టర్లు">Babysitters you can trust</h2>
-          <p data-en="Gentle care for your kids · from ₹600/day" data-te="మీ పిల్లలకు ప్రేమతో సంరక్షణ · రోజుకు ₹600 నుండి">Gentle care for your kids · from ₹600/day</p>
+          <p data-en="From ₹600/day" data-te="రోజుకు ₹600 నుండి">From ₹600/day</p>
           <span class="hcta" data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</span>
         </div>
         <div class="hphoto"><img src="https://images.unsplash.com/photo-1768657891765-2c5619ba1914?w=440&h=520&fit=crop&q=70" alt="Babysitter with child" loading="lazy"></div>
@@ -304,7 +309,7 @@
         <div class="htxt">
           <div class="hkicker" data-en="GruhaSeva · Vizag" data-te="గృహసేవ · విశాఖ">GruhaSeva · Vizag</div>
           <h2 data-en="Gentle care for your elders" data-te="మీ పెద్దలకు ప్రేమతో సంరక్షణ">Gentle care for your elders</h2>
-          <p data-en="Trained attendants near you · from ₹700/day" data-te="శిక్షణ పొందిన సహాయకులు · రోజుకు ₹700 నుండి">Trained attendants near you · from ₹700/day</p>
+          <p data-en="From ₹700/day" data-te="రోజుకు ₹700 నుండి">From ₹700/day</p>
           <span class="hcta" data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</span>
         </div>
         <div class="hphoto"><img src="https://images.unsplash.com/photo-1722765309884-92fd277e4f41?w=440&h=520&fit=crop&q=70" alt="Elder care" loading="lazy"></div>
@@ -368,7 +373,7 @@
 <div class="sheetbg hidden" id="locSheet">
   <div class="sheet">
     <h3 data-en="Choose your location" data-te="మీ లొకేషన్ ఎంచుకోండి">Choose your location</h3>
-    <p class="ssub" data-en="Tap the map to drop a pin, or use GPS" data-te="పిన్ వేయడానికి మ్యాప్ ట్యాప్ చేయండి, లేదా GPS వాడండి">Tap the map to drop a pin, or use GPS</p>
+    <p class="ssub" data-en="Drop a pin, or use GPS" data-te="పిన్ వేయండి, లేదా GPS వాడండి">Drop a pin, or use GPS</p>
     <div id="mapbox"></div>
     <div class="locerr hidden" id="locErr"></div>
     <button class="locbtn" onclick="useGPS()"><svg class="icn" width="17" height="17"><use href="#i-target"/></svg> <span data-en="Use my live location" data-te="నా ప్రస్తుత లొకేషన్ వాడు">Use my live location</span></button>
