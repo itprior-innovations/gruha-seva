@@ -3,13 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>GruhaSeva - Home Workers in Vizag</title>
-<meta name="description" content="Find and call nearby maids, cooks, babysitters and elder care in Visakhapatnam.">
+<title>GruhaSeva Vizag - Maids, Cooks, Babysitters & Elder Care in Visakhapatnam</title>
+<link rel="canonical" href="https://itprior-innovations.github.io/gruha-seva/">
+<meta name="theme-color" content="#7c3aed">
+<meta name="keywords" content="maid visakhapatnam, cook vizag, babysitter vizag, elder care visakhapatnam, home help vizag, gruhaseva, వంటవాళ్ళు విశాఖ, బేబీసిట్టర్ విశాఖ">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GruhaSeva">
+<meta property="og:title" content="GruhaSeva Vizag - Maids, Cooks, Babysitters & Elder Care">
+<meta property="og:description" content="Find and call verified maids, home cooks, babysitters and elder care near you in Visakhapatnam. Prices upfront. Telugu + English.">
+<meta property="og:url" content="https://itprior-innovations.github.io/gruha-seva/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1758273238415-01ec03d9ef27?w=440&h=520&fit=crop&q=70">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1758273238415-01ec03d9ef27?w=440&h=520&fit=crop&q=70" fetchpriority="high">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"GruhaSeva","description":"Find and call verified maids, home cooks, babysitters and elder care near you in Visakhapatnam (Vizag).","url":"https://itprior-innovations.github.io/gruha-seva/","areaServed":{"@type":"City","name":"Visakhapatnam"},"address":{"@type":"PostalAddress","addressLocality":"Visakhapatnam","addressRegion":"Andhra Pradesh","addressCountry":"IN"},"priceRange":"₹₹","parentOrganization":{"@type":"Organization","name":"ITPrior Innovations Pvt Ltd"}}
+</script>
+<meta name="description" content="GruhaSeva: find and call verified maids, home cooks, babysitters and elder care near you in Visakhapatnam (Vizag). Prices upfront, Telugu + English support, calls only.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%237c3aed'/%3E%3Cpath fill-rule='evenodd' fill='white' d='M32 7 9 29h6v17h34V29h6L32 7zm0 18.6c-2.1-2.9-6.8-1.5-6.8 2.3 0 4 6.8 8.2 6.8 8.2s6.8-4.2 6.8-8.2c0-3.8-4.7-5.2-6.8-2.3z'/%3E%3Cpath d='M11 52.8c3.5-3 6.9-3 10.4 0s6.9 3 10.6 0 6.9-3 10.6 0 6.9-3 10.4 0' stroke='white' stroke-width='3' stroke-linecap='round' fill='none' opacity='.95'/%3E%3Cpath d='M17.4 58c3.5-3 6.9-3 10.4 0s6.9 3 10.6 0 6.9-3 10.4 0' stroke='white' stroke-width='3' stroke-linecap='round' fill='none' opacity='.65'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
   :root{
     --bg:#f6f6f9; --card:#ffffff; --line:#e9e6f2;
@@ -282,7 +297,7 @@
           <p data-en="From ₹8,000/month" data-te="నెలకు ₹8,000 నుండి">From ₹8,000/month</p>
           <span class="hcta" data-en="See workers" data-te="సహాయకులను చూడండి">See workers</span>
         </div>
-        <div class="hphoto"><img src="https://images.unsplash.com/photo-1758273238415-01ec03d9ef27?w=440&h=520&fit=crop&q=70" alt="Home cleaning" loading="lazy"></div>
+        <div class="hphoto"><img src="https://images.unsplash.com/photo-1758273238415-01ec03d9ef27?w=440&h=520&fit=crop&q=70" alt="Home cleaning" loading="eager" fetchpriority="high"></div>
       </div>
       <div class="slide s-cook" onclick="pickService('cook')">
         <div class="htxt">
@@ -415,7 +430,6 @@
 <audio id="au-baby"  src="audio/baby.mp3"  preload="none"></audio>
 <audio id="au-elder" src="audio/elder.mp3" preload="none"></audio>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 /* ================= DATA (fake demo data, Vizag colonies) ================= */
@@ -642,9 +656,19 @@ $('searchBox').addEventListener('keydown', e=>{
 $('searchBox').addEventListener('blur', ()=> setTimeout(hideSugs, 180));
 
 /* ================= LOCATION ================= */
+let leafletLoading=null;
+function loadLeaflet(){
+  if(window.L) return Promise.resolve();
+  if(leafletLoading) return leafletLoading;
+  leafletLoading=new Promise((res,rej)=>{
+    const l=document.createElement('link'); l.rel='stylesheet'; l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(l);
+    const sc=document.createElement('script'); sc.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; sc.onload=res; sc.onerror=rej; document.body.appendChild(sc);
+  });
+  return leafletLoading;
+}
 function openLocSheet(){
   $('locSheet').classList.remove('hidden');
-  setTimeout(initMap, 50);
+  loadLeaflet().then(()=>setTimeout(initMap,50));
 }
 function closeLocSheet(){ $('locSheet').classList.add('hidden'); $('locErr').classList.add('hidden'); }
 function initMap(){
