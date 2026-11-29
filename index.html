@@ -474,7 +474,7 @@ function applyLang(){
   document.querySelectorAll('[data-ph-en]').forEach(el=>{ el.placeholder = (lang==='te') ? el.dataset.phTe : el.dataset.phEn; });
   $('langToggle').textContent = (lang==='te') ? 'English' : 'తెలుగు';
   document.documentElement.lang = lang;
-  updateOtpBtn();
+  
 }
 function toggleLang(){ lang = (lang==='en')?'te':'en'; localStorage.setItem('gs_lang',lang); applyLang(); renderServices(); if(curService) renderWorkers(); }
 
