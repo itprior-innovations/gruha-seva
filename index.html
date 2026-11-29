@@ -14,12 +14,14 @@
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
   .wrap{max-width:480px;margin:0 auto;padding:0 16px}
+  svg.icn{display:block}
+  svg.inline{display:inline-block;vertical-align:-3px}
 
   /* header */
   header{position:sticky;top:0;z-index:50;background:rgba(15,10,30,.92);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff14}
   .hd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;max-width:480px;margin:0 auto}
   .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px}
-  .logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:18px}
+  .logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center}
   .langbtn{background:var(--card);border:1px solid #ffffff22;color:var(--text);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer}
 
   /* hero */
@@ -40,24 +42,24 @@
   /* services grid */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .svc{background:var(--card);border:1px solid #ffffff12;border-radius:18px;padding:18px 14px;text-align:center;position:relative;overflow:hidden}
-  .svc .ic{font-size:38px;display:block;margin-bottom:8px;filter:drop-shadow(0 4px 8px #0006)}
+  .svc .tile{width:64px;height:64px;margin:0 auto 10px;border-radius:18px;background:linear-gradient(135deg,#4c1d95,#7e22ce);display:grid;place-items:center;box-shadow:0 6px 16px #0007}
   .svc h3{font-size:16px;margin-bottom:2px}
   .svc .te{color:var(--purple2);font-size:13px;margin-bottom:6px}
   .svc .price{color:var(--amber);font-size:13px;font-weight:700}
-  .svc .play{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:#8b5cf633;border:none;color:var(--purple2);font-size:14px;cursor:pointer}
+  .svc .play{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:#8b5cf633;border:none;color:var(--purple2);cursor:pointer;display:grid;place-items:center}
 
   /* steps */
   .step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid #ffffff12;border-radius:16px;padding:14px;margin-bottom:10px}
-  .step .n{flex:0 0 40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:20px}
+  .step .n{flex:0 0 40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center}
   .step h3{font-size:15px;margin-bottom:2px}
   .step p{color:var(--muted);font-size:13px}
 
   /* workers */
   .worker{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid #ffffff12;border-radius:16px;padding:12px;margin-bottom:10px}
-  .worker .av{flex:0 0 52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#4c1d95,#7e22ce);display:grid;place-items:center;font-size:24px}
+  .worker .av{flex:0 0 52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#4c1d95,#7e22ce);display:grid;place-items:center}
   .worker h3{font-size:15px}
   .worker .meta{color:var(--muted);font-size:12.5px}
-  .worker .stars{color:var(--amber);font-size:13px}
+  .worker .stars{color:var(--amber);font-size:13px;letter-spacing:1px}
   .tag-demo{margin-left:auto;flex:0 0 auto;background:#fbbf2422;color:var(--amber);border:1px solid #fbbf2455;font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:8px}
 
   /* contact */
@@ -77,18 +79,48 @@
   #adminForm{display:none}
 
   footer{border-top:1px solid #ffffff14;padding:22px 0 90px;text-align:center;color:var(--muted);font-size:12.5px}
-  footer .demoline{color:var(--amber);font-weight:700;margin-bottom:6px}
+  footer .demoline{color:var(--amber);font-weight:700;margin-bottom:6px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
 
   /* floating whatsapp */
-  .fab{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:28px;text-decoration:none;box-shadow:0 6px 20px #0008;z-index:60}
+  .fab{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 6px 20px #0008;z-index:60}
   @media (min-width:520px){.hero h1{font-size:32px}}
 </style>
 </head>
 <body>
 
+<!-- shared SVG icons -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- house -->
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5 2.8 10.2c-.4.35-.1 1.05.45 1.05H5v8.25c0 .7.55 1.25 1.25 1.25h3.5v-6h4.5v6h3.5c.7 0 1.25-.55 1.25-1.25V11.25h1.75c.55 0 .85-.7.45-1.05L12 2.5z"/></symbol>
+    <!-- speaker -->
+    <symbol id="i-sound" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9v6h4l5 4.5v-15L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <!-- pan with steam (cook) -->
+    <symbol id="i-cook" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8.2 7.2c-.7-.9-.7-1.9 0-2.9M11.6 7.2c-.7-.9-.7-1.9 0-2.9M15 7.2c-.7-.9-.7-1.9 0-2.9"/><path fill="currentColor" d="M2.5 11.5h15v1.6c0 3-2.2 5.4-5 5.4h-1c-2.8 0-5-2.4-5-5.4v-1.6h-4z" opacity=".0"/><path fill="currentColor" d="M3 11h13.5a1 1 0 0 1 1 1v1.4c0 3.2-2.5 5.6-5.6 5.6h-1.3c-3.1 0-5.6-2.4-5.6-5.6V12a1 1 0 0 1 1-1H3z"/><rect x="17.5" y="11.4" width="4.5" height="1.7" rx=".85" fill="currentColor"/><ellipse cx="10" cy="15.4" rx="2.6" ry="1.5" fill="#0f0a1e" opacity=".55"/><circle cx="10" cy="15.1" r="1.15" fill="currentColor"/></symbol>
+    <!-- broom with motion lines (cleaning) -->
+    <symbol id="i-broom" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M3.5 5.5h3M2.5 9h3.5M4 12.5h2.5"/><path fill="currentColor" d="M13.2 2.6c.5-.4 1.3-.3 1.7.2l6.4 8.7-5.2 3.9-6.4-8.7c-.4-.5-.3-1.3.2-1.7l3.3-2.4z" opacity=".0"/><path fill="currentColor" d="m12.3 3 1.6-1.2c.6-.4 1.4-.3 1.8.3l5.6 7.6c.4.6.3 1.4-.3 1.8l-1.6 1.2L12.3 3z"/><path fill="currentColor" d="m11.3 5.4 7.1 9.7-3.6 2.6c-.3.3-.8.2-1-.1l-3.2-4.4c-.6-.8-.5-1.9.2-2.6l.5-.4z"/><path fill="currentColor" d="m7.9 16.9 2.8 3.8-2.3 1.7-3.5-4.8 3-.7z" opacity=".85"/></symbol>
+    <!-- baby face with curl (babysitter) -->
+    <symbol id="i-baby" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="8.5" fill="currentColor"/><circle cx="12" cy="12.5" r="8.5" fill="#0f0a1e" opacity=".12"/><path fill="none" stroke="#0f0a1e" stroke-width="1.6" stroke-linecap="round" d="M12 4.2c1.6.2 2 1.8 1 2.6"/><circle cx="9" cy="11.6" r="1.15" fill="#0f0a1e"/><circle cx="15" cy="11.6" r="1.15" fill="#0f0a1e"/><path fill="none" stroke="#0f0a1e" stroke-width="1.6" stroke-linecap="round" d="M9.3 15.6c1.7 1.3 3.7 1.3 5.4 0"/><circle cx="6.6" cy="14.2" r="1.3" fill="#0f0a1e" opacity=".28"/><circle cx="17.4" cy="14.2" r="1.3" fill="#0f0a1e" opacity=".28"/></symbol>
+    <!-- elder with walking stick -->
+    <symbol id="i-elder" viewBox="0 0 24 24"><circle cx="10.5" cy="4.4" r="2.2" fill="currentColor"/><path fill="currentColor" d="M9.4 7.4c1.9-.6 3.6.3 4.1 2.1l.9 3.2 2.4 1.3c.5.3.7 1 .4 1.5-.3.5-1 .7-1.5.4l-3-1.7-.5-1.8-1.2 3.3 3 2.5v4.6c0 .7-.5 1.2-1.2 1.2s-1.2-.5-1.2-1.2v-3.9l-2.4-2v5.9c0 .7-.5 1.2-1.2 1.2s-1.2-.5-1.2-1.2v-6.6l2.4-6.3c.3-.8 1-1.4 1.9-1.6z" transform="translate(.6 0)"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M19.5 12.5 18 23"/></symbol>
+    <!-- phone handset -->
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 2.8c.6-.2 1.3.1 1.6.7l1.5 2.8c.3.6.2 1.3-.3 1.8L8.1 9.3c1 2 2.6 3.6 4.6 4.6l1.2-1.3c.5-.5 1.2-.6 1.8-.3l2.8 1.5c.6.3.9 1 .7 1.6l-.9 2.6c-.2.6-.8 1-1.4 1C9.9 18.6 5.4 14.1 5 7.1c0-.6.4-1.2 1-1.4l.6-2.9z" transform="rotate(0)"/></symbol>
+    <!-- check circle -->
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path fill="none" stroke="#0f0a1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.5 12.3 3 3 6-6.2"/></symbol>
+    <!-- rupee coin -->
+    <symbol id="i-rupee" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path fill="none" stroke="#0f0a1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 7h7M8.5 10h7M8.5 7c3.5 0 4.5 1 4.5 2.9 0 2-1.2 3.1-4.5 3.1l4.8 4.5"/></symbol>
+    <!-- lock open -->
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0V9"/><circle cx="12" cy="15.2" r="1.6" fill="#0f0a1e"/></symbol>
+    <!-- chat bubble with phone (whatsapp style) -->
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5A9.4 9.4 0 0 0 2.6 11.9c0 1.9.55 3.7 1.6 5.2L2.5 21.5l4.5-1.6a9.4 9.4 0 0 0 5 1.4 9.4 9.4 0 0 0 0-18.8z"/><path fill="#25d366" d="M9.2 7.6c.3-.1.6 0 .8.3l1 1.5c.2.3.1.7-.1.9l-.7.7c.6 1.1 1.4 1.9 2.5 2.5l.7-.7c.2-.2.6-.3.9-.1l1.5 1c.3.2.4.5.3.8l-.5 1.4c-.1.3-.4.5-.7.5-3.7-.3-6.4-3-6.7-6.7 0-.3.2-.6.5-.7l1-.4z"/></symbol>
+    <!-- warning triangle -->
+    <symbol id="i-warn" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5 22 20.5H2L12 3.5z"/><rect x="11.1" y="10" width="1.8" height="5" rx=".9" fill="#0f0a1e"/><circle cx="12" cy="17.6" r="1.1" fill="#0f0a1e"/></symbol>
+  </defs>
+</svg>
+
 <header>
   <div class="hd">
-    <div class="logo"><span class="mark">🏠</span> GruhaSeva</div>
+    <div class="logo"><span class="mark"><svg class="icn" width="19" height="19" style="color:#fff"><use href="#i-home"/></svg></span> GruhaSeva</div>
     <button class="langbtn" id="langToggle" onclick="toggleLang()">తెలుగు</button>
   </div>
 </header>
@@ -100,39 +132,39 @@
     <div class="badge" data-en="VISAKHAPATNAM · DEMO CONCEPT" data-te="విశాఖపట్నం · డెమో కాన్సెప్ట్">VISAKHAPATNAM · DEMO CONCEPT</div>
     <h1 data-en="Trusted home help,<br><span>booked in minutes</span>" data-te="నమ్మకమైన ఇంటి సహాయం,<br><span>నిమిషాల్లో బుక్ చేసుకోండి</span>">Trusted home help,<br><span>booked in minutes</span></h1>
     <p data-en="Maids, cooks, babysitters and elder care - verified and near your home." data-te="అయ్యాలు, వంటవాళ్ళు, బేబీసిట్టర్లు, వృద్ధుల సంరక్షణ - ధృవీకరించినవారు, మీ ఇంటి దగ్గర.">Maids, cooks, babysitters and elder care - verified and near your home.</p>
-    <button class="voicebtn" onclick="playVoice('hero')">🔊 <span data-en="Listen in Telugu" data-te="తెలుగులో వినండి">Listen in Telugu</span></button>
+    <button class="voicebtn" onclick="playVoice('hero')"><svg class="icn" width="17" height="17" style="color:var(--purple2)"><use href="#i-sound"/></svg> <span data-en="Listen in Telugu" data-te="తెలుగులో వినండి">Listen in Telugu</span></button>
     <div class="voice-note" data-en="Voice-first: no reading needed" data-te="వాయిస్ మొదట: చదవాల్సిన అవసరం లేదు">Voice-first: no reading needed</div>
   </div>
 
   <!-- SERVICES -->
   <section>
     <h2 data-en="Our services" data-te="మా సేవలు">Our services</h2>
-    <p class="sub" data-en="Tap 🔊 on any card to hear it" data-te="వినడానికి ఏ కార్డుపైనైనా 🔊 నొక్కండి">Tap 🔊 on any card to hear it</p>
+    <p class="sub" data-en="Tap the speaker on any card to hear it" data-te="వినడానికి ఏ కార్డుపైనైనా స్పీకర్ నొక్కండి">Tap the speaker on any card to hear it</p>
     <div class="grid">
       <div class="svc">
-        <button class="play" onclick="playVoice('cook')">🔊</button>
-        <span class="ic">🍳</span>
+        <button class="play" onclick="playVoice('cook')"><svg class="icn" width="15" height="15"><use href="#i-sound"/></svg></button>
+        <div class="tile"><svg class="icn" width="36" height="36" style="color:#e9d5ff"><use href="#i-cook"/></svg></div>
         <h3 data-en="Cook" data-te="వంట">Cook</h3>
         <div class="te">వంటవాళ్ళు</div>
         <div class="price" data-en="₹-- /month" data-te="₹-- /నెల">₹-- /month</div>
       </div>
       <div class="svc">
-        <button class="play" onclick="playVoice('clean')">🔊</button>
-        <span class="ic">🧹</span>
+        <button class="play" onclick="playVoice('clean')"><svg class="icn" width="15" height="15"><use href="#i-sound"/></svg></button>
+        <div class="tile"><svg class="icn" width="36" height="36" style="color:#e9d5ff"><use href="#i-broom"/></svg></div>
         <h3 data-en="Cleaning" data-te="శుభ్రం">Cleaning</h3>
         <div class="te">ఇల్లు శుభ్రం</div>
         <div class="price" data-en="₹-- /month" data-te="₹-- /నెల">₹-- /month</div>
       </div>
       <div class="svc">
-        <button class="play" onclick="playVoice('baby')">🔊</button>
-        <span class="ic">👶</span>
+        <button class="play" onclick="playVoice('baby')"><svg class="icn" width="15" height="15"><use href="#i-sound"/></svg></button>
+        <div class="tile"><svg class="icn" width="36" height="36" style="color:#e9d5ff"><use href="#i-baby"/></svg></div>
         <h3 data-en="Babysitter" data-te="బేబీసిట్టర్">Babysitter</h3>
         <div class="te">పిల్లల సంరక్షణ</div>
         <div class="price" data-en="₹-- /day" data-te="₹-- /రోజు">₹-- /day</div>
       </div>
       <div class="svc">
-        <button class="play" onclick="playVoice('elder')">🔊</button>
-        <span class="ic">🧓</span>
+        <button class="play" onclick="playVoice('elder')"><svg class="icn" width="15" height="15"><use href="#i-sound"/></svg></button>
+        <div class="tile"><svg class="icn" width="36" height="36" style="color:#e9d5ff"><use href="#i-elder"/></svg></div>
         <h3 data-en="Elder Care" data-te="వృద్ధుల సంరక్షణ">Elder Care</h3>
         <div class="te">వృద్ధుల సంరక్షణ</div>
         <div class="price" data-en="₹-- /day" data-te="₹-- /రోజు">₹-- /day</div>
@@ -144,15 +176,15 @@
   <section>
     <h2 data-en="How it works" data-te="ఇది ఎలా పనిచేస్తుంది">How it works</h2>
     <p class="sub" data-en="Three simple steps" data-te="మూడు సులభమైన అడుగులు">Three simple steps</p>
-    <div class="step"><div class="n">📞</div><div>
+    <div class="step"><div class="n"><svg class="icn" width="20" height="20" style="color:#fff"><use href="#i-phone"/></svg></div><div>
       <h3 data-en="1. Call or WhatsApp us" data-te="1. మాకు కాల్ లేదా వాట్సాప్ చేయండి">1. Call or WhatsApp us</h3>
       <p data-en="Tell us what help you need and your area" data-te="మీకు ఏ సహాయం కావాలో, మీ ఏరియా చెప్పండి">Tell us what help you need and your area</p>
     </div></div>
-    <div class="step"><div class="n">✅</div><div>
+    <div class="step"><div class="n"><svg class="icn" width="20" height="20" style="color:#fff"><use href="#i-check"/></svg></div><div>
       <h3 data-en="2. We send a verified worker" data-te="2. మేము ధృవీకరించిన సహాయకుడిని పంపుతాము">2. We send a verified worker</h3>
       <p data-en="ID checked in person, near your home" data-te="ID నేరుగా తనిఖీ చేయబడింది, మీ ఇంటి దగ్గర">ID checked in person, near your home</p>
     </div></div>
-    <div class="step"><div class="n">💰</div><div>
+    <div class="step"><div class="n"><svg class="icn" width="20" height="20" style="color:#fff"><use href="#i-rupee"/></svg></div><div>
       <h3 data-en="3. Pay after the work" data-te="3. పని అయ్యాక చెల్లించండి">3. Pay after the work</h3>
       <p data-en="Free replacement if the worker leaves" data-te="సహాయకుడు వెళ్ళిపోతే ఉచిత మార్పు">Free replacement if the worker leaves</p>
     </div></div>
@@ -170,8 +202,8 @@
     <h2 data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</h2>
     <p class="sub" data-en="Demo number - replace with the real business number at launch" data-te="డెమో నంబర్ - లాంచ్ సమయంలో అసలు నంబర్ పెడతాం">Demo number - replace with the real business number at launch</p>
     <div class="cta-row">
-      <a class="btn call" href="tel:+919000000000">📞 <span data-en="Call" data-te="కాల్">Call</span></a>
-      <a class="btn wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20need%20home%20help%20in%20Vizag" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn call" href="tel:+919000000000"><svg class="icn" width="19" height="19" style="color:#fff"><use href="#i-phone"/></svg> <span data-en="Call" data-te="కాల్">Call</span></a>
+      <a class="btn wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20need%20home%20help%20in%20Vizag" target="_blank" rel="noopener"><svg class="icn" width="21" height="21" style="color:#fff"><use href="#i-chat"/></svg> WhatsApp</a>
     </div>
   </section>
 
@@ -180,17 +212,17 @@
     <div id="adminLock">
       <h2 data-en="Admin - add a worker" data-te="అడ్మిన్ - సహాయకుడిని జోడించండి">Admin - add a worker</h2>
       <p class="sub" data-en="For the business owner only" data-te="వ్యాపార యజమాని కోసం మాత్రమే">For the business owner only</p>
-      <button class="voicebtn" onclick="unlockAdmin()">🔓 <span data-en="Open admin (demo PIN 1234)" data-te="అడ్మిన్ తెరవండి (డెమో PIN 1234)">Open admin (demo PIN 1234)</span></button>
+      <button class="voicebtn" onclick="unlockAdmin()"><svg class="icn" width="16" height="16" style="color:var(--purple2)"><use href="#i-lock"/></svg> <span data-en="Open admin (demo PIN 1234)" data-te="అడ్మిన్ తెరవండి (డెమో PIN 1234)">Open admin (demo PIN 1234)</span></button>
     </div>
     <div id="adminForm">
       <label data-en="Worker name" data-te="సహాయకుడి పేరు">Worker name</label>
       <input id="wName" placeholder="e.g. Demo Worker E">
       <label data-en="Skill" data-te="నైపుణ్యం">Skill</label>
       <select id="wSkill">
-        <option value="cook">🍳 Cook / వంట</option>
-        <option value="clean">🧹 Cleaning / శుభ్రం</option>
-        <option value="baby">👶 Babysitter / బేబీసిట్టర్</option>
-        <option value="elder">🧓 Elder Care / వృద్ధుల సంరక్షణ</option>
+        <option value="cook">Cook / వంట</option>
+        <option value="clean">Cleaning / శుభ్రం</option>
+        <option value="baby">Babysitter / బేబీసిట్టర్</option>
+        <option value="elder">Elder Care / వృద్ధుల సంరక్షణ</option>
       </select>
       <label data-en="Area / colony" data-te="ఏరియా / కాలనీ">Area / colony</label>
       <input id="wArea" placeholder="e.g. MVP Colony">
@@ -206,11 +238,11 @@
 </div>
 
 <footer>
-  <div class="demoline" data-en="⚠️ DEMO CONCEPT - sample data only, no real workers or bookings" data-te="⚠️ డెమో కాన్సెప్ట్ - నమూనా డేటా మాత్రమే">⚠️ DEMO CONCEPT - sample data only, no real workers or bookings</div>
+  <div class="demoline"><svg class="inline" width="14" height="14" style="color:var(--amber)"><use href="#i-warn"/></svg> <span data-en="DEMO CONCEPT - sample data only, no real workers or bookings" data-te="డెమో కాన్సెప్ట్ - నమూనా డేటా మాత్రమే">DEMO CONCEPT - sample data only, no real workers or bookings</span></div>
   <div data-en="A GruhaSeva concept by ITPrior Innovations, Visakhapatnam" data-te="ITPrior Innovations, విశాఖపట్నం చే GruhaSeva కాన్సెప్ట్">A GruhaSeva concept by ITPrior Innovations, Visakhapatnam</div>
 </footer>
 
-<a class="fab" href="https://wa.me/919000000000?text=Hi%2C%20I%20need%20home%20help%20in%20Vizag" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<a class="fab" href="https://wa.me/919000000000?text=Hi%2C%20I%20need%20home%20help%20in%20Vizag" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icn" width="30" height="30" style="color:#fff"><use href="#i-chat"/></svg></a>
 
 <!-- Voice clip slots: drop recorded Telugu mp3s into /audio with these names and they play.
      Until then, the browser speaks the text aloud (Web Speech API, Telugu voice when available). -->
@@ -258,10 +290,10 @@ if('speechSynthesis' in window){ speechSynthesis.getVoices(); speechSynthesis.on
 
 /* ---------- workers (fake demo data + localStorage admin adds) ---------- */
 const SKILL = {
-  cook:{icon:'🍳', en:'Cook', te:'వంట'},
-  clean:{icon:'🧹', en:'Cleaning', te:'శుభ్రం'},
-  baby:{icon:'👶', en:'Babysitter', te:'బేబీసిట్టర్'},
-  elder:{icon:'🧓', en:'Elder Care', te:'వృద్ధుల సంరక్షణ'}
+  cook:{icon:'i-cook', en:'Cook', te:'వంట'},
+  clean:{icon:'i-broom', en:'Cleaning', te:'శుభ్రం'},
+  baby:{icon:'i-baby', en:'Babysitter', te:'బేబీసిట్టర్'},
+  elder:{icon:'i-elder', en:'Elder Care', te:'వృద్ధుల సంరక్షణ'}
 };
 const SAMPLES = [
   {name:'Demo Worker A', skill:'cook',  area:'MVP Colony',      salary:14000, stars:'★★★★★', exp:'6 yrs'},
@@ -276,7 +308,7 @@ function renderWorkers(){
   list.innerHTML = all.map(w=>{
     const s = SKILL[w.skill] || SKILL.clean;
     return `<div class="worker">
-      <div class="av">${s.icon}</div>
+      <div class="av"><svg class="icn" width="28" height="28" style="color:#e9d5ff"><use href="#${s.icon}"/></svg></div>
       <div>
         <h3>${w.name}</h3>
         <div class="meta">${lang==='te'?s.te:s.en} · ${w.area} · ${w.exp||''} · ₹${Number(w.salary).toLocaleString('en-IN')}/${lang==='te'?'నెల':'mo'}</div>
