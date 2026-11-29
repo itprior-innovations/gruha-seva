@@ -62,21 +62,25 @@
   /* hero slides */
   .hero{position:relative;overflow:hidden;border-radius:20px;margin-bottom:14px;box-shadow:0 4px 16px #7c3aed2e}
   .hero .slides{display:flex;transition:transform .45s ease}
-  .hero .slide{flex:0 0 100%;display:flex;align-items:center;padding:22px 20px 28px;color:#fff;cursor:pointer;min-height:170px;background-size:cover;background-position:center}
-  .hero .slide.s-clean{background-image:linear-gradient(100deg,rgba(76,29,149,.94) 30%,rgba(76,29,149,.55) 62%,rgba(76,29,149,.12)),url(photos/clean.jpg)}
-  .hero .slide.s-cook{background-image:linear-gradient(100deg,rgba(76,29,149,.94) 30%,rgba(76,29,149,.55) 62%,rgba(76,29,149,.12)),url(photos/cook.jpg)}
-  .hero .slide.s-baby{background-image:linear-gradient(100deg,rgba(76,29,149,.94) 30%,rgba(76,29,149,.55) 62%,rgba(76,29,149,.12)),url(photos/baby.jpg)}
-  .hero .slide.s-elder{background-image:linear-gradient(100deg,rgba(76,29,149,.94) 30%,rgba(76,29,149,.55) 62%,rgba(76,29,149,.12)),url(photos/elder.jpg)}
-  .hero .hkicker,.hero h2,.hero p{text-shadow:0 1px 5px #0008}
-  .avimg{flex:0 0 54px;width:54px;height:54px;border-radius:16px;object-fit:cover;background:var(--accent-soft)}
+  .hero .slide{flex:0 0 100%;display:flex;align-items:center;gap:8px;padding:20px 18px;color:var(--text);cursor:pointer;min-height:172px}
+  .hero .slide.s-clean{background:linear-gradient(115deg,#f2ebfe 0%,#ddcdf9 100%)}
+  .hero .slide.s-cook{background:linear-gradient(115deg,#fff4e4 0%,#ffdfb5 100%)}
+  .hero .slide.s-baby{background:linear-gradient(115deg,#ffeef5 0%,#ffd8e8 100%)}
+  .hero .slide.s-elder{background:linear-gradient(115deg,#ebfaf1 0%,#d1f2df 100%)}
+  .avsvg{flex:0 0 54px;width:54px;height:54px;border-radius:16px;overflow:hidden;background:var(--accent-soft)}
   .hero .htxt{flex:1;min-width:0}
-  .hero .hkicker{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;opacity:.85;margin-bottom:3px}
-  .hero h2{font-size:18px;line-height:1.25;margin-bottom:4px;max-width:100%}
-  .hero p{font-size:12.5px;opacity:.92;margin-bottom:10px}
-  .hero .hcta{display:inline-block;background:#fff;color:var(--accent);font-size:13px;font-weight:800;padding:8px 16px;border-radius:999px}
+  .hero .hkicker{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+  .hero .s-cook .hkicker{color:#d97706}
+  .hero .s-baby .hkicker{color:#db2777}
+  .hero .s-elder .hkicker{color:#059669}
+  .hero h2{font-size:19px;line-height:1.25;margin-bottom:4px;color:#1c1430}
+  .hero p{font-size:12.5px;color:#5b5472;margin-bottom:10px}
+  .hero .hcta{display:inline-block;background:var(--accent);color:#fff;font-size:13px;font-weight:800;padding:8px 16px;border-radius:999px}
+  .hero .hart{flex:0 0 120px;align-self:center}
+  .hero .hart svg{width:120px;height:120px;display:block}
   .hero .dots{position:absolute;bottom:9px;right:14px;display:flex;gap:5px}
-  .hero .dots span{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.45);cursor:pointer;transition:width .25s}
-  .hero .dots span.on{background:#fff;width:16px}
+  .hero .dots span{width:6px;height:6px;border-radius:999px;background:#7c3aed3d;cursor:pointer;transition:width .25s}
+  .hero .dots span.on{background:var(--accent);width:16px}
 
   /* demo notice */
   .demonote{display:flex;gap:8px;align-items:flex-start;background:#fff7ed;border:1px solid #fde3c0;color:#9a3412;font-size:12.5px;line-height:1.45;border-radius:12px;padding:10px 12px;margin-bottom:12px}
@@ -141,7 +145,7 @@
 
   /* booking sheet */
   .bk{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:6px}
-  .bk .av{flex:0 0 46px;height:46px;border-radius:13px;background:var(--accent-soft);display:grid;place-items:center}
+  .bk .av{flex:0 0 46px;height:46px;border-radius:13px;background:var(--accent-soft);display:grid;place-items:center;overflow:hidden}
   .bk h4{font-size:14.5px}
   .bk .bm{color:var(--muted);font-size:12.5px}
   .blabel{font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:600}
@@ -158,7 +162,7 @@
 
   /* bookings */
   .bkcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px;box-shadow:0 1px 4px #1a162608;display:flex;gap:12px;align-items:center}
-  .bkcard .av{flex:0 0 44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center}
+  .bkcard .av{flex:0 0 44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;overflow:hidden}
   .bkcard h4{font-size:14.5px}
   .bkcard .bm{color:var(--muted);font-size:12.5px}
   .pend{margin-left:auto;flex:0 0 auto;background:#f59e0b1a;color:#b45309;border:1px solid #f59e0b44;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
@@ -171,13 +175,6 @@
 
   .foot{max-width:480px;margin:0 auto;padding:14px 16px 110px;text-align:center;color:var(--muted);font-size:12px}
   .foot .demoline{color:#b45309;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}
-  .adminlink{display:block;margin:0 auto 6px;background:none;border:none;color:var(--accent);font-size:13px;cursor:pointer;text-decoration:underline}
-
-  .admin{background:#fff;border:1px dashed var(--accent2);border-radius:18px;padding:16px;margin:14px 16px 20px;max-width:448px}
-  .admin input,.admin select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:12px;font-size:15px;margin-bottom:10px}
-  .admin label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px;font-weight:600}
-  .adminnote{font-size:12px;color:#b45309;margin-top:8px}
-
   audio{display:none}
 </style>
 </head>
@@ -259,6 +256,20 @@
           <p data-en="Verified cleaners near you · from ₹8,000/month" data-te="మీ దగ్గర ధృవీకరించిన సహాయకులు · నెలకు ₹8,000 నుండి">Verified cleaners near you · from ₹8,000/month</p>
           <span class="hcta" data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</span>
         </div>
+        <div class="hart"><svg viewBox="0 0 120 120" role="img" aria-label="Cleaning illustration">
+          <circle cx="62" cy="64" r="44" fill="#ffffff" opacity=".55"/>
+          <path d="M22 26l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z" fill="#a78bfa"/>
+          <circle cx="102" cy="30" r="3" fill="#a78bfa"/>
+          <circle cx="16" cy="92" r="2.4" fill="#7c3aed" opacity=".45"/>
+          <path d="M62 54c11.5 0 17 9 17 21v27H45V75c0-12 5.5-21 17-21z" fill="#7c3aed"/>
+          <path d="M45 79l34-5v8l-34 5z" fill="#a78bfa"/>
+          <circle cx="62" cy="42" r="11.5" fill="#e3ab7c"/>
+          <path d="M50.5 42c0-7.5 5-12.5 11.5-12.5S73.5 34.5 73.5 42c0 1.2-.2 2.4-.7 3.4-1.6-6.4-5.2-9.2-10.8-9.2s-9.2 2.8-10.8 9.2c-.5-1-.7-2.2-.7-3.4z" fill="#2d2340"/>
+          <path d="M76 66l13 9" stroke="#e3ab7c" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M92 44l5 44" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+          <path d="M91 88l13 5-5 15-13-7z" fill="#f59e0b"/>
+          <path d="M91 88l13 5-1.7 4.6-13-5.4z" fill="#d97706"/>
+        </svg></div>
       </div>
       <div class="slide s-cook" onclick="pickService('cook')">
         <div class="htxt">
@@ -267,6 +278,22 @@
           <p data-en="Trusted cooks near you · from ₹9,000/month" data-te="నమ్మకమైన వంటవాళ్ళు · నెలకు ₹9,000 నుండి">Trusted cooks near you · from ₹9,000/month</p>
           <span class="hcta" data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</span>
         </div>
+        <div class="hart"><svg viewBox="0 0 120 120" role="img" aria-label="Cooking illustration">
+          <circle cx="60" cy="64" r="44" fill="#ffffff" opacity=".6"/>
+          <circle cx="100" cy="28" r="3" fill="#fbbf24"/>
+          <path d="M18 88l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z" fill="#f59e0b"/>
+          <circle cx="60" cy="42" r="11.5" fill="#cf905f"/>
+          <path d="M48.5 40c-1-8 4-13.5 11.5-13.5S72.5 32 71.5 40c-2.5-4-6.5-6-11.5-6s-9 2-11.5 6z" fill="#ffffff"/>
+          <rect x="49" y="37" width="22" height="4" rx="2" fill="#f1eafe"/>
+          <path d="M60 56c11 0 16 8.5 16 20v26H44V76c0-11.5 5-20 16-20z" fill="#ffffff"/>
+          <path d="M56 58h8l-4 7z" fill="#d97706"/>
+          <path d="M46 70c-2.5-3.5-2.5-6.5 0-10" stroke="#b45309" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M74 70c-2.5-3.5-2.5-6.5 0-10" stroke="#b45309" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <rect x="26" y="86" width="6" height="9" rx="3" fill="#334155"/>
+          <rect x="88" y="86" width="6" height="9" rx="3" fill="#334155"/>
+          <rect x="34" y="82" width="52" height="24" rx="7" fill="#334155"/>
+          <rect x="30" y="78" width="60" height="7" rx="3.5" fill="#475569"/>
+        </svg></div>
       </div>
       <div class="slide s-baby" onclick="pickService('baby')">
         <div class="htxt">
@@ -275,6 +302,20 @@
           <p data-en="Gentle care for your kids · from ₹600/day" data-te="మీ పిల్లలకు ప్రేమతో సంరక్షణ · రోజుకు ₹600 నుండి">Gentle care for your kids · from ₹600/day</p>
           <span class="hcta" data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</span>
         </div>
+        <div class="hart"><svg viewBox="0 0 120 120" role="img" aria-label="Babysitter illustration">
+          <circle cx="60" cy="64" r="44" fill="#ffffff" opacity=".6"/>
+          <path d="M86 22c0-3 4.5-4.5 6-1.5 1.5-3 6-1.5 6 1.5 0 4-6 7-6 7s-6-3-6-7z" fill="#f472b6"/>
+          <circle cx="18" cy="30" r="3" fill="#f9a8d4"/>
+          <circle cx="102" cy="92" r="2.4" fill="#db2777" opacity=".4"/>
+          <path d="M58 56c11 0 16 8.5 16 20v26H42V76c0-11.5 5-20 16-20z" fill="#db2777"/>
+          <circle cx="58" cy="44" r="11.5" fill="#e3ab7c"/>
+          <path d="M46.5 44c0-7.5 5-12.5 11.5-12.5S69.5 36.5 69.5 44c0 1.2-.2 2.4-.7 3.4-1.6-6.4-5.2-9.2-10.8-9.2s-9.2 2.8-10.8 9.2c-.5-1-.7-2.2-.7-3.4z" fill="#2d2340"/>
+          <circle cx="58" cy="30" r="4" fill="#2d2340"/>
+          <path d="M70 74l12 4" stroke="#e3ab7c" stroke-width="5.5" stroke-linecap="round"/>
+          <ellipse cx="84" cy="84" rx="13" ry="10" fill="#ffffff" transform="rotate(-18 84 84)"/>
+          <circle cx="92" cy="73" r="6.5" fill="#f2c9a4"/>
+          <path d="M85.5 73c0-4 3-7 6.5-7s6.5 3 6.5 7c-2-2.4-4-3.4-6.5-3.4s-4.5 1-6.5 3.4z" fill="#7c3aed"/>
+        </svg></div>
       </div>
       <div class="slide s-elder" onclick="pickService('elder')">
         <div class="htxt">
@@ -283,6 +324,18 @@
           <p data-en="Trained attendants near you · from ₹700/day" data-te="శిక్షణ పొందిన సహాయకులు · రోజుకు ₹700 నుండి">Trained attendants near you · from ₹700/day</p>
           <span class="hcta" data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</span>
         </div>
+        <div class="hart"><svg viewBox="0 0 120 120" role="img" aria-label="Elder care illustration">
+          <circle cx="60" cy="64" r="44" fill="#ffffff" opacity=".65"/>
+          <path d="M88 22c0-3 4.5-4.5 6-1.5 1.5-3 6-1.5 6 1.5 0 4-6 7-6 7s-6-3-6-7z" fill="#34d399"/>
+          <circle cx="20" cy="34" r="3" fill="#6ee7b7"/>
+          <circle cx="100" cy="96" r="2.4" fill="#059669" opacity=".45"/>
+          <path d="M58 56c11 0 16 8.5 16 20v26H42V76c0-11.5 5-20 16-20z" fill="#059669"/>
+          <circle cx="58" cy="44" r="11.5" fill="#b8764a"/>
+          <path d="M46.5 44c0-7.5 5-12.5 11.5-12.5S69.5 36.5 69.5 44c0 1.2-.2 2.4-.7 3.4-1.6-6.4-5.2-9.2-10.8-9.2s-9.2 2.8-10.8 9.2c-.5-1-.7-2.2-.7-3.4z" fill="#d1d5db"/>
+          <path d="M72 68l14-4" stroke="#b8764a" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M86 62v40" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+          <path d="M86 62c0-4 6-4 6 0" stroke="#92400e" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg></div>
       </div>
     </div>
     <div class="dots" id="heroDots"></div>
@@ -378,30 +431,6 @@
   </div>
 </div>
 
-<!-- ADMIN -->
-<div class="foot">
-  <button class="adminlink" onclick="toggleAdmin()"><span data-en="Admin: add a worker" data-te="అడ్మిన్: సహాయకుడిని జోడించండి">Admin: add a worker</span></button>
-</div>
-<div class="admin hidden" id="adminPanel">
-  <label data-en="Worker name" data-te="సహాయకుడి పేరు">Worker name</label>
-  <input id="wName" placeholder="e.g. Demo Worker M">
-  <label data-en="Skill" data-te="నైపుణ్యం">Skill</label>
-  <select id="wSkill">
-    <option value="cook">Cook / వంట</option>
-    <option value="clean">Cleaning / శుభ్రం</option>
-    <option value="baby">Babysitter / బేబీసిట్టర్</option>
-    <option value="elder">Elder Care / వృద్ధుల సంరక్షణ</option>
-  </select>
-  <label data-en="Area / colony" data-te="ఏరియా / కాలనీ">Area / colony</label>
-  <input id="wArea" placeholder="e.g. MVP Colony">
-  <label data-en="Salary (₹/month)" data-te="జీతం (₹/నెల)">Salary (₹/month)</label>
-  <input id="wSalary" type="number" inputmode="numeric" placeholder="e.g. 12000">
-  <label data-en="Dummy phone (shown in demo)" data-te="డమ్మీ ఫోన్ (డెమోలో కనిపిస్తుంది)">Dummy phone (shown in demo)</label>
-  <input id="wPhone" type="tel" inputmode="tel" placeholder="e.g. 90000 00001">
-  <button class="confirmbtn" onclick="addWorker()" data-en="Save worker" data-te="సహాయకుడిని సేవ్ చేయండి">Save worker</button>
-  <div class="adminnote" data-en="DEMO: saved only in this browser (localStorage). No Aadhaar collected. Real database connects in Phase 2." data-te="డెమో: ఈ బ్రౌజర్‌లో మాత్రమే సేవ్ అవుతుంది. ఆధార్ సేకరించబడదు. అసలు డేటాబేస్ ఫేజ్ 2 లో కనెక్ట్ అవుతుంది.">DEMO: saved only in this browser (localStorage). No Aadhaar collected. Real database connects in Phase 2.</div>
-</div>
-
 <div class="foot">
   <div class="demoline"><svg class="icn" width="13" height="13" style="color:#b45309"><use href="#i-warn"/></svg> <span data-en="DEMO CONCEPT - sample data only, no real workers or bookings" data-te="డెమో కాన్సెప్ట్ - నమూనా డేటా మాత్రమే">DEMO CONCEPT - sample data only, no real workers or bookings</span></div>
   <div data-en="GruhaSeva by ITPrior Innovations, Visakhapatnam" data-te="ITPrior Innovations, విశాఖపట్నం చే GruhaSeva">GruhaSeva by ITPrior Innovations, Visakhapatnam</div>
@@ -458,7 +487,6 @@ const AREAS = {
   'Akkayyapalem':[17.760,83.301], 'NAD Junction':[17.747,83.234], 'Gopalapatnam':[17.717,83.216],
   'Pendurthi':[17.770,83.190]
 };
-const PHOTOS = {clean:'photos/clean.jpg', cook:'photos/cook.jpg', cook2:'photos/cook2.jpg', baby:'photos/baby.jpg', baby2:'photos/baby2.jpg', elder:'photos/elder.jpg'};
 const SAMPLES = [
   {name:'Demo Worker A', skill:'cook',  area:'MVP Colony',     salary:14000, rating:4.9, exp:'6 yrs', phone:'90000 00001', ph:'cook'},
   {name:'Demo Worker B', skill:'clean', area:'Seethammadhara', salary:11000, rating:4.6, exp:'4 yrs', phone:'90000 00002', ph:'clean'},
@@ -483,6 +511,20 @@ let map = null, pin = null;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* Hand-drawn flat vector avatars - deterministic per worker name, no photos */
+function avatarSVG(name){
+  let h=0; for(const c of String(name)) h=(h*33+c.charCodeAt(0))>>>0;
+  const bg=['#f1eafe','#e0f2fe','#fce7f3','#ecfdf5','#fff7ed'][h%5];
+  const skin=['#f2c9a4','#e3ab7c','#cf905f','#b8764a'][(h>>2)%4];
+  const cloth=['#7c3aed','#db2777','#0891b2','#059669','#d97706','#4f46e5'][(h>>4)%6];
+  const hair='#2d2340';
+  const bun=(h>>7)%2;
+  const hairSvg = bun
+    ? `<path d="M22 31c0-8 4.5-13 10-13s10 5 10 13c0 1-.2 2-.5 3-1.5-5.5-4.8-8-9.5-8s-8 2.5-9.5 8c-.3-1-.5-2-.5-3z" fill="${hair}"/><circle cx="32" cy="17" r="3.6" fill="${hair}"/>`
+    : `<path d="M22 31c0-8 4.5-13 10-13s10 5 10 13c0 1-.2 2-.5 3-1.5-5.5-4.8-8-9.5-8s-8 2.5-9.5 8c-.3-1-.5-2-.5-3z" fill="${hair}"/>`;
+  return `<svg viewBox="0 0 64 64" width="100%" height="100%" role="img" aria-label="avatar"><rect width="64" height="64" fill="${bg}"/><path d="M32 41c9 0 14 5.5 14 13v10H18V54c0-7.5 5-13 14-13z" fill="${cloth}"/><circle cx="32" cy="31" r="10.5" fill="${skin}"/>${hairSvg}</svg>`;
+}
 
 /* ================= I18N ================= */
 function applyLang(){
@@ -562,7 +604,7 @@ function renderWorkers(){
   $('workerList').innerHTML = list.map((w,i)=>{ const ws = SERVICES[w.skill]; return `
     <div class="wcard">
       <div class="wtop">
-        <img class="avimg" src="${PHOTOS[w.ph]||PHOTOS[w.skill]}" alt="" loading="lazy">
+        <div class="avsvg">${avatarSVG(w.name)}</div>
         <div class="wi">
           <h3>${esc(w.name)}</h3>
           <div class="stars">${'★'.repeat(Math.round(w.rating||4.5))}${'☆'.repeat(5-Math.round(w.rating||4.5))} <span>${(w.rating||4.5).toFixed(1)} · ${esc(w.exp||'')}</span></div>
@@ -714,7 +756,7 @@ function applyLoc(){
 function openBooking(i){
   bookingWorker = window._list[i];
   const s = SERVICES[bookingWorker.skill];
-  $('bkAv').innerHTML = `<img class="avimg" style="width:44px;height:44px;flex:none" src="${PHOTOS[bookingWorker.ph]||PHOTOS[bookingWorker.skill]}" alt="">`;
+  $('bkAv').innerHTML = avatarSVG(bookingWorker.name);
   $('bkName').textContent = bookingWorker.name;
   $('bkMeta').textContent = `${lang==='te'?s.te:s.en} · ${bookingWorker.area} · ₹${Number(bookingWorker.salary).toLocaleString('en-IN')}${lang==='te'?s.unit_te:s.unit_en}`;
   const d = new Date(Date.now()+86400000);
@@ -747,7 +789,7 @@ function renderBookings(){
   $('bookingList').innerHTML = arr.slice().reverse().map(b=>{
     const s = SERVICES[b.skill] || SERVICES.clean;
     return `<div class="bkcard">
-      <img class="avimg" style="width:42px;height:42px;flex:none;border-radius:12px" src="${PHOTOS[b.ph]||PHOTOS[b.skill]}" alt="">
+      <div class="avsvg" style="flex:0 0 42px;width:42px;height:42px;border-radius:12px">${avatarSVG(b.name)}</div>
       <div><h4>${esc(b.name)}</h4><div class="bm">${lang==='te'?s.te:s.en} · ${esc(b.area)} · ${esc(b.date)} · ${esc(b.slot)}</div></div>
       <span class="pend">${lang==='te'?'నిర్ధారణ పెండింగ్':'Pending confirmation'}</span>
     </div>`;
@@ -776,20 +818,6 @@ function speak(key){
   speechSynthesis.speak(u);
 }
 if('speechSynthesis' in window){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = ()=>speechSynthesis.getVoices(); }
-
-/* ================= ADMIN ================= */
-function toggleAdmin(){ $('adminPanel').classList.toggle('hidden'); }
-function addWorker(){
-  const name=$('wName').value.trim(), area=$('wArea').value.trim(), salary=$('wSalary').value.trim();
-  if(!name||!area||!salary){ alert(lang==='te'?'పేరు, ఏరియా, జీతం తప్పనిసరి':'Name, area and salary are required'); return; }
-  if(!AREAS[area]) AREAS[area]=[17.726+Math.random()*0.08-0.04, 83.302+Math.random()*0.12-0.06];
-  const arr=(()=>{try{return JSON.parse(localStorage.getItem('gs_workers')||'[]');}catch(e){return []}})();
-  arr.push({name, skill:$('wSkill').value, area, salary, phone:$('wPhone').value.trim()||'90000 00099', rating:4.5, exp:'new'});
-  localStorage.setItem('gs_workers', JSON.stringify(arr));
-  ['wName','wArea','wSalary','wPhone'].forEach(id=>$(id).value='');
-  if(curService) renderWorkers();
-  alert(lang==='te'?'సేవ్ అయింది (డెమో)':'Saved (demo)');
-}
 
 applyLang();
 renderServices();
