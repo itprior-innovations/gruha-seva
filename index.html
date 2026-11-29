@@ -8,9 +8,10 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root{
-    --bg:#0f0a1e; --bg2:#1a1233; --card:#241a45; --card2:#2d2156;
-    --purple:#8b5cf6; --purple2:#a78bfa; --pink:#e879f9; --text:#f3f0ff;
-    --muted:#b9aee0; --green:#25d366; --amber:#fbbf24; --red:#f87171;
+    --bg:#f6f6f9; --card:#ffffff; --line:#e9e6f2;
+    --text:#191325; --muted:#6f6884;
+    --accent:#7c3aed; --accent2:#8b5cf6; --accent-soft:#f1eafe;
+    --amber:#f59e0b; --green:#25d366; --red:#dc2626;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
@@ -18,102 +19,118 @@
   .hidden{display:none !important}
 
   /* header */
-  header{position:sticky;top:0;z-index:50;background:rgba(15,10,30,.94);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff14}
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .hd{display:flex;align-items:center;gap:10px;padding:12px 16px;max-width:480px;margin:0 auto}
-  .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;flex:1}
-  .logo .mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center}
-  .langbtn{background:var(--card);border:1px solid #ffffff22;color:var(--text);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer}
-  .backbtn{background:none;border:none;color:var(--purple2);cursor:pointer;display:grid;place-items:center;padding:4px}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;flex:1;color:var(--text)}
+  .logo .mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#a855f7);display:grid;place-items:center}
+  .langbtn{background:var(--accent-soft);border:none;color:var(--accent);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}
+  .backbtn{background:none;border:none;color:var(--accent);cursor:pointer;display:grid;place-items:center;padding:4px}
 
-  .view{max-width:480px;margin:0 auto;padding:16px 16px 110px}
+  .view{max-width:480px;margin:0 auto;padding:16px 16px 96px}
 
   /* location bar */
-  .locbar{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid #ffffff14;border-radius:14px;padding:11px 13px;margin-bottom:14px;cursor:pointer}
-  .locbar .li{flex:0 0 34px;height:34px;border-radius:10px;background:#8b5cf633;display:grid;place-items:center;color:var(--purple2)}
+  .locbar{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:14px;cursor:pointer;box-shadow:0 1px 4px #1a162608}
+  .locbar .li{flex:0 0 34px;height:34px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
   .locbar .lt{flex:1;min-width:0}
   .locbar .lt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .locbar .lt span{font-size:12px;color:var(--muted)}
   .locbar .chev{color:var(--muted)}
 
   /* search */
-  .search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid #ffffff14;border-radius:999px;padding:12px 16px;margin-bottom:18px}
+  .search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:12px 16px;margin-bottom:18px;box-shadow:0 1px 4px #1a162608}
   .search input{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:15px}
-  .search input::placeholder{color:var(--muted)}
+  .search input::placeholder{color:#a39eb8}
 
-  .htitle{font-size:17px;font-weight:700;margin:6px 0 12px}
+  .htitle{font-size:17px;font-weight:800;margin:6px 0 12px}
 
   /* service grid */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .svc{background:var(--card);border:1px solid #ffffff12;border-radius:18px;padding:16px 14px;text-align:center;position:relative;cursor:pointer;transition:transform .08s}
-  .svc:active{transform:scale(.97);border-color:var(--purple)}
-  .svc .tile{width:60px;height:60px;margin:0 auto 10px;border-radius:18px;background:linear-gradient(135deg,#4c1d95,#7e22ce);display:grid;place-items:center;box-shadow:0 6px 16px #0007}
+  .svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px;text-align:center;position:relative;cursor:pointer;box-shadow:0 1px 4px #1a162608;transition:transform .08s}
+  .svc:active{transform:scale(.97);border-color:var(--accent)}
+  .svc .tile{width:58px;height:58px;margin:0 auto 10px;border-radius:16px;background:var(--accent-soft);display:grid;place-items:center}
   .svc h3{font-size:15.5px;margin-bottom:1px}
-  .svc .te{color:var(--purple2);font-size:12.5px;margin-bottom:5px}
-  .svc .from{color:var(--amber);font-size:12.5px;font-weight:700}
-  .svc .play{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:#8b5cf633;border:none;color:var(--purple2);cursor:pointer;display:grid;place-items:center}
+  .svc .te{color:var(--accent);font-size:12.5px;margin-bottom:5px;font-weight:600}
+  .svc .from{color:var(--muted);font-size:12.5px;font-weight:600}
+  .svc .from b{color:var(--text)}
+  .svc .play{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);border:none;color:var(--accent);cursor:pointer;display:grid;place-items:center}
+
+  /* steps */
+  .steps{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 1px 4px #1a162608}
+  .steps div{color:var(--muted);font-size:13.5px;line-height:1.9}
+  .steps b{color:var(--accent)}
 
   /* worker cards */
-  .wcard{background:var(--card);border:1px solid #ffffff12;border-radius:18px;padding:14px;margin-bottom:12px}
+  .wcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px #1a16260c}
   .wtop{display:flex;gap:12px;align-items:center}
-  .wtop .av{flex:0 0 54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#4c1d95,#7e22ce);display:grid;place-items:center}
+  .wtop .av{flex:0 0 54px;height:54px;border-radius:16px;background:var(--accent-soft);display:grid;place-items:center}
   .wtop .wi{flex:1;min-width:0}
   .wtop h3{font-size:15.5px}
-  .wtop .meta{color:var(--muted);font-size:12.5px;margin-top:1px}
   .wtop .stars{color:var(--amber);font-size:13px;letter-spacing:1px}
   .wtop .stars span{color:var(--muted);letter-spacing:0}
+  .wtop .meta{color:var(--muted);font-size:12.5px;margin-top:1px}
   .wprice{text-align:right;flex:0 0 auto}
-  .wprice b{display:block;font-size:16px;color:var(--amber)}
+  .wprice b{display:block;font-size:16px}
   .wprice span{font-size:11.5px;color:var(--muted)}
-  .wdist{display:inline-flex;align-items:center;gap:5px;background:#8b5cf622;border:1px solid #8b5cf644;color:var(--purple2);font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;margin-top:8px}
+  .wdist{display:inline-flex;align-items:center;gap:5px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;margin-top:8px}
   .wphone{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:12.5px;margin-top:8px;margin-left:10px}
   .wactions{display:flex;gap:10px;margin-top:12px}
-  .wactions .btn{padding:11px;font-size:14.5px}
-  .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:13px;font-weight:700;text-decoration:none;color:#fff;border:none;cursor:pointer}
-  .btn.call{background:var(--card2);border:1px solid #ffffff22}
-  .btn.book{background:linear-gradient(135deg,var(--purple),#6d28d9)}
-  .btn.wa{background:var(--green)}
+  .wactions .btn{padding:12px;font-size:14.5px}
+  .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:13px;font-weight:700;text-decoration:none;cursor:pointer}
+  .btn.call{background:var(--card);border:1.5px solid var(--line);color:var(--text)}
+  .btn.book{background:var(--accent);border:1.5px solid var(--accent);color:#fff}
   .btn:active{transform:scale(.98)}
 
   .empty{color:var(--muted);text-align:center;padding:30px 10px;font-size:14px}
 
-  /* map sheet */
-  .sheetbg{position:fixed;inset:0;background:#000a;z-index:80;display:flex;align-items:flex-end;justify-content:center}
-  .sheet{background:var(--bg2);border:1px solid #ffffff1f;border-bottom:none;border-radius:22px 22px 0 0;width:100%;max-width:480px;padding:16px;max-height:88vh;overflow:auto}
+  /* sheets */
+  .sheetbg{position:fixed;inset:0;background:#19132599;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+  .sheet{background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:480px;padding:18px 16px 20px;max-height:88vh;overflow:auto}
   .sheet h3{font-size:16px;margin-bottom:4px}
   .sheet .ssub{color:var(--muted);font-size:13px;margin-bottom:12px}
-  #mapbox{height:280px;border-radius:16px;overflow:hidden;border:1px solid #ffffff22;margin-bottom:12px}
-  .leaflet-container{background:#171030}
-  .locbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--card);border:1px solid #8b5cf655;color:var(--text);padding:12px;border-radius:13px;font-size:14.5px;font-weight:600;cursor:pointer;margin-bottom:10px}
-  .confirmbtn{width:100%;background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;border:none;padding:13px;border-radius:13px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:8px}
+  #mapbox{height:280px;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px}
+  .locbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--accent-soft);border:none;color:var(--accent);padding:13px;border-radius:13px;font-size:14.5px;font-weight:700;cursor:pointer;margin-bottom:10px}
+  .confirmbtn{width:100%;background:var(--accent);color:#fff;border:none;padding:14px;border-radius:13px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:8px}
   .cancelbtn{width:100%;background:none;border:none;color:var(--muted);padding:8px;font-size:14px;cursor:pointer}
   .locerr{color:var(--red);font-size:12.5px;margin:-4px 0 10px;text-align:center}
 
   /* booking sheet */
-  .bk{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid #ffffff14;border-radius:14px;padding:12px;margin-bottom:14px}
-  .bk .av{flex:0 0 46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#4c1d95,#7e22ce);display:grid;place-items:center}
+  .bk{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:6px}
+  .bk .av{flex:0 0 46px;height:46px;border-radius:13px;background:var(--accent-soft);display:grid;place-items:center}
   .bk h4{font-size:14.5px}
   .bk .bm{color:var(--muted);font-size:12.5px}
-  .blabel{font-size:13px;color:var(--muted);margin:12px 0 6px}
-  .dateinput{width:100%;background:var(--card);border:1px solid #ffffff22;color:var(--text);padding:12px;border-radius:12px;font-size:15px;color-scheme:dark}
+  .blabel{font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:600}
+  .dateinput{width:100%;background:#fff;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:12px;font-size:15px}
   .chips{display:flex;gap:8px}
-  .chip{flex:1;background:var(--card);border:1px solid #ffffff22;color:var(--text);padding:11px 6px;border-radius:12px;font-size:13.5px;font-weight:600;cursor:pointer;text-align:center}
-  .chip.on{background:#8b5cf633;border-color:var(--purple);color:var(--purple2)}
+  .chip{flex:1;background:#fff;border:1.5px solid var(--line);color:var(--muted);padding:11px 6px;border-radius:12px;font-size:13.5px;font-weight:700;cursor:pointer;text-align:center}
+  .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 
   /* success */
-  .success{text-align:center;padding:40px 20px}
-  .success .ok{width:74px;height:74px;margin:0 auto 16px;border-radius:50%;background:#22c55e22;border:2px solid #22c55e;display:grid;place-items:center;color:#4ade80}
+  .success{text-align:center;padding:46px 20px}
+  .success .ok{width:74px;height:74px;margin:0 auto 16px;border-radius:50%;background:#22c55e1a;border:2px solid #22c55e;display:grid;place-items:center;color:#16a34a}
   .success h2{font-size:20px;margin-bottom:8px}
-  .success p{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .success p{color:var(--muted);font-size:14px;margin-bottom:22px}
 
-  .foot{max-width:480px;margin:0 auto;padding:14px 16px 30px;text-align:center;color:var(--muted);font-size:12px}
-  .foot .demoline{color:var(--amber);font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}
-  .adminlink{display:block;margin:0 auto 6px;background:none;border:none;color:var(--purple2);font-size:13px;cursor:pointer;text-decoration:underline}
+  /* bookings */
+  .bkcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px;box-shadow:0 1px 4px #1a162608;display:flex;gap:12px;align-items:center}
+  .bkcard .av{flex:0 0 44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center}
+  .bkcard h4{font-size:14.5px}
+  .bkcard .bm{color:var(--muted);font-size:12.5px}
+  .pend{margin-left:auto;flex:0 0 auto;background:#f59e0b1a;color:#b45309;border:1px solid #f59e0b44;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
 
-  /* admin mini panel */
-  .admin{background:var(--bg2);border:1px dashed #8b5cf666;border-radius:18px;padding:16px;margin:14px 16px 20px;max-width:448px}
-  .admin input,.admin select{width:100%;background:var(--card);border:1px solid #ffffff22;color:var(--text);padding:12px;border-radius:12px;font-size:15px;margin-bottom:10px}
-  .admin label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
-  .adminnote{font-size:12px;color:var(--amber);margin-top:8px}
+  /* bottom tab bar */
+  nav{position:fixed;bottom:0;left:0;right:0;z-index:60;background:#fff;border-top:1px solid var(--line)}
+  .tabs{display:flex;max-width:480px;margin:0 auto}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 12px;color:var(--muted);background:none;border:none;cursor:pointer;font-size:11.5px;font-weight:700}
+  .tab.on{color:var(--accent)}
+
+  .foot{max-width:480px;margin:0 auto;padding:14px 16px 110px;text-align:center;color:var(--muted);font-size:12px}
+  .foot .demoline{color:#b45309;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}
+  .adminlink{display:block;margin:0 auto 6px;background:none;border:none;color:var(--accent);font-size:13px;cursor:pointer;text-decoration:underline}
+
+  .admin{background:#fff;border:1px dashed var(--accent2);border-radius:18px;padding:16px;margin:14px 16px 20px;max-width:448px}
+  .admin input,.admin select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:12px;font-size:15px;margin-bottom:10px}
+  .admin label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px;font-weight:600}
+  .adminnote{font-size:12px;color:#b45309;margin-top:8px}
 
   audio{display:none}
 </style>
@@ -125,27 +142,29 @@
   <defs>
     <symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5 2.8 10.2c-.4.35-.1 1.05.45 1.05H5v8.25c0 .7.55 1.25 1.25 1.25h3.5v-6h4.5v6h3.5c.7 0 1.25-.55 1.25-1.25V11.25h1.75c.55 0 .85-.7.45-1.05L12 2.5z"/></symbol>
     <symbol id="i-sound" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9v6h4l5 4.5v-15L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
-    <symbol id="i-cook" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8.2 7.2c-.7-.9-.7-1.9 0-2.9M11.6 7.2c-.7-.9-.7-1.9 0-2.9M15 7.2c-.7-.9-.7-1.9 0-2.9"/><path fill="currentColor" d="M3 11h13.5a1 1 0 0 1 1 1v1.4c0 3.2-2.5 5.6-5.6 5.6h-1.3c-3.1 0-5.6-2.4-5.6-5.6V12a1 1 0 0 1 1-1H3z"/><rect x="17.5" y="11.4" width="4.5" height="1.7" rx=".85" fill="currentColor"/><ellipse cx="10" cy="15.4" rx="2.6" ry="1.5" fill="#0f0a1e" opacity=".55"/><circle cx="10" cy="15.1" r="1.15" fill="currentColor"/></symbol>
+    <symbol id="i-cook" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8.2 7.2c-.7-.9-.7-1.9 0-2.9M11.6 7.2c-.7-.9-.7-1.9 0-2.9M15 7.2c-.7-.9-.7-1.9 0-2.9"/><path fill="currentColor" d="M3 11h13.5a1 1 0 0 1 1 1v1.4c0 3.2-2.5 5.6-5.6 5.6h-1.3c-3.1 0-5.6-2.4-5.6-5.6V12a1 1 0 0 1 1-1H3z"/><rect x="17.5" y="11.4" width="4.5" height="1.7" rx=".85" fill="currentColor"/><ellipse cx="10" cy="15.4" rx="2.6" ry="1.5" fill="#fff" opacity=".7"/><circle cx="10" cy="15.1" r="1.15" fill="currentColor"/></symbol>
     <symbol id="i-broom" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M3.5 5.5h3M2.5 9h3.5M4 12.5h2.5"/><path fill="currentColor" d="m12.3 3 1.6-1.2c.6-.4 1.4-.3 1.8.3l5.6 7.6c.4.6.3 1.4-.3 1.8l-1.6 1.2L12.3 3z"/><path fill="currentColor" d="m11.3 5.4 7.1 9.7-3.6 2.6c-.3.3-.8.2-1-.1l-3.2-4.4c-.6-.8-.5-1.9.2-2.6l.5-.4z"/><path fill="currentColor" d="m7.9 16.9 2.8 3.8-2.3 1.7-3.5-4.8 3-.7z" opacity=".85"/></symbol>
-    <symbol id="i-baby" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="8.5" fill="currentColor"/><circle cx="12" cy="12.5" r="8.5" fill="#0f0a1e" opacity=".12"/><path fill="none" stroke="#0f0a1e" stroke-width="1.6" stroke-linecap="round" d="M12 4.2c1.6.2 2 1.8 1 2.6"/><circle cx="9" cy="11.6" r="1.15" fill="#0f0a1e"/><circle cx="15" cy="11.6" r="1.15" fill="#0f0a1e"/><path fill="none" stroke="#0f0a1e" stroke-width="1.6" stroke-linecap="round" d="M9.3 15.6c1.7 1.3 3.7 1.3 5.4 0"/><circle cx="6.6" cy="14.2" r="1.3" fill="#0f0a1e" opacity=".28"/><circle cx="17.4" cy="14.2" r="1.3" fill="#0f0a1e" opacity=".28"/></symbol>
+    <symbol id="i-baby" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="8.5" fill="currentColor"/><circle cx="12" cy="12.5" r="8.5" fill="#fff" opacity=".15"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" d="M12 4.2c1.6.2 2 1.8 1 2.6"/><circle cx="9" cy="11.6" r="1.15" fill="#fff"/><circle cx="15" cy="11.6" r="1.15" fill="#fff"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" d="M9.3 15.6c1.7 1.3 3.7 1.3 5.4 0"/><circle cx="6.6" cy="14.2" r="1.3" fill="#fff" opacity=".35"/><circle cx="17.4" cy="14.2" r="1.3" fill="#fff" opacity=".35"/></symbol>
     <symbol id="i-elder" viewBox="0 0 24 24"><circle cx="10.5" cy="4.4" r="2.2" fill="currentColor"/><path fill="currentColor" d="M9.4 7.4c1.9-.6 3.6.3 4.1 2.1l.9 3.2 2.4 1.3c.5.3.7 1 .4 1.5-.3.5-1 .7-1.5.4l-3-1.7-.5-1.8-1.2 3.3 3 2.5v4.6c0 .7-.5 1.2-1.2 1.2s-1.2-.5-1.2-1.2v-3.9l-2.4-2v5.9c0 .7-.5 1.2-1.2 1.2s-1.2-.5-1.2-1.2v-6.6l2.4-6.3c.3-.8 1-1.4 1.9-1.6z" transform="translate(.6 0)"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M19.5 12.5 18 23"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 2.8c.6-.2 1.3.1 1.6.7l1.5 2.8c.3.6.2 1.3-.3 1.8L8.1 9.3c1 2 2.6 3.6 4.6 4.6l1.2-1.3c.5-.5 1.2-.6 1.8-.3l2.8 1.5c.6.3.9 1 .7 1.6l-.9 2.6c-.2.6-.8 1-1.4 1C9.9 18.6 5.4 14.1 5 7.1c0-.6.4-1.2 1-1.4l.6-2.9z"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path fill="none" stroke="#0f0a1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.5 12.3 3 3 6-6.2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.5 12.3 3 3 6-6.2"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.2 6.4 11.6 6.7 11.9a1.1 1.1 0 0 0 1.6 0c.3-.3 6.7-6.7 6.7-11.9A7.5 7.5 0 0 0 12 2zm0 10.2a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4z"/></symbol>
     <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m15.5 15.5 5 5"/></symbol>
     <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 4.5 7.5 12l7.5 7.5"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5A9.4 9.4 0 0 0 2.6 11.9c0 1.9.55 3.7 1.6 5.2L2.5 21.5l4.5-1.6a9.4 9.4 0 0 0 5 1.4 9.4 9.4 0 0 0 0-18.8z"/><path fill="#25d366" d="M9.2 7.6c.3-.1.6 0 .8.3l1 1.5c.2.3.1.7-.1.9l-.7.7c.6 1.1 1.4 1.9 2.5 2.5l.7-.7c.2-.2.6-.3.9-.1l1.5 1c.3.2.4.5.3.8l-.5 1.4c-.1.3-.4.5-.7.5-3.7-.3-6.4-3-6.7-6.7 0-.3.2-.6.5-.7l1-.4z"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0V9"/><circle cx="12" cy="15.2" r="1.6" fill="#0f0a1e"/></symbol>
-    <symbol id="i-warn" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5 22 20.5H2L12 3.5z"/><rect x="11.1" y="10" width="1.8" height="5" rx=".9" fill="#0f0a1e"/><circle cx="12" cy="17.6" r="1.1" fill="#0f0a1e"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5A9.4 9.4 0 0 0 2.6 11.9c0 1.9.55 3.7 1.6 5.2L2.5 21.5l4.5-1.6a9.4 9.4 0 0 0 5 1.4 9.4 9.4 0 0 0 0-18.8z"/><path fill="#fff" d="M9.2 7.6c.3-.1.6 0 .8.3l1 1.5c.2.3.1.7-.1.9l-.7.7c.6 1.1 1.4 1.9 2.5 2.5l.7-.7c.2-.2.6-.3.9-.1l1.5 1c.3.2.4.5.3.8l-.5 1.4c-.1.3-.4.5-.7.5-3.7-.3-6.4-3-6.7-6.7 0-.3.2-.6.5-.7l1-.4z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0V9"/><circle cx="12" cy="15.2" r="1.6" fill="#fff"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5 22 20.5H2L12 3.5z"/><rect x="11.1" y="10" width="1.8" height="5" rx=".9" fill="#fff"/><circle cx="12" cy="17.6" r="1.1" fill="#fff"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 9.5h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5A9.4 9.4 0 0 0 2.6 11.9c0 1.9.55 3.7 1.6 5.2L2.5 21.5l4.5-1.6a9.4 9.4 0 0 0 5 1.4 9.4 9.4 0 0 0 0-18.8z"/><text x="12" y="15.6" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff" font-family="sans-serif">?</text></symbol>
   </defs>
 </svg>
 
 <header>
   <div class="hd">
     <button class="backbtn hidden" id="backBtn" onclick="goHome()"><svg class="icn" width="22" height="22"><use href="#i-back"/></svg></button>
-    <div class="logo"><span class="mark"><svg class="icn" width="18" height="18" style="color:#fff"><use href="#i-home"/></svg></span> <span id="brand">GruhaSeva</span></div>
+    <div class="logo"><span class="mark"><svg class="icn" width="18" height="18" style="color:#fff"><use href="#i-home"/></svg></span> <span>GruhaSeva</span></div>
     <button class="langbtn" id="langToggle" onclick="toggleLang()">తెలుగు</button>
   </div>
 </header>
@@ -162,7 +181,7 @@
   </div>
 
   <div class="search">
-    <svg class="icn" width="18" height="18" style="color:var(--muted)"><use href="#i-search"/></svg>
+    <svg class="icn" width="18" height="18" style="color:#a39eb8"><use href="#i-search"/></svg>
     <input id="searchBox" data-ph-en="Search cooks, cleaning, areas..." data-ph-te="వంట, శుభ్రం, ఏరియాలు వెతకండి..." placeholder="Search cooks, cleaning, areas...">
   </div>
 
@@ -170,10 +189,10 @@
   <div class="grid" id="svcGrid"></div>
 
   <div class="htitle" style="margin-top:22px" data-en="How it works" data-te="ఇది ఎలా పనిచేస్తుంది">How it works</div>
-  <div style="color:var(--muted);font-size:13.5px;line-height:1.8">
-    <div data-en="1. Pick a service and set your location" data-te="1. సేవను ఎంచుకుని, మీ లొకేషన్ సెట్ చేయండి">1. Pick a service and set your location</div>
-    <div data-en="2. See nearby verified workers with prices" data-te="2. ధరలతో దగ్గరలోని ధృవీకరించిన సహాయకులను చూడండి">2. See nearby verified workers with prices</div>
-    <div data-en="3. Call or book - pay after the work" data-te="3. కాల్ లేదా బుక్ చేయండి - పని అయ్యాక చెల్లించండి">3. Call or book - pay after the work</div>
+  <div class="steps">
+    <div><b>1.</b> <span data-en="Pick a service and set your location" data-te="సేవను ఎంచుకుని, మీ లొకేషన్ సెట్ చేయండి">Pick a service and set your location</span></div>
+    <div><b>2.</b> <span data-en="See nearby verified workers with prices" data-te="ధరలతో దగ్గరలోని ధృవీకరించిన సహాయకులను చూడండి">See nearby verified workers with prices</span></div>
+    <div><b>3.</b> <span data-en="Call or book - pay after the work" data-te="కాల్ లేదా బుక్ చేయండి - పని అయ్యాక చెల్లించండి">Call or book - pay after the work</span></div>
   </div>
 </div>
 
@@ -189,6 +208,12 @@
   </div>
   <div class="htitle" id="workerTitle">Workers</div>
   <div id="workerList"></div>
+</div>
+
+<!-- BOOKINGS VIEW -->
+<div class="view hidden" id="viewBookings">
+  <div class="htitle" data-en="My bookings" data-te="నా బుకింగ్‌లు">My bookings</div>
+  <div id="bookingList"></div>
 </div>
 
 <!-- SUCCESS VIEW -->
@@ -208,7 +233,7 @@
     <p class="ssub" data-en="Tap the map to drop a pin, or use GPS" data-te="పిన్ వేయడానికి మ్యాప్ ట్యాప్ చేయండి, లేదా GPS వాడండి">Tap the map to drop a pin, or use GPS</p>
     <div id="mapbox"></div>
     <div class="locerr hidden" id="locErr"></div>
-    <button class="locbtn" id="gpsBtn" onclick="useGPS()"><svg class="icn" width="17" height="17" style="color:var(--purple2)"><use href="#i-target"/></svg> <span data-en="Use my location" data-te="నా లొకేషన్ వాడు">Use my location</span></button>
+    <button class="locbtn" onclick="useGPS()"><svg class="icn" width="17" height="17"><use href="#i-target"/></svg> <span data-en="Use my location" data-te="నా లొకేషన్ వాడు">Use my location</span></button>
     <button class="confirmbtn" onclick="confirmPin()" data-en="Confirm this location" data-te="ఈ లొకేషన్ నిర్ధారించండి">Confirm this location</button>
     <button class="cancelbtn" onclick="closeLocSheet()" data-en="Cancel" data-te="రద్దు">Cancel</button>
   </div>
@@ -265,9 +290,18 @@
 </div>
 
 <div class="foot">
-  <div class="demoline"><svg class="icn" width="13" height="13" style="color:var(--amber)"><use href="#i-warn"/></svg> <span data-en="DEMO CONCEPT - sample data only, no real workers or bookings" data-te="డెమో కాన్సెప్ట్ - నమూనా డేటా మాత్రమే">DEMO CONCEPT - sample data only, no real workers or bookings</span></div>
+  <div class="demoline"><svg class="icn" width="13" height="13" style="color:#b45309"><use href="#i-warn"/></svg> <span data-en="DEMO CONCEPT - sample data only, no real workers or bookings" data-te="డెమో కాన్సెప్ట్ - నమూనా డేటా మాత్రమే">DEMO CONCEPT - sample data only, no real workers or bookings</span></div>
   <div data-en="GruhaSeva by ITPrior Innovations, Visakhapatnam" data-te="ITPrior Innovations, విశాఖపట్నం చే GruhaSeva">GruhaSeva by ITPrior Innovations, Visakhapatnam</div>
 </div>
+
+<!-- BOTTOM TAB BAR -->
+<nav>
+  <div class="tabs">
+    <button class="tab on" id="tabHome" onclick="goHome()"><svg class="icn" width="22" height="22"><use href="#i-home"/></svg><span data-en="Home" data-te="హోమ్">Home</span></button>
+    <button class="tab" id="tabBookings" onclick="showBookings()"><svg class="icn" width="22" height="22"><use href="#i-cal"/></svg><span data-en="Bookings" data-te="బుకింగ్‌లు">Bookings</span></button>
+    <button class="tab" id="tabHelp" onclick="goHelp()"><svg class="icn" width="22" height="22"><use href="#i-help"/></svg><span data-en="Help" data-te="సహాయం">Help</span></button>
+  </div>
+</nav>
 
 <audio id="au-cook"  src="audio/cook.mp3"  preload="none"></audio>
 <audio id="au-clean" src="audio/clean.mp3" preload="none"></audio>
@@ -283,7 +317,7 @@ const SERVICES = {
   baby: {icon:'i-baby',  en:'Babysitter', te:'బేబీసిట్టర్',    tte:'పిల్లల సంరక్షణ', unit_en:'/day',   unit_te:'/రోజు', from:600},
   elder:{icon:'i-elder', en:'Elder Care', te:'వృద్ధుల సంరక్షణ', tte:'వృద్ధుల సంరక్షణ', unit_en:'/day',   unit_te:'/రోజు', from:700}
 };
-const AREAS = { // rough centers, demo only
+const AREAS = {
   'MVP Colony':[17.741,83.334], 'Seethammadhara':[17.742,83.311], 'Dwaraka Nagar':[17.726,83.302],
   'Gajuwaka':[17.685,83.213], 'Madhurawada':[17.800,83.352], 'Rushikonda':[17.782,83.385],
   'Akkayyapalem':[17.760,83.301], 'NAD Junction':[17.747,83.234], 'Gopalapatnam':[17.717,83.216],
@@ -307,7 +341,7 @@ const SAMPLES = [
 /* ================= STATE ================= */
 let lang = localStorage.getItem('gs_lang') || 'en';
 let curService = null;
-let userLoc = null;          // {lat, lng, label}
+let userLoc = null;
 let bookingWorker = null;
 let map = null, pin = null;
 
@@ -324,28 +358,33 @@ function applyLang(){
   $('langToggle').textContent = (lang==='te') ? 'English' : 'తెలుగు';
   document.documentElement.lang = lang;
 }
-function toggleLang(){ lang = (lang==='en')?'te':'en'; localStorage.setItem('gs_lang',lang); applyLang(); renderServices(); if(curService) renderWorkers(); }
+function toggleLang(){ lang = (lang==='en')?'te':'en'; localStorage.setItem('gs_lang',lang); applyLang(); renderServices(); if(curService) renderWorkers(); renderBookings(); }
 
 /* ================= NAV ================= */
+function setTab(id){
+  ['tabHome','tabBookings','tabHelp'].forEach(t=>$(t).classList.toggle('on', t===id));
+}
 function show(id){
-  ['viewHome','viewWorkers','viewSuccess'].forEach(v=>$(v).classList.toggle('hidden', v!==id));
-  $('backBtn').classList.toggle('hidden', id==='viewHome');
+  ['viewHome','viewWorkers','viewSuccess','viewBookings'].forEach(v=>$(v).classList.toggle('hidden', v!==id));
+  $('backBtn').classList.toggle('hidden', id==='viewHome' || id==='viewBookings');
   window.scrollTo(0,0);
 }
-function goHome(){ curService=null; show('viewHome'); }
+function goHome(){ curService=null; setTab('tabHome'); show('viewHome'); }
+function showBookings(){ setTab('tabBookings'); renderBookings(); show('viewBookings'); }
+function goHelp(){ window.open('https://wa.me/919000000000?text=Hi%20GruhaSeva%2C%20I%20need%20help','_blank'); }
 
 /* ================= SERVICES ================= */
 function renderServices(){
   $('svcGrid').innerHTML = Object.entries(SERVICES).map(([k,s])=>`
     <div class="svc" onclick="pickService('${k}')">
       <button class="play" onclick="event.stopPropagation();playVoice('${k}')"><svg class="icn" width="14" height="14"><use href="#i-sound"/></svg></button>
-      <div class="tile"><svg class="icn" width="34" height="34" style="color:#e9d5ff"><use href="#${s.icon}"/></svg></div>
+      <div class="tile"><svg class="icn" width="32" height="32" style="color:var(--accent)"><use href="#${s.icon}"/></svg></div>
       <h3>${lang==='te'?s.te:s.en}</h3>
       <div class="te">${s.tte}</div>
-      <div class="from">${lang==='te'?'నుండి':'from'} ₹${s.from.toLocaleString('en-IN')}${lang==='te'?s.unit_te:s.unit_en}</div>
+      <div class="from">${lang==='te'?'నుండి':'from'} <b>₹${s.from.toLocaleString('en-IN')}${lang==='te'?s.unit_te:s.unit_en}</b></div>
     </div>`).join('');
 }
-function pickService(k){ curService=k; renderWorkers(); show('viewWorkers'); }
+function pickService(k){ curService=k; setTab('tabHome'); renderWorkers(); show('viewWorkers'); }
 
 /* ================= WORKERS ================= */
 function distKm(a,b){
@@ -369,7 +408,7 @@ function renderWorkers(){
   $('workerList').innerHTML = list.map((w,i)=>`
     <div class="wcard">
       <div class="wtop">
-        <div class="av"><svg class="icn" width="28" height="28" style="color:#e9d5ff"><use href="#${s.icon}"/></svg></div>
+        <div class="av"><svg class="icn" width="28" height="28" style="color:var(--accent)"><use href="#${s.icon}"/></svg></div>
         <div class="wi">
           <h3>${esc(w.name)}</h3>
           <div class="stars">${'★'.repeat(Math.round(w.rating||4.5))}${'☆'.repeat(5-Math.round(w.rating||4.5))} <span>${(w.rating||4.5).toFixed(1)} · ${esc(w.exp||'')}</span></div>
@@ -383,7 +422,7 @@ function renderWorkers(){
       </div>
       <div class="wactions">
         <a class="btn call" href="tel:+91${(w.phone||'9000000000').replace(/\s/g,'')}"><svg class="icn" width="16" height="16"><use href="#i-phone"/></svg> ${lang==='te'?'కాల్':'Call'}</a>
-        <button class="btn book" onclick="openBooking(${i})"><svg class="icn" width="16" height="16"><use href="#i-check"/></svg> ${lang==='te'?'బుక్ చేయండి':'Book'}</button>
+        <button class="btn book" onclick="openBooking(${i})"><svg class="icn" width="16" height="16" style="color:#fff"><use href="#i-check"/></svg> ${lang==='te'?'బుక్ చేయండి':'Book'}</button>
       </div>
     </div>`).join('');
   window._list = list;
@@ -416,7 +455,6 @@ function initMap(){
 function setPin(lat,lng){
   if(pin) pin.setLatLng([lat,lng]);
   else pin = L.marker([lat,lng], {draggable:true}).addTo(map);
-  pin._lat = lat; pin._lng = lng;
 }
 function confirmPin(){
   const ll = pin ? pin.getLatLng() : {lat:17.726,lng:83.302};
@@ -424,7 +462,6 @@ function confirmPin(){
   applyLoc(); closeLocSheet();
 }
 function useGPS(){
-  // asked only on this tap; if declined once, never ask again
   if(localStorage.getItem('gs_loc_declined')==='1'){
     $('locErr').textContent = lang==='te' ? 'GPS ఆఫ్‌లో ఉంది - మ్యాప్‌లో ఎంచుకోండి' : 'Location is off - please pick on the map';
     $('locErr').classList.remove('hidden');
@@ -439,7 +476,7 @@ function useGPS(){
     userLoc = {lat:pos.coords.latitude, lng:pos.coords.longitude, label:(lang==='te'?'నా ప్రస్తుత లొకేషన్':'My current location')};
     applyLoc(); closeLocSheet();
   }, err=>{
-    localStorage.setItem('gs_loc_declined','1');   // never auto-ask again
+    localStorage.setItem('gs_loc_declined','1');
     $('locErr').textContent = lang==='te' ? 'లొకేషన్ నిరాకరించబడింది - మ్యాప్‌లో ఎంచుకోండి (మళ్ళీ అడగము)' : 'Location declined - please pick on the map (we will not ask again)';
     $('locErr').classList.remove('hidden');
   }, {timeout:8000});
@@ -453,7 +490,7 @@ function applyLoc(){
 function openBooking(i){
   bookingWorker = window._list[i];
   const s = SERVICES[bookingWorker.skill];
-  $('bkAv').innerHTML = `<svg class="icn" width="24" height="24" style="color:#e9d5ff"><use href="#${s.icon}"/></svg>`;
+  $('bkAv').innerHTML = `<svg class="icn" width="24" height="24" style="color:var(--accent)"><use href="#${s.icon}"/></svg>`;
   $('bkName').textContent = bookingWorker.name;
   $('bkMeta').textContent = `${lang==='te'?s.te:s.en} · ${bookingWorker.area} · ₹${Number(bookingWorker.salary).toLocaleString('en-IN')}${lang==='te'?s.unit_te:s.unit_en}`;
   const d = new Date(Date.now()+86400000);
@@ -465,11 +502,32 @@ function pickChip(el){ document.querySelectorAll('.chip').forEach(c=>c.classList
 function confirmBooking(){
   const slot = document.querySelector('.chip.on').dataset.t;
   const slotTe = {Morning:'ఉదయం', Afternoon:'మధ్యాహ్నం', Evening:'సాయంత్రం'}[slot];
+  const date = $('bkDate').value;
+  const arr=(()=>{try{return JSON.parse(localStorage.getItem('gs_bookings')||'[]');}catch(e){return []}})();
+  arr.push({name:bookingWorker.name, skill:bookingWorker.skill, area:bookingWorker.area, date, slot});
+  localStorage.setItem('gs_bookings', JSON.stringify(arr));
   closeBook();
   $('successText').textContent = lang==='te'
-    ? `${bookingWorker.name} · ${$('bkDate').value} · ${slotTe}. అసలు యాప్‌లో ఇది వాట్సాప్ ద్వారా నిర్ధారించబడుతుంది.`
-    : `${bookingWorker.name} · ${$('bkDate').value} · ${slot}. In the real app this is confirmed over WhatsApp.`;
+    ? `${bookingWorker.name} · ${date} · ${slotTe}. అసలు యాప్‌లో ఇది వాట్సాప్ ద్వారా నిర్ధారించబడుతుంది.`
+    : `${bookingWorker.name} · ${date} · ${slot}. In the real app this is confirmed over WhatsApp.`;
   show('viewSuccess');
+}
+
+/* ================= BOOKINGS LIST ================= */
+function renderBookings(){
+  const arr=(()=>{try{return JSON.parse(localStorage.getItem('gs_bookings')||'[]');}catch(e){return []}})();
+  if(!arr.length){
+    $('bookingList').innerHTML = `<div class="empty">${lang==='te'?'ఇంకా బుకింగ్‌లు లేవు. ఒక సేవను ఎంచుకుని బుక్ చేయండి.':'No bookings yet. Pick a service and book a worker.'}</div>`;
+    return;
+  }
+  $('bookingList').innerHTML = arr.slice().reverse().map(b=>{
+    const s = SERVICES[b.skill] || SERVICES.clean;
+    return `<div class="bkcard">
+      <div class="av"><svg class="icn" width="22" height="22" style="color:var(--accent)"><use href="#${s.icon}"/></svg></div>
+      <div><h4>${esc(b.name)}</h4><div class="bm">${lang==='te'?s.te:s.en} · ${esc(b.area)} · ${esc(b.date)} · ${esc(b.slot)}</div></div>
+      <span class="pend">${lang==='te'?'నిర్ధారణ పెండింగ్':'Pending confirmation'}</span>
+    </div>`;
+  }).join('');
 }
 
 /* ================= VOICE ================= */
@@ -500,7 +558,7 @@ function toggleAdmin(){ $('adminPanel').classList.toggle('hidden'); }
 function addWorker(){
   const name=$('wName').value.trim(), area=$('wArea').value.trim(), salary=$('wSalary').value.trim();
   if(!name||!area||!salary){ alert(lang==='te'?'పేరు, ఏరియా, జీతం తప్పనిసరి':'Name, area and salary are required'); return; }
-  if(!AREAS[area]) AREAS[area]=[17.726+Math.random()*0.08-0.04, 83.302+Math.random()*0.12-0.06]; // demo area guess
+  if(!AREAS[area]) AREAS[area]=[17.726+Math.random()*0.08-0.04, 83.302+Math.random()*0.12-0.06];
   const arr=(()=>{try{return JSON.parse(localStorage.getItem('gs_workers')||'[]');}catch(e){return []}})();
   arr.push({name, skill:$('wSkill').value, area, salary, phone:$('wPhone').value.trim()||'90000 00099', rating:4.5, exp:'new'});
   localStorage.setItem('gs_workers', JSON.stringify(arr));
