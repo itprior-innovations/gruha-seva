@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>GruhaSeva - Home Help in Visakhapatnam (Demo)</title>
+<meta name="description" content="Demo concept: book trusted maids, cooks, babysitters and elder care in Visakhapatnam. Sample data only.">
+<style>
+  :root{
+    --bg:#0f0a1e; --bg2:#1a1233; --card:#241a45; --card2:#2d2156;
+    --purple:#8b5cf6; --purple2:#a78bfa; --pink:#e879f9; --text:#f3f0ff;
+    --muted:#b9aee0; --green:#25d366; --amber:#fbbf24;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  .wrap{max-width:480px;margin:0 auto;padding:0 16px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(15,10,30,.92);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff14}
+  .hd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;max-width:480px;margin:0 auto}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px}
+  .logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:18px}
+  .langbtn{background:var(--card);border:1px solid #ffffff22;color:var(--text);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer}
+
+  /* hero */
+  .hero{padding:34px 0 24px;text-align:center;background:radial-gradient(ellipse at top,#3b2372 0%,var(--bg) 70%)}
+  .hero .badge{display:inline-block;background:#8b5cf626;border:1px solid #8b5cf655;color:var(--purple2);font-size:12px;font-weight:700;padding:5px 14px;border-radius:999px;margin-bottom:14px}
+  .hero h1{font-size:28px;line-height:1.25;margin-bottom:10px}
+  .hero h1 span{background:linear-gradient(90deg,var(--purple2),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:15px;margin-bottom:18px}
+  .voicebtn{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid #8b5cf655;color:var(--text);padding:11px 18px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px}
+  .voicebtn:active{transform:scale(.97)}
+  .voice-note{font-size:12px;color:var(--muted)}
+
+  /* sections */
+  section{padding:26px 0}
+  h2{font-size:21px;margin-bottom:4px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+
+  /* services grid */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .svc{background:var(--card);border:1px solid #ffffff12;border-radius:18px;padding:18px 14px;text-align:center;position:relative;overflow:hidden}
+  .svc .ic{font-size:38px;display:block;margin-bottom:8px;filter:drop-shadow(0 4px 8px #0006)}
+  .svc h3{font-size:16px;margin-bottom:2px}
+  .svc .te{color:var(--purple2);font-size:13px;margin-bottom:6px}
+  .svc .price{color:var(--amber);font-size:13px;font-weight:700}
+  .svc .play{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:#8b5cf633;border:none;color:var(--purple2);font-size:14px;cursor:pointer}
+
+  /* steps */
+  .step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid #ffffff12;border-radius:16px;padding:14px;margin-bottom:10px}
+  .step .n{flex:0 0 40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:20px}
+  .step h3{font-size:15px;margin-bottom:2px}
+  .step p{color:var(--muted);font-size:13px}
+
+  /* workers */
+  .worker{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid #ffffff12;border-radius:16px;padding:12px;margin-bottom:10px}
+  .worker .av{flex:0 0 52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#4c1d95,#7e22ce);display:grid;place-items:center;font-size:24px}
+  .worker h3{font-size:15px}
+  .worker .meta{color:var(--muted);font-size:12.5px}
+  .worker .stars{color:var(--amber);font-size:13px}
+  .tag-demo{margin-left:auto;flex:0 0 auto;background:#fbbf2422;color:var(--amber);border:1px solid #fbbf2455;font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:8px}
+
+  /* contact */
+  .cta-row{display:flex;gap:10px;margin-top:6px}
+  .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;border-radius:16px;font-size:16px;font-weight:700;text-decoration:none;color:#fff;border:none;cursor:pointer}
+  .btn.call{background:linear-gradient(135deg,var(--purple),#6d28d9)}
+  .btn.wa{background:var(--green)}
+  .btn:active{transform:scale(.98)}
+
+  /* admin */
+  .admin{background:var(--bg2);border:1px dashed #8b5cf666;border-radius:18px;padding:18px;margin:10px 0 30px}
+  .admin input,.admin select{width:100%;background:var(--card);border:1px solid #ffffff22;color:var(--text);padding:12px;border-radius:12px;font-size:15px;margin-bottom:10px}
+  .admin label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+  .admin .save{width:100%;background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;border:none;padding:13px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
+  .adminnote{font-size:12px;color:var(--amber);margin-top:8px}
+  #adminLock{text-align:center}
+  #adminForm{display:none}
+
+  footer{border-top:1px solid #ffffff14;padding:22px 0 90px;text-align:center;color:var(--muted);font-size:12.5px}
+  footer .demoline{color:var(--amber);font-weight:700;margin-bottom:6px}
+
+  /* floating whatsapp */
+  .fab{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:28px;text-decoration:none;box-shadow:0 6px 20px #0008;z-index:60}
+  @media (min-width:520px){.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <div class="logo"><span class="mark">🏠</span> GruhaSeva</div>
+    <button class="langbtn" id="langToggle" onclick="toggleLang()">తెలుగు</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge" data-en="VISAKHAPATNAM · DEMO CONCEPT" data-te="విశాఖపట్నం · డెమో కాన్సెప్ట్">VISAKHAPATNAM · DEMO CONCEPT</div>
+    <h1 data-en="Trusted home help,<br><span>booked in minutes</span>" data-te="నమ్మకమైన ఇంటి సహాయం,<br><span>నిమిషాల్లో బుక్ చేసుకోండి</span>">Trusted home help,<br><span>booked in minutes</span></h1>
+    <p data-en="Maids, cooks, babysitters and elder care - verified and near your home." data-te="అయ్యాలు, వంటవాళ్ళు, బేబీసిట్టర్లు, వృద్ధుల సంరక్షణ - ధృవీకరించినవారు, మీ ఇంటి దగ్గర.">Maids, cooks, babysitters and elder care - verified and near your home.</p>
+    <button class="voicebtn" onclick="playVoice('hero')">🔊 <span data-en="Listen in Telugu" data-te="తెలుగులో వినండి">Listen in Telugu</span></button>
+    <div class="voice-note" data-en="Voice-first: no reading needed" data-te="వాయిస్ మొదట: చదవాల్సిన అవసరం లేదు">Voice-first: no reading needed</div>
+  </div>
+
+  <!-- SERVICES -->
+  <section>
+    <h2 data-en="Our services" data-te="మా సేవలు">Our services</h2>
+    <p class="sub" data-en="Tap 🔊 on any card to hear it" data-te="వినడానికి ఏ కార్డుపైనైనా 🔊 నొక్కండి">Tap 🔊 on any card to hear it</p>
+    <div class="grid">
+      <div class="svc">
+        <button class="play" onclick="playVoice('cook')">🔊</button>
+        <span class="ic">🍳</span>
+        <h3 data-en="Cook" data-te="వంట">Cook</h3>
+        <div class="te">వంటవాళ్ళు</div>
+        <div class="price" data-en="₹-- /month" data-te="₹-- /నెల">₹-- /month</div>
+      </div>
+      <div class="svc">
+        <button class="play" onclick="playVoice('clean')">🔊</button>
+        <span class="ic">🧹</span>
+        <h3 data-en="Cleaning" data-te="శుభ్రం">Cleaning</h3>
+        <div class="te">ఇల్లు శుభ్రం</div>
+        <div class="price" data-en="₹-- /month" data-te="₹-- /నెల">₹-- /month</div>
+      </div>
+      <div class="svc">
+        <button class="play" onclick="playVoice('baby')">🔊</button>
+        <span class="ic">👶</span>
+        <h3 data-en="Babysitter" data-te="బేబీసిట్టర్">Babysitter</h3>
+        <div class="te">పిల్లల సంరక్షణ</div>
+        <div class="price" data-en="₹-- /day" data-te="₹-- /రోజు">₹-- /day</div>
+      </div>
+      <div class="svc">
+        <button class="play" onclick="playVoice('elder')">🔊</button>
+        <span class="ic">🧓</span>
+        <h3 data-en="Elder Care" data-te="వృద్ధుల సంరక్షణ">Elder Care</h3>
+        <div class="te">వృద్ధుల సంరక్షణ</div>
+        <div class="price" data-en="₹-- /day" data-te="₹-- /రోజు">₹-- /day</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <h2 data-en="How it works" data-te="ఇది ఎలా పనిచేస్తుంది">How it works</h2>
+    <p class="sub" data-en="Three simple steps" data-te="మూడు సులభమైన అడుగులు">Three simple steps</p>
+    <div class="step"><div class="n">📞</div><div>
+      <h3 data-en="1. Call or WhatsApp us" data-te="1. మాకు కాల్ లేదా వాట్సాప్ చేయండి">1. Call or WhatsApp us</h3>
+      <p data-en="Tell us what help you need and your area" data-te="మీకు ఏ సహాయం కావాలో, మీ ఏరియా చెప్పండి">Tell us what help you need and your area</p>
+    </div></div>
+    <div class="step"><div class="n">✅</div><div>
+      <h3 data-en="2. We send a verified worker" data-te="2. మేము ధృవీకరించిన సహాయకుడిని పంపుతాము">2. We send a verified worker</h3>
+      <p data-en="ID checked in person, near your home" data-te="ID నేరుగా తనిఖీ చేయబడింది, మీ ఇంటి దగ్గర">ID checked in person, near your home</p>
+    </div></div>
+    <div class="step"><div class="n">💰</div><div>
+      <h3 data-en="3. Pay after the work" data-te="3. పని అయ్యాక చెల్లించండి">3. Pay after the work</h3>
+      <p data-en="Free replacement if the worker leaves" data-te="సహాయకుడు వెళ్ళిపోతే ఉచిత మార్పు">Free replacement if the worker leaves</p>
+    </div></div>
+  </section>
+
+  <!-- SAMPLE WORKERS -->
+  <section>
+    <h2 data-en="Workers near you" data-te="మీ దగ్గర సహాయకులు">Workers near you</h2>
+    <p class="sub" data-en="Sample profiles - demo data only, not real people" data-te="నమూనా ప్రొఫైళ్ళు - డెమో డేటా మాత్రమే, నిజమైన వ్యక్తులు కాదు">Sample profiles - demo data only, not real people</p>
+    <div id="workerList"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section>
+    <h2 data-en="Book now" data-te="ఇప్పుడే బుక్ చేయండి">Book now</h2>
+    <p class="sub" data-en="Demo number - replace with the real business number at launch" data-te="డెమో నంబర్ - లాంచ్ సమయంలో అసలు నంబర్ పెడతాం">Demo number - replace with the real business number at launch</p>
+    <div class="cta-row">
+      <a class="btn call" href="tel:+919000000000">📞 <span data-en="Call" data-te="కాల్">Call</span></a>
+      <a class="btn wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20need%20home%20help%20in%20Vizag" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <div class="admin">
+    <div id="adminLock">
+      <h2 data-en="Admin - add a worker" data-te="అడ్మిన్ - సహాయకుడిని జోడించండి">Admin - add a worker</h2>
+      <p class="sub" data-en="For the business owner only" data-te="వ్యాపార యజమాని కోసం మాత్రమే">For the business owner only</p>
+      <button class="voicebtn" onclick="unlockAdmin()">🔓 <span data-en="Open admin (demo PIN 1234)" data-te="అడ్మిన్ తెరవండి (డెమో PIN 1234)">Open admin (demo PIN 1234)</span></button>
+    </div>
+    <div id="adminForm">
+      <label data-en="Worker name" data-te="సహాయకుడి పేరు">Worker name</label>
+      <input id="wName" placeholder="e.g. Demo Worker E">
+      <label data-en="Skill" data-te="నైపుణ్యం">Skill</label>
+      <select id="wSkill">
+        <option value="cook">🍳 Cook / వంట</option>
+        <option value="clean">🧹 Cleaning / శుభ్రం</option>
+        <option value="baby">👶 Babysitter / బేబీసిట్టర్</option>
+        <option value="elder">🧓 Elder Care / వృద్ధుల సంరక్షణ</option>
+      </select>
+      <label data-en="Area / colony" data-te="ఏరియా / కాలనీ">Area / colony</label>
+      <input id="wArea" placeholder="e.g. MVP Colony">
+      <label data-en="Expected salary (₹/month)" data-te="ఆశించిన జీతం (₹/నెల)">Expected salary (₹/month)</label>
+      <input id="wSalary" type="number" inputmode="numeric" placeholder="e.g. 12000">
+      <label data-en="Phone (kept private, shown only to you)" data-te="ఫోన్ (రహస్యంగా ఉంచబడుతుంది)">Phone (kept private, shown only to you)</label>
+      <input id="wPhone" type="tel" inputmode="tel" placeholder="e.g. 9XXXXXXXXX">
+      <button class="save" onclick="addWorker()" data-en="Save worker" data-te="సహాయకుడిని సేవ్ చేయండి">Save worker</button>
+      <div class="adminnote" data-en="DEMO: saved only in this browser (localStorage). No Aadhaar is collected. Real database connects in Phase 2." data-te="డెమో: ఈ బ్రౌజర్‌లో మాత్రమే సేవ్ అవుతుంది. ఆధార్ సేకరించబడదు. అసలు డేటాబేస్ ఫేజ్ 2 లో కనెక్ట్ అవుతుంది.">DEMO: saved only in this browser (localStorage). No Aadhaar is collected. Real database connects in Phase 2.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="demoline" data-en="⚠️ DEMO CONCEPT - sample data only, no real workers or bookings" data-te="⚠️ డెమో కాన్సెప్ట్ - నమూనా డేటా మాత్రమే">⚠️ DEMO CONCEPT - sample data only, no real workers or bookings</div>
+  <div data-en="A GruhaSeva concept by ITPrior Innovations, Visakhapatnam" data-te="ITPrior Innovations, విశాఖపట్నం చే GruhaSeva కాన్సెప్ట్">A GruhaSeva concept by ITPrior Innovations, Visakhapatnam</div>
+</footer>
+
+<a class="fab" href="https://wa.me/919000000000?text=Hi%2C%20I%20need%20home%20help%20in%20Vizag" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<!-- Voice clip slots: drop recorded Telugu mp3s into /audio with these names and they play.
+     Until then, the browser speaks the text aloud (Web Speech API, Telugu voice when available). -->
+<audio id="au-hero"  src="audio/hero.mp3"  preload="none"></audio>
+<audio id="au-cook"  src="audio/cook.mp3"  preload="none"></audio>
+<audio id="au-clean" src="audio/clean.mp3" preload="none"></audio>
+<audio id="au-baby"  src="audio/baby.mp3"  preload="none"></audio>
+<audio id="au-elder" src="audio/elder.mp3" preload="none"></audio>
+
+<script>
+/* ---------- language toggle ---------- */
+let lang = localStorage.getItem('gs_lang') || 'en';
+function applyLang(){
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    el.innerHTML = (lang==='te') ? el.dataset.te : el.dataset.en;
+  });
+  document.getElementById('langToggle').textContent = (lang==='te') ? 'English' : 'తెలుగు';
+  document.documentElement.lang = lang;
+}
+function toggleLang(){ lang = (lang==='en') ? 'te' : 'en'; localStorage.setItem('gs_lang',lang); applyLang(); }
+
+/* ---------- voice: recorded clip slot, fallback to Telugu TTS ---------- */
+const SAY = {
+  hero:  'గృహసేవకు స్వాగతం. విశాఖపట్నంలో నమ్మకమైన ఇంటి సహాయకులను బుక్ చేసుకోండి. అయ్యాలు, వంటవాళ్ళు, బేబీసిట్టర్లు, వృద్ధుల సంరక్షణ.',
+  cook:  'వంట. రోజువారీ వంటలు, టిఫిన్. ధృవీకరించిన వంటవాళ్ళు.',
+  clean: 'ఇల్లు శుభ్రం. ఊర్చడం, తుడవడం, బాత్రూమ్ క్లీనింగ్.',
+  baby:  'బేబీసిట్టర్. పిల్లల సంరక్షణ, అనుభవజ్ఞులైన సహాయకులు.',
+  elder: 'వృద్ధుల సంరక్షణ. పెద్దల కోసం జాగ్రత్త, సహాయం.'
+};
+function playVoice(key){
+  const au = document.getElementById('au-'+key);
+  au.onerror = ()=> speak(key);
+  au.play().then(()=>{}).catch(()=> speak(key));
+}
+function speak(key){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(SAY[key]);
+  u.lang = 'te-IN';
+  const v = speechSynthesis.getVoices().find(v=>v.lang && v.lang.toLowerCase().startsWith('te'));
+  if(v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+if('speechSynthesis' in window){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = ()=>speechSynthesis.getVoices(); }
+
+/* ---------- workers (fake demo data + localStorage admin adds) ---------- */
+const SKILL = {
+  cook:{icon:'🍳', en:'Cook', te:'వంట'},
+  clean:{icon:'🧹', en:'Cleaning', te:'శుభ్రం'},
+  baby:{icon:'👶', en:'Babysitter', te:'బేబీసిట్టర్'},
+  elder:{icon:'🧓', en:'Elder Care', te:'వృద్ధుల సంరక్షణ'}
+};
+const SAMPLES = [
+  {name:'Demo Worker A', skill:'cook',  area:'MVP Colony',      salary:14000, stars:'★★★★★', exp:'6 yrs'},
+  {name:'Demo Worker B', skill:'clean', area:'Seethammadhara',  salary:11000, stars:'★★★★☆', exp:'4 yrs'},
+  {name:'Demo Worker C', skill:'baby',  area:'Dwaraka Nagar',   salary:15000, stars:'★★★★★', exp:'8 yrs'},
+  {name:'Demo Worker D', skill:'elder', area:'Gajuwaka',        salary:16000, stars:'★★★★☆', exp:'5 yrs'}
+];
+function getAdded(){ try{ return JSON.parse(localStorage.getItem('gs_workers')||'[]'); }catch(e){ return []; } }
+function renderWorkers(){
+  const list = document.getElementById('workerList');
+  const all = SAMPLES.concat(getAdded());
+  list.innerHTML = all.map(w=>{
+    const s = SKILL[w.skill] || SKILL.clean;
+    return `<div class="worker">
+      <div class="av">${s.icon}</div>
+      <div>
+        <h3>${w.name}</h3>
+        <div class="meta">${lang==='te'?s.te:s.en} · ${w.area} · ${w.exp||''} · ₹${Number(w.salary).toLocaleString('en-IN')}/${lang==='te'?'నెల':'mo'}</div>
+        <div class="stars">${w.stars||'★★★★☆'}</div>
+      </div>
+      <span class="tag-demo">DEMO</span>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- admin ---------- */
+function unlockAdmin(){
+  const pin = prompt('Admin PIN (demo: 1234)');
+  if(pin === '1234'){
+    document.getElementById('adminLock').style.display='none';
+    document.getElementById('adminForm').style.display='block';
+  } else if(pin !== null){ alert('Wrong PIN'); }
+}
+function addWorker(){
+  const name = document.getElementById('wName').value.trim();
+  const area = document.getElementById('wArea').value.trim();
+  const salary = document.getElementById('wSalary').value.trim();
+  if(!name || !area || !salary){ alert(lang==='te' ? 'పేరు, ఏరియా, జీతం తప్పనిసరి' : 'Name, area and salary are required'); return; }
+  const arr = getAdded();
+  arr.push({name, skill:document.getElementById('wSkill').value, area, salary,
+            phone:document.getElementById('wPhone').value.trim(), stars:'★★★★☆', exp:'new'});
+  localStorage.setItem('gs_workers', JSON.stringify(arr));
+  ['wName','wArea','wSalary','wPhone'].forEach(id=>document.getElementById(id).value='');
+  renderWorkers();
+  alert(lang==='te' ? 'సేవ్ అయింది (డెమో)' : 'Saved (demo)');
+}
+
+applyLang();
+renderWorkers();
+</script>
+</body>
+</html>
