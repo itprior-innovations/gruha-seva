@@ -754,7 +754,7 @@ function setPin(lat,lng){
 }
 function confirmPin(){
   const ll = pin ? pin.getLatLng() : {lat:17.726,lng:83.302};
-  userLoc = {lat:ll.lat, lng:ll.lng, label:(lang==='te'?'మ్యాప్‌లో ఎంచుకున్న ప్రదేశం':'Picked on map')+` (${ll.lat.toFixed(3)}, ${ll.lng.toFixed(3)})`};
+  userLoc = {manual:true, lat:ll.lat, lng:ll.lng, label:(lang==='te'?'మ్యాప్‌లో ఎంచుకున్న ప్రదేశం':'Picked on map')+` (${ll.lat.toFixed(3)}, ${ll.lng.toFixed(3)})`};
   applyLoc(); closeLocSheet();
 }
 function showLocErr(kind){
@@ -778,16 +778,17 @@ function showLocErr(kind){
   if(ag) ag.scrollIntoView({behavior:'smooth', block:'center'});
 }
 function gpsWin(pos){
-  userLoc = {lat:pos.coords.latitude, lng:pos.coords.longitude, label:(lang==='te'?'\u0c28\u0c3e \u0c2a\u0c4d\u0c30\u0c38\u0c4d\u0c24\u0c41\u0c24 \u0c32\u0c4a\u0c15\u0c47\u0c37\u0c28\u0c4d':'My live location')};
+  userLoc = {exact:true, lat:pos.coords.latitude, lng:pos.coords.longitude, label:(lang==='te'?'\u0c28\u0c3e \u0c2a\u0c4d\u0c30\u0c38\u0c4d\u0c24\u0c41\u0c24 \u0c32\u0c4a\u0c15\u0c47\u0c37\u0c28\u0c4d':'My live location')};
   applyLoc(); closeLocSheet();
 }
 function locFail(err, retried){
-  if(err && err.code === 1){ showLocErr('denied'); return; }
+  if(err && err.code === 1){ showLocErr('denied'); ipLoc(); return; }
   if(!retried && navigator.geolocation){
     navigator.geolocation.getCurrentPosition(gpsWin, e2=>locFail(e2, true), {timeout:15000, enableHighAccuracy:true, maximumAge:0});
     return;
   }
   showLocErr('off');
+  ipLoc();
 }
 function gpsAsk(){
   navigator.geolocation.getCurrentPosition(gpsWin, e=>locFail(e), {timeout:10000, enableHighAccuracy:false, maximumAge:60000});
@@ -808,7 +809,7 @@ function renderAreas(){
 }
 function pickArea(a){
   const c = AREAS[a];
-  userLoc = {lat:c[0], lng:c[1], label:a};
+  userLoc = {manual:true, lat:c[0], lng:c[1], label:a};
   applyLoc(); closeLocSheet();
 }
 function applyLoc(){
@@ -824,23 +825,41 @@ function updateLocSub(){
   const sub = $('locSub');
   if(sub) sub.textContent = lang==='te' ? `${near} సహాయకులు మీ దగ్గరలో ఉన్నారు` : `${near} workers near you`;
 }
+/* Approximate location from the network (IP lookup). No permission needed - works even when GPS is blocked. */
+async function ipLoc(){
+  if(userLoc && (userLoc.exact || userLoc.manual)) return;
+  try{
+    const ctl = new AbortController();
+    const t = setTimeout(()=>ctl.abort(), 4000);
+    const r = await fetch('https://ipwho.is/', {signal: ctl.signal});
+    clearTimeout(t);
+    const j = await r.json();
+    if(!j || j.success === false || !j.latitude) return;
+    let lat = j.latitude, lng = j.longitude, city = j.city || 'Visakhapatnam';
+    if(distKm({lat,lng},{lat:17.726,lng:83.302}) > 60){ lat = 17.726; lng = 83.302; city = 'Visakhapatnam'; }
+    userLoc = {lat, lng, label: city + (lang==='te' ? ' (\u0c38\u0c41\u0c2e\u0c3e\u0c30\u0c41)' : ' (approx)')};
+    $('locName').textContent = userLoc.label;
+    updateLocSub();
+    if(curService) renderWorkers();
+  }catch(e){}
+}
 function geoOK(pos){
-  userLoc = {lat:pos.coords.latitude, lng:pos.coords.longitude, label:(lang==='te'?'నా ప్రస్తుత లొకేషన్':'My live location')};
+  userLoc = {exact:true, lat:pos.coords.latitude, lng:pos.coords.longitude, label:(lang==='te'?'నా ప్రస్తుత లొకేషన్':'My live location')};
   $('locName').textContent = userLoc.label;
   updateLocSub();
   if(curService) renderWorkers();
 }
 function askLocationOnStart(){
-  if(userLoc || !navigator.geolocation) return;
-  const ask = ()=>navigator.geolocation.getCurrentPosition(geoOK, ()=>{}, {timeout:10000, enableHighAccuracy:false, maximumAge:300000});
+  if(userLoc) return;
+  ipLoc();
+  if(!navigator.geolocation) return;
   if(navigator.permissions && navigator.permissions.query){
     navigator.permissions.query({name:'geolocation'}).then(p=>{
-      if(p.state === 'denied'){
-        const sub = $('locSub');
-        if(sub) sub.textContent = lang==='te' ? '\u0c32\u0c4a\u0c15\u0c47\u0c37\u0c28\u0c4d \u0c2c\u0c4d\u0c32\u0c3e\u0c15\u0c4d \u0c05\u0c2f\u0c4d\u0c2f\u0c3f\u0c02\u0c26\u0c3f - \u0c0e\u0c32\u0c3e \u0c05\u0c28\u0c41\u0c2e\u0c24\u0c3f\u0c02\u0c1a\u0c3e\u0c32\u0c4b \u0c1a\u0c42\u0c21\u0c21\u0c3e\u0c28\u0c3f\u0c15\u0c3f \u0c28\u0c4a\u0c15\u0c4d\u0c15\u0c02\u0c21\u0c3f' : 'Location blocked - tap to see how to allow';
-      } else ask();
-    }).catch(ask);
-  } else ask();
+      if(p.state === 'granted'){
+        navigator.geolocation.getCurrentPosition(geoOK, ()=>{}, {timeout:10000, enableHighAccuracy:false, maximumAge:300000});
+      }
+    }).catch(()=>{});
+  }
 }
 
 /* ================= WORKER INFO + CALL ================= */
