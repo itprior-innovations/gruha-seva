@@ -191,7 +191,7 @@
   .locbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--accent-soft);border:none;color:var(--accent);padding:13px;border-radius:13px;font-size:14.5px;font-weight:700;cursor:pointer;margin-bottom:10px}
   .confirmbtn{width:100%;background:var(--accent);color:#fff;border:none;padding:14px;border-radius:13px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:8px}
   .cancelbtn{width:100%;background:none;border:none;color:var(--muted);padding:8px;font-size:14px;cursor:pointer}
-  .locerr{color:var(--red);font-size:12.5px;margin:-4px 0 10px;text-align:center}
+  .locerr{color:var(--muted);font-size:12.5px;margin:-4px 0 10px;text-align:center}
 
   /* booking sheet */
   .bk{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:6px}
@@ -762,12 +762,8 @@ function loadLeaflet(){
 }
 function openLocSheet(){
   $('locSheet').classList.remove('hidden');
+  $('locErr').classList.add('hidden');
   loadLeaflet().then(()=>setTimeout(initMap,50));
-  if(!userLoc && navigator.permissions && navigator.permissions.query){
-    navigator.permissions.query({name:'geolocation'}).then(p=>{
-      if(p.state === 'denied') showLocErr('denied');
-    }).catch(()=>{});
-  }
 }
 function closeLocSheet(){ $('locSheet').classList.add('hidden'); $('locErr').classList.add('hidden'); }
 function initMap(){
@@ -789,47 +785,52 @@ function confirmPin(){
 }
 function showLocErr(kind){
   const M = {
-    denied: {
-      en: "Location is blocked for this site. To allow it: 1) Tap the lock icon at the left of the address bar. 2) Tap Location and choose Allow. Then tap 'Use my live location' again. Or just pick your area below.",
-      te: "\u0c08 \u0c38\u0c48\u0c1f\u0c4d\u200c\u0c15\u0c41 \u0c32\u0c4a\u0c15\u0c47\u0c37\u0c28\u0c4d \u0c2c\u0c4d\u0c32\u0c3e\u0c15\u0c4d \u0c1a\u0c47\u0c2f\u0c2c\u0c21\u0c3f\u0c02\u0c26\u0c3f. \u0c05\u0c28\u0c41\u0c2e\u0c24\u0c3f\u0c02\u0c1a\u0c21\u0c3e\u0c28\u0c3f\u0c15\u0c3f: 1) \u0c2f\u0c3e\u0c21\u0c4d\u0c30\u0c38\u0c4d \u0c2c\u0c3e\u0c30\u0c4d \u0c0e\u0c21\u0c2e\u0c35\u0c48\u0c2a\u0c41 \u0c09\u0c28\u0c4d\u0c28 \u0c32\u0c3e\u0c15\u0c4d \u0c1a\u0c3f\u0c39\u0c4d\u0c28\u0c3e\u0c28\u0c4d\u0c28\u0c3f \u0c28\u0c4a\u0c15\u0c4d\u0c15\u0c02\u0c21\u0c3f. 2) Location \u0c28\u0c4a\u0c15\u0c4d\u0c15\u0c3f Allow \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f. \u0c06 \u0c24\u0c30\u0c4d\u0c35\u0c3e\u0c24 '\u0c28\u0c3e \u0c2a\u0c4d\u0c30\u0c38\u0c4d\u0c24\u0c41\u0c24 \u0c32\u0c4a\u0c15\u0c47\u0c37\u0c28\u0c4d \u0c35\u0c3e\u0c21\u0c41' \u0c2e\u0c33\u0c4d\u0c33\u0c40 \u0c28\u0c4a\u0c15\u0c4d\u0c15\u0c02\u0c21\u0c3f. \u0c32\u0c47\u0c26\u0c3e \u0c15\u0c3f\u0c02\u0c26 \u0c2e\u0c40 \u0c0f\u0c30\u0c3f\u0c2f\u0c3e \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f."
-    },
-    off: {
-      en: "Could not get GPS. Turn on your phone's location (GPS) and try again, or pick your area below.",
-      te: "GPS \u0c2a\u0c4a\u0c02\u0c26\u0c32\u0c47\u0c15\u0c2a\u0c4b\u0c2f\u0c3e\u0c02. \u0c2e\u0c40 \u0c2b\u0c4b\u0c28\u0c4d \u0c32\u0c4a\u0c15\u0c47\u0c37\u0c28\u0c4d \u0c06\u0c28\u0c4d \u0c1a\u0c47\u0c38\u0c3f \u0c2e\u0c33\u0c4d\u0c32\u0c40 \u0c2a\u0c4d\u0c30\u0c2f\u0c24\u0c4d\u0c28\u0c3f\u0c02\u0c1a\u0c02\u0c21\u0c3f, \u0c32\u0c47\u0c26\u0c3e \u0c15\u0c3f\u0c02\u0c26 \u0c2e\u0c40 \u0c0f\u0c30\u0c3f\u0c2f\u0c3e \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f."
+    pick: {
+      en: "Could not detect location automatically - please pick your area below.",
+      te: "\u0c32\u0c4a\u0c15\u0c47\u0c37\u0c28\u0c4d \u0c06\u0c2f\u0c4d\u0c1f\u0c4b\u0c17\u0c3e \u0c24\u0c46\u0c32\u0c2f\u0c32\u0c47\u0c26\u0c41 - \u0c15\u0c3f\u0c02\u0c26 \u0c2e\u0c40 \u0c0f\u0c30\u0c3f\u0c2f\u0c3e \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f."
     },
     noapi: {
-      en: "GPS not available on this device - please pick your area below",
-      te: "\u0c08 \u0c2b\u0c4b\u0c28\u0c4d\u200c\u0c32\u0c4b GPS \u0c32\u0c47\u0c26\u0c41 - \u0c15\u0c3f\u0c02\u0c26 \u0c2e\u0c40 \u0c0f\u0c30\u0c3f\u0c2f\u0c3e \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f"
+      en: "Please pick your area below.",
+      te: "\u0c15\u0c3f\u0c02\u0c26 \u0c2e\u0c40 \u0c0f\u0c30\u0c3f\u0c2f\u0c3e \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f."
+    },
+    busy: {
+      en: "Getting your live location...",
+      te: "\u0c2e\u0c40 \u0c32\u0c4a\u0c15\u0c47\u0c37\u0c28\u0c4d \u0c24\u0c46\u0c32\u0c41\u0c38\u0c4d\u0c24\u0c4b\u0c02\u0c26\u0c3f..."
     }
   };
-  $('locErr').textContent = (M[kind]||M.off)[lang==='te'?'te':'en'];
+  $('locErr').textContent = (M[kind]||M.pick)[lang==='te'?'te':'en'];
   $('locErr').classList.remove('hidden');
-  const ag = $('areaGrid');
-  if(ag) ag.scrollIntoView({behavior:'smooth', block:'center'});
+  if(kind === 'pick' || kind === 'noapi'){
+    const ag = $('areaGrid');
+    if(ag) ag.scrollIntoView({behavior:'smooth', block:'center'});
+  }
 }
 function gpsWin(pos){
   userLoc = {exact:true, lat:pos.coords.latitude, lng:pos.coords.longitude, label:(lang==='te'?'\u0c28\u0c3e \u0c2a\u0c4d\u0c30\u0c38\u0c4d\u0c24\u0c41\u0c24 \u0c32\u0c4a\u0c15\u0c47\u0c37\u0c28\u0c4d':'My live location')};
   applyLoc(); closeLocSheet();
 }
+async function gpsFallback(){
+  const ok = await ipLoc();
+  if(ok){ applyLoc(); closeLocSheet(); return; }
+  showLocErr('pick');
+}
 function locFail(err, retried){
-  if(err && err.code === 1){ showLocErr('denied'); ipLoc(); return; }
+  if(err && err.code === 1){ gpsFallback(); return; }
   if(!retried && navigator.geolocation){
     navigator.geolocation.getCurrentPosition(gpsWin, e2=>locFail(e2, true), {timeout:15000, enableHighAccuracy:true, maximumAge:0});
     return;
   }
-  showLocErr('off');
-  ipLoc();
+  gpsFallback();
 }
 function gpsAsk(){
   navigator.geolocation.getCurrentPosition(gpsWin, e=>locFail(e), {timeout:10000, enableHighAccuracy:false, maximumAge:60000});
 }
 function useGPS(){
-  if(!navigator.geolocation){ showLocErr('noapi'); return; }
-  $('locErr').textContent = lang==='te' ? '\u0c2e\u0c40 \u0c32\u0c4a\u0c15\u0c47\u0c37\u0c28\u0c4d \u0c24\u0c46\u0c32\u0c41\u0c38\u0c4d\u0c24\u0c4b\u0c02\u0c26\u0c3f...' : 'Getting your live location...';
-  $('locErr').classList.remove('hidden');
+  if(!navigator.geolocation){ gpsFallback(); return; }
+  showLocErr('busy');
   if(navigator.permissions && navigator.permissions.query){
     navigator.permissions.query({name:'geolocation'}).then(p=>{
-      if(p.state === 'denied'){ showLocErr('denied'); return; }
+      if(p.state === 'denied'){ gpsFallback(); return; }
       gpsAsk();
     }).catch(gpsAsk);
   } else gpsAsk();
@@ -857,21 +858,29 @@ function updateLocSub(){
 }
 /* Approximate location from the network (IP lookup). No permission needed - works even when GPS is blocked. */
 async function ipLoc(){
-  if(userLoc && (userLoc.exact || userLoc.manual)) return;
-  try{
-    const ctl = new AbortController();
-    const t = setTimeout(()=>ctl.abort(), 4000);
-    const r = await fetch('https://ipwho.is/', {signal: ctl.signal});
-    clearTimeout(t);
-    const j = await r.json();
-    if(!j || j.success === false || !j.latitude) return;
-    let lat = j.latitude, lng = j.longitude, city = j.city || 'Visakhapatnam';
-    if(distKm({lat,lng},{lat:17.726,lng:83.302}) > 60){ lat = 17.726; lng = 83.302; city = 'Visakhapatnam'; }
-    userLoc = {lat, lng, label: city + (lang==='te' ? ' (\u0c38\u0c41\u0c2e\u0c3e\u0c30\u0c41)' : ' (approx)')};
-    $('locName').textContent = userLoc.label;
-    updateLocSub();
-    if(curService) renderWorkers();
-  }catch(e){}
+  if(userLoc) return true;
+  const sources = [
+    {url:'https://ipwho.is/', pick:j=>j && j.success !== false && j.latitude ? {lat:j.latitude, lng:j.longitude, city:j.city} : null},
+    {url:'https://get.geojs.io/v1/ip/geo.json', pick:j=>j && j.latitude ? {lat:+j.latitude, lng:+j.longitude, city:j.city} : null}
+  ];
+  for(const s of sources){
+    try{
+      const ctl = new AbortController();
+      const t = setTimeout(()=>ctl.abort(), 4000);
+      const r = await fetch(s.url, {signal: ctl.signal});
+      clearTimeout(t);
+      const g = s.pick(await r.json());
+      if(!g) continue;
+      let lat = g.lat, lng = g.lng, city = g.city || 'Visakhapatnam';
+      if(distKm({lat,lng},{lat:17.726,lng:83.302}) > 60){ lat = 17.726; lng = 83.302; city = 'Visakhapatnam'; }
+      userLoc = {lat, lng, label: city + (lang==='te' ? ' (\u0c38\u0c41\u0c2e\u0c3e\u0c30\u0c41)' : ' (approx)')};
+      $('locName').textContent = userLoc.label;
+      updateLocSub();
+      if(curService) renderWorkers();
+      return true;
+    }catch(e){}
+  }
+  return false;
 }
 function geoOK(pos){
   userLoc = {exact:true, lat:pos.coords.latitude, lng:pos.coords.longitude, label:(lang==='te'?'నా ప్రస్తుత లొకేషన్':'My live location')};
