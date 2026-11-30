@@ -64,6 +64,9 @@
   .sug span:last-child{color:var(--muted);font-size:12.5px;margin-left:auto}
   .inrow{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}
   .inrow span{color:var(--muted)}
+  .sortrow{display:flex;gap:8px;align-items:flex-start}
+  .filterbtn{display:flex;align-items:center;gap:5px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:700;color:var(--text);cursor:pointer;flex:none;font-family:inherit}
+  .fdot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 
   /* header */
   header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -247,6 +250,7 @@
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0V9"/><circle cx="12" cy="15.2" r="1.6" fill="#fff"/></symbol>
     <symbol id="i-warn" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5 22 20.5H2L12 3.5z"/><rect x="11.1" y="10" width="1.8" height="5" rx=".9" fill="#fff"/><circle cx="12" cy="17.6" r="1.1" fill="#fff"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 9.5h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8.2V19l-4-2.2v-3.6L3 5z" fill="currentColor"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.4" fill="currentColor"/></symbol>
     <symbol id="i-help" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5A9.4 9.4 0 0 0 2.6 11.9c0 1.9.55 3.7 1.6 5.2L2.5 21.5l4.5-1.6a9.4 9.4 0 0 0 5 1.4 9.4 9.4 0 0 0 0-18.8z"/><text x="12" y="15.6" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff" font-family="sans-serif">?</text></symbol>
   </defs>
@@ -360,7 +364,10 @@
   <div class="htitle" id="workerTitle">Workers</div>
 
   <div class="fchips" id="filterChips"></div>
-  <div class="fchips" id="sortChips"></div>
+  <div class="sortrow">
+    <div class="fchips" id="sortChips" style="flex:1"></div>
+    <button class="filterbtn" onclick="openFilters()"><svg class="icn" width="15" height="15"><use href="#i-filter"/></svg> <span data-en="Filters" data-te="ఫిల్టర్లు">Filters</span><span class="fdot hidden" id="fDot"></span></button>
+  </div>
   <div id="workerList"></div>
 </div>
 
@@ -376,6 +383,40 @@
     <div class="areagrid" id="areaGrid"></div>
     <button class="confirmbtn" onclick="confirmPin()" data-en="Confirm this location" data-te="ఈ లొకేషన్ నిర్ధారించండి">Confirm this location</button>
     <button class="cancelbtn" onclick="closeLocSheet()" data-en="Cancel" data-te="రద్దు">Cancel</button>
+  </div>
+</div>
+
+<!-- FILTER SHEET -->
+<div class="sheetbg hidden" id="filterSheet">
+  <div class="sheet">
+    <h3 data-en="Filters" data-te="ఫిల్టర్లు">Filters</h3>
+    <div class="blabel" data-en="Price (per month)" data-te="ధర (నెలకు)">Price (per month)</div>
+    <div class="chips">
+      <button class="chip" data-k="maxPrice" data-v="10000" onclick="pickF(this)">&#8804; ₹10k</button>
+      <button class="chip" data-k="maxPrice" data-v="15000" onclick="pickF(this)">&#8804; ₹15k</button>
+      <button class="chip" data-k="maxPrice" data-v="20000" onclick="pickF(this)">&#8804; ₹20k</button>
+    </div>
+    <div class="blabel" data-en="Rating" data-te="రేటింగ్">Rating</div>
+    <div class="chips">
+      <button class="chip" data-k="minRating" data-v="4" onclick="pickF(this)">4★+</button>
+      <button class="chip" data-k="minRating" data-v="4.5" onclick="pickF(this)">4.5★+</button>
+      <button class="chip" data-k="minRating" data-v="4.8" onclick="pickF(this)">4.8★+</button>
+    </div>
+    <div class="blabel" data-en="Experience" data-te="అనుభవం">Experience</div>
+    <div class="chips">
+      <button class="chip" data-k="minExp" data-v="3" onclick="pickF(this)" data-en="3+ yrs" data-te="3+ సం.">3+ yrs</button>
+      <button class="chip" data-k="minExp" data-v="5" onclick="pickF(this)" data-en="5+ yrs" data-te="5+ సం.">5+ yrs</button>
+      <button class="chip" data-k="minExp" data-v="8" onclick="pickF(this)" data-en="8+ yrs" data-te="8+ సం.">8+ yrs</button>
+    </div>
+    <div class="blabel" data-en="Distance (needs location)" data-te="దూరం (లొకేషన్ కావాలి)">Distance (needs location)</div>
+    <div class="chips">
+      <button class="chip" data-k="maxDist" data-v="2" onclick="pickF(this)">&#8804; 2 km</button>
+      <button class="chip" data-k="maxDist" data-v="5" onclick="pickF(this)">&#8804; 5 km</button>
+      <button class="chip" data-k="maxDist" data-v="10" onclick="pickF(this)">&#8804; 10 km</button>
+    </div>
+    <div style="height:14px"></div>
+    <button class="confirmbtn" onclick="applyFilters()" data-en="Show workers" data-te="సహాయకులను చూపండి">Show workers</button>
+    <button class="cancelbtn" onclick="clearFilters()" data-en="Clear all" data-te="అన్నీ తొలగించండి">Clear all</button>
   </div>
 </div>
 
@@ -550,6 +591,10 @@ function renderWorkers(){
   const q = ($('searchBox').value||'').toLowerCase().trim();
   if(q) list = list.filter(w=>{ const ws=SERVICES[w.skill]; return (w.name+' '+w.area+' '+ws.en+' '+ws.te+' '+ws.tte).toLowerCase().includes(q); });
   if(userLoc) list = list.map(w=>({...w, d:distKm(userLoc,{lat:AREAS[w.area]?.[0]??17.726, lng:AREAS[w.area]?.[1]??83.302})}));
+  if(FILTERS.maxPrice) list = list.filter(w=>Number(w.salary)<=Number(FILTERS.maxPrice));
+  if(FILTERS.minRating) list = list.filter(w=>(w.rating||0)>=Number(FILTERS.minRating));
+  if(FILTERS.minExp) list = list.filter(w=>parseInt(w.exp||'0')>=Number(FILTERS.minExp));
+  if(FILTERS.maxDist && userLoc) list = list.filter(w=>w.d!==undefined && w.d<=Number(FILTERS.maxDist));
   if(sortMode==='price') list.sort((a,b)=>Number(a.salary)-Number(b.salary));
   else if(sortMode==='rating' || !userLoc) list.sort((a,b)=>(b.rating||0)-(a.rating||0));
   else list.sort((a,b)=>a.d-b.d);
@@ -654,6 +699,25 @@ $('searchBox').addEventListener('keydown', e=>{
   if($('searchBox').value.trim() && !curService){ curService='all'; setTab('tabHome'); renderWorkers(); show('viewWorkers'); }
 });
 $('searchBox').addEventListener('blur', ()=> setTimeout(hideSugs, 180));
+
+/* ================= ADVANCED FILTERS ================= */
+const FILTERS={maxPrice:null,minRating:null,minExp:null,maxDist:null};
+function openFilters(){ $('filterSheet').classList.remove('hidden'); }
+function pickF(el){
+  const k=el.dataset.k, v=el.dataset.v;
+  if(FILTERS[k]===v){ FILTERS[k]=null; el.classList.remove('on'); }
+  else{ FILTERS[k]=v; document.querySelectorAll(`#filterSheet .chip[data-k="${k}"]`).forEach(c=>c.classList.toggle('on',c===el)); }
+}
+function applyFilters(){
+  $('filterSheet').classList.add('hidden');
+  $('fDot').classList.toggle('hidden', !Object.values(FILTERS).some(v=>v!==null));
+  renderWorkers();
+}
+function clearFilters(){
+  Object.keys(FILTERS).forEach(k=>FILTERS[k]=null);
+  document.querySelectorAll('#filterSheet .chip').forEach(c=>c.classList.remove('on'));
+  applyFilters();
+}
 
 /* ================= LOCATION ================= */
 let leafletLoading=null;
