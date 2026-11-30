@@ -782,7 +782,8 @@ function setPin(lat,lng){
 function confirmPin(){
   const ll = pin ? pin.getLatLng() : {lat:17.726,lng:83.302};
   userLoc = {manual:true, lat:ll.lat, lng:ll.lng, label:(lang==='te'?'మ్యాప్‌లో ఎంచుకున్న ప్రదేశం':'Picked on map')+` (${ll.lat.toFixed(3)}, ${ll.lng.toFixed(3)})`};
-  applyLoc(); closeLocSheet();
+  if(map) map.flyTo([ll.lat,ll.lng], 15, {duration:0.7});
+  setTimeout(()=>{ applyLoc(); closeLocSheet(); }, 800);
 }
 function showLocErr(kind){
   const M = {
@@ -806,13 +807,19 @@ function showLocErr(kind){
     if(ag) ag.scrollIntoView({behavior:'smooth', block:'center'});
   }
 }
+function showOnMap(lat,lng,z){
+  if(!map) return;
+  setPin(lat,lng);
+  map.flyTo([lat,lng], z||15, {duration:0.9});
+}
 function gpsWin(pos){
   userLoc = {exact:true, lat:pos.coords.latitude, lng:pos.coords.longitude, label:(lang==='te'?'\u0c28\u0c3e \u0c2a\u0c4d\u0c30\u0c38\u0c4d\u0c24\u0c41\u0c24 \u0c32\u0c4a\u0c15\u0c47\u0c37\u0c28\u0c4d':'My live location')};
-  applyLoc(); closeLocSheet();
+  showOnMap(userLoc.lat, userLoc.lng, 15);
+  setTimeout(()=>{ applyLoc(); closeLocSheet(); }, 1200);
 }
 async function gpsFallback(){
   const ok = await ipLoc();
-  if(ok){ applyLoc(); closeLocSheet(); return; }
+  if(ok){ showOnMap(userLoc.lat, userLoc.lng, 13); setTimeout(()=>{ applyLoc(); closeLocSheet(); }, 1200); return; }
   showLocErr('pick');
 }
 function locFail(err, retried){
@@ -842,7 +849,8 @@ function renderAreas(){
 function pickArea(a){
   const c = AREAS[a];
   userLoc = {manual:true, lat:c[0], lng:c[1], label:a};
-  applyLoc(); closeLocSheet();
+  showOnMap(c[0], c[1], 14);
+  setTimeout(()=>{ applyLoc(); closeLocSheet(); }, 850);
 }
 function applyLoc(){
   $('locName').textContent = userLoc.label;
