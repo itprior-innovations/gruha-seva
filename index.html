@@ -793,7 +793,10 @@ function initMap(){
   ensureIcons();
   const center = userLoc ? [userLoc.lat,userLoc.lng] : [17.726,83.302];
   map = L.map('mapbox', {zoomControl:true}).setView(center, 12);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {maxZoom:20, subdomains:'abcd', attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'}).addTo(map);
+  const esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, attribution:'Tiles &copy; Esri &mdash; Source: Esri, OpenStreetMap contributors'});
+  const osmTiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'});
+  esri.on('tileerror', ()=>{ if(!map.hasLayer(osmTiles)){ map.removeLayer(esri); osmTiles.addTo(map); } });
+  esri.addTo(map);
   setPin(center[0], center[1]);
   map.on('click', e=> setPin(e.latlng.lat, e.latlng.lng));
   const fab = L.control({position:'bottomright'});
