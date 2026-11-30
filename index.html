@@ -752,23 +752,51 @@ function confirmPin(){
   userLoc = {lat:ll.lat, lng:ll.lng, label:(lang==='te'?'మ్యాప్‌లో ఎంచుకున్న ప్రదేశం':'Picked on map')+` (${ll.lat.toFixed(3)}, ${ll.lng.toFixed(3)})`};
   applyLoc(); closeLocSheet();
 }
-function useGPS(){
-  if(!navigator.geolocation){
-    $('locErr').textContent = lang==='te' ? 'ఈ ఫోన్‌లో GPS లేదు - కింద మీ ఏరియా ఎంచుకోండి' : 'GPS not available on this device - please pick your area below';
-    $('locErr').classList.remove('hidden');
+function showLocErr(kind){
+  const M = {
+    denied: {
+      en: "Location is blocked for this site. To allow it: 1) Tap the lock icon at the left of the address bar. 2) Tap Location and choose Allow. Then tap 'Use my live location' again. Or just pick your area below.",
+      te: "\u0c08 \u0c38\u0c48\u0c1f\u0c4d\u200c\u0c15\u0c41 \u0c32\u0c4a\u0c15\u0c47\u0c37\u0c28\u0c4d \u0c2c\u0c4d\u0c32\u0c3e\u0c15\u0c4d \u0c1a\u0c47\u0c2f\u0c2c\u0c21\u0c3f\u0c02\u0c26\u0c3f. \u0c05\u0c28\u0c41\u0c2e\u0c24\u0c3f\u0c02\u0c1a\u0c21\u0c3e\u0c28\u0c3f\u0c15\u0c3f: 1) \u0c2f\u0c3e\u0c21\u0c4d\u0c30\u0c38\u0c4d \u0c2c\u0c3e\u0c30\u0c4d \u0c0e\u0c21\u0c2e\u0c35\u0c48\u0c2a\u0c41 \u0c09\u0c28\u0c4d\u0c28 \u0c32\u0c3e\u0c15\u0c4d \u0c1a\u0c3f\u0c39\u0c4d\u0c28\u0c3e\u0c28\u0c4d\u0c28\u0c3f \u0c28\u0c4a\u0c15\u0c4d\u0c15\u0c02\u0c21\u0c3f. 2) Location \u0c28\u0c4a\u0c15\u0c4d\u0c15\u0c3f Allow \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f. \u0c06 \u0c24\u0c30\u0c4d\u0c35\u0c3e\u0c24 '\u0c28\u0c3e \u0c2a\u0c4d\u0c30\u0c38\u0c4d\u0c24\u0c41\u0c24 \u0c32\u0c4a\u0c15\u0c47\u0c37\u0c28\u0c4d \u0c35\u0c3e\u0c21\u0c41' \u0c2e\u0c33\u0c4d\u0c33\u0c40 \u0c28\u0c4a\u0c15\u0c4d\u0c15\u0c02\u0c21\u0c3f. \u0c32\u0c47\u0c26\u0c3e \u0c15\u0c3f\u0c02\u0c26 \u0c2e\u0c40 \u0c0f\u0c30\u0c3f\u0c2f\u0c3e \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f."
+    },
+    off: {
+      en: "Could not get GPS. Turn on your phone's location (GPS) and try again, or pick your area below.",
+      te: "GPS \u0c2a\u0c4a\u0c02\u0c26\u0c32\u0c47\u0c15\u0c2a\u0c4b\u0c2f\u0c3e\u0c02. \u0c2e\u0c40 \u0c2b\u0c4b\u0c28\u0c4d \u0c32\u0c4a\u0c15\u0c47\u0c37\u0c28\u0c4d \u0c06\u0c28\u0c4d \u0c1a\u0c47\u0c38\u0c3f \u0c2e\u0c33\u0c4d\u0c32\u0c40 \u0c2a\u0c4d\u0c30\u0c2f\u0c24\u0c4d\u0c28\u0c3f\u0c02\u0c1a\u0c02\u0c21\u0c3f, \u0c32\u0c47\u0c26\u0c3e \u0c15\u0c3f\u0c02\u0c26 \u0c2e\u0c40 \u0c0f\u0c30\u0c3f\u0c2f\u0c3e \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f."
+    },
+    noapi: {
+      en: "GPS not available on this device - please pick your area below",
+      te: "\u0c08 \u0c2b\u0c4b\u0c28\u0c4d\u200c\u0c32\u0c4b GPS \u0c32\u0c47\u0c26\u0c41 - \u0c15\u0c3f\u0c02\u0c26 \u0c2e\u0c40 \u0c0f\u0c30\u0c3f\u0c2f\u0c3e \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f"
+    }
+  };
+  $('locErr').textContent = (M[kind]||M.off)[lang==='te'?'te':'en'];
+  $('locErr').classList.remove('hidden');
+  const ag = $('areaGrid');
+  if(ag) ag.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function gpsWin(pos){
+  userLoc = {lat:pos.coords.latitude, lng:pos.coords.longitude, label:(lang==='te'?'\u0c28\u0c3e \u0c2a\u0c4d\u0c30\u0c38\u0c4d\u0c24\u0c41\u0c24 \u0c32\u0c4a\u0c15\u0c47\u0c37\u0c28\u0c4d':'My live location')};
+  applyLoc(); closeLocSheet();
+}
+function locFail(err, retried){
+  if(err && err.code === 1){ showLocErr('denied'); return; }
+  if(!retried && navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(gpsWin, e2=>locFail(e2, true), {timeout:15000, enableHighAccuracy:true, maximumAge:0});
     return;
   }
-  $('locErr').textContent = lang==='te' ? 'మీ లొకేషన్ తెలుస్తోంది...' : 'Getting your live location...';
+  showLocErr('off');
+}
+function gpsAsk(){
+  navigator.geolocation.getCurrentPosition(gpsWin, e=>locFail(e), {timeout:10000, enableHighAccuracy:false, maximumAge:60000});
+}
+function useGPS(){
+  if(!navigator.geolocation){ showLocErr('noapi'); return; }
+  $('locErr').textContent = lang==='te' ? '\u0c2e\u0c40 \u0c32\u0c4a\u0c15\u0c47\u0c37\u0c28\u0c4d \u0c24\u0c46\u0c32\u0c41\u0c38\u0c4d\u0c24\u0c4b\u0c02\u0c26\u0c3f...' : 'Getting your live location...';
   $('locErr').classList.remove('hidden');
-  navigator.geolocation.getCurrentPosition(pos=>{
-    userLoc = {lat:pos.coords.latitude, lng:pos.coords.longitude, label:(lang==='te'?'నా ప్రస్తుత లొకేషన్':'My live location')};
-    applyLoc(); closeLocSheet();
-  }, err=>{
-    $('locErr').textContent = lang==='te'
-      ? 'లొకేషన్ పొందలేకపోయాం. ఫోన్/బ్రౌజర్ సెట్టింగ్స్‌లో ఈ సైట్‌కు లొకేషన్ అనుమతించి మళ్ళీ ప్రయత్నించండి, లేదా కింద మీ ఏరియా ఎంచుకోండి.'
-      : 'Could not get your location. Allow location for this site in your phone or browser settings and try again, or pick your area below.';
-    $('locErr').classList.remove('hidden');
-  }, {timeout:12000, enableHighAccuracy:true});
+  if(navigator.permissions && navigator.permissions.query){
+    navigator.permissions.query({name:'geolocation'}).then(p=>{
+      if(p.state === 'denied'){ showLocErr('denied'); return; }
+      gpsAsk();
+    }).catch(gpsAsk);
+  } else gpsAsk();
 }
 function renderAreas(){
   $('areaGrid').innerHTML = Object.keys(AREAS).map(a=>`<button class="fchip" onclick="pickArea('${a}')">${a}</button>`).join('');
@@ -799,7 +827,10 @@ function geoOK(pos){
 }
 function askLocationOnStart(){
   if(userLoc || !navigator.geolocation) return;
-  navigator.geolocation.getCurrentPosition(geoOK, ()=>{}, {timeout:10000, maximumAge:300000});
+  const ask = ()=>navigator.geolocation.getCurrentPosition(geoOK, ()=>{}, {timeout:10000, enableHighAccuracy:false, maximumAge:300000});
+  if(navigator.permissions && navigator.permissions.query){
+    navigator.permissions.query({name:'geolocation'}).then(p=>{ if(p.state !== 'denied') ask(); }).catch(ask);
+  } else ask();
 }
 
 /* ================= WORKER INFO + CALL ================= */
