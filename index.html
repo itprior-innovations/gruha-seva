@@ -281,7 +281,7 @@
     <div class="li"><svg class="icn" width="18" height="18"><use href="#i-pin"/></svg></div>
     <div class="lt">
       <b id="locName" data-en="Set your location" data-te="మీ లొకేషన్ సెట్ చేయండి">Set your location</b>
-      <span data-en="Vizag only - tap to choose" data-te="విశాఖపట్నం మాత్రమే - ఎంచుకోవడానికి ట్యాప్ చేయండి">Vizag only - tap to choose</span>
+      <span id="locSub" data-en="Vizag only - tap to choose" data-te="విశాఖపట్నం మాత్రమే - ఎంచుకోవడానికి ట్యాప్ చేయండి">Vizag only - tap to choose</span>
     </div>
     <svg class="icn chev" width="18" height="18"><use href="#i-chev"/></svg>
   </div>
@@ -490,7 +490,7 @@ function applyLang(){
   document.documentElement.lang = lang;
   
 }
-function toggleLang(){ lang = (lang==='en')?'te':'en'; localStorage.setItem('gs_lang',lang); applyLang(); renderServices(); if(curService) renderWorkers(); }
+function toggleLang(){ lang = (lang==='en')?'te':'en'; localStorage.setItem('gs_lang',lang); applyLang(); renderServices(); updateLocSub(); if(curService) renderWorkers(); }
 
 /* ================= NAV ================= */
 function setTab(id){
@@ -716,8 +716,26 @@ function pickArea(a){
 }
 function applyLoc(){
   $('locName').textContent = userLoc.label;
+  updateLocSub();
   if(!curService){ curService='all'; setTab('tabHome'); show('viewWorkers'); }
   renderWorkers();
+}
+/* Ask GPS on start and suggest nearby workers */
+function updateLocSub(){
+  if(!userLoc) return;
+  const near = getWorkers().filter(w=>distKm(userLoc,{lat:AREAS[w.area]?.[0]??17.726, lng:AREAS[w.area]?.[1]??83.302})<=5).length;
+  const sub = $('locSub');
+  if(sub) sub.textContent = lang==='te' ? `${near} సహాయకులు మీ దగ్గరలో ఉన్నారు` : `${near} workers near you`;
+}
+function geoOK(pos){
+  userLoc = {lat:pos.coords.latitude, lng:pos.coords.longitude, label:(lang==='te'?'నా ప్రస్తుత లొకేషన్':'My live location')};
+  $('locName').textContent = userLoc.label;
+  updateLocSub();
+  if(curService) renderWorkers();
+}
+function askLocationOnStart(){
+  if(userLoc || !navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(geoOK, ()=>{}, {timeout:10000, maximumAge:300000});
 }
 
 /* ================= WORKER INFO + CALL ================= */
@@ -765,6 +783,7 @@ applyLang();
 renderServices();
 renderAreas();
 requireLogin();
+askLocationOnStart();
 </script>
 </body>
 </html>
