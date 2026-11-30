@@ -28,7 +28,7 @@
 <style>
   :root{
     --bg:#f6f6f9; --card:#ffffff; --line:#e9e6f2;
-    --text:#191325; --muted:#6f6884;
+    --text:#191325; --muted:#5f5876;
     --accent:#7c3aed; --accent2:#8b5cf6; --accent-soft:#f1eafe;
     --amber:#f59e0b; --green:#25d366; --red:#dc2626;
   }
@@ -224,6 +224,36 @@
   .tab.on{color:var(--accent)}
 
   .foot{max-width:480px;margin:0 auto;padding:14px 16px 110px;text-align:center;color:var(--muted);font-size:12px}
+
+  /* ===== native-app polish ===== */
+  html{scroll-behavior:smooth}
+  body{overscroll-behavior-y:none;touch-action:manipulation;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  button,img{user-select:none;-webkit-user-select:none}
+  .view{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+  nav{padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -6px 24px #19132512;border-top:1px solid #efeaf8}
+  .tab{position:relative;transition:color .2s ease}
+  .tab::before{content:"";position:absolute;top:0;left:50%;width:42px;height:3px;border-radius:0 0 6px 6px;background:var(--accent);transform:translateX(-50%) scaleX(0);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+  .tab.on::before{transform:translateX(-50%) scaleX(1)}
+  .tab:active{transform:scale(.93)}
+  .tab .icn{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  .tab.on .icn{transform:scale(1.1)}
+  .btn,.hcta,.confirmbtn,.locbtn,.chip,.fchip,.filterbtn,.cancelbtn{transition:transform .14s ease,box-shadow .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
+  .btn:active,.hcta:active,.confirmbtn:active,.locbtn:active,.chip:active,.fchip:active,.filterbtn:active,.cancelbtn:active{transform:scale(.95)}
+  .chip,.fchip{min-height:38px}
+  .locbar,.svc{transition:transform .16s ease,box-shadow .22s ease}
+  .locbar:active,.svc:active{transform:scale(.98)}
+  .wcard{transition:transform .16s ease,box-shadow .22s ease;animation:cardin .42s cubic-bezier(.2,.8,.2,1) both}
+  .wcard:nth-child(2){animation-delay:.05s}
+  .wcard:nth-child(3){animation-delay:.1s}
+  .wcard:nth-child(4){animation-delay:.15s}
+  .wcard:nth-child(n+5){animation-delay:.2s}
+  .wcard:active{transform:scale(.985)}
+  @keyframes cardin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .sheetbg{backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px)}
+  .sheetbg .sheet{animation:sheetup .36s cubic-bezier(.32,.72,.35,1) both;overscroll-behavior:contain;padding:10px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+  .sheet::before{content:"";display:block;width:42px;height:4.5px;border-radius:99px;background:#e4e1ee;margin:0 auto 12px}
+  .fchips{scrollbar-width:none;-ms-overflow-style:none}
+  .fchips::-webkit-scrollbar{display:none}
   audio{display:none}
 </style>
 </head>
