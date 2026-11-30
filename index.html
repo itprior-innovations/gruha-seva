@@ -188,6 +188,13 @@
   .sheet h3{font-size:16px;margin-bottom:4px}
   .sheet .ssub{color:var(--muted);font-size:13px;margin-bottom:12px}
   #mapbox{height:280px;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px}
+  .me-dot{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px #1a73e855,0 2px 6px #0004;position:relative}
+  .me-dot::after{content:"";position:absolute;inset:-13px;border-radius:50%;background:#1a73e826;animation:mepulse 2s ease-out infinite}
+  @keyframes mepulse{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+  .gs-pin{filter:drop-shadow(0 2px 3px #0005)}
+  .locfab{background:#fff;border:none;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px #0003;cursor:pointer;color:#1a73e8;margin:0 10px 10px 0}
+  .locfab:active{transform:scale(.92)}
+  .leaflet-control-attribution{font-size:9px}
   .locbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--accent-soft);border:none;color:var(--accent);padding:13px;border-radius:13px;font-size:14.5px;font-weight:700;cursor:pointer;margin-bottom:10px}
   .confirmbtn{width:100%;background:var(--accent);color:#fff;border:none;padding:14px;border-radius:13px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:8px}
   .cancelbtn{width:100%;background:none;border:none;color:var(--muted);padding:8px;font-size:14px;cursor:pointer}
@@ -767,17 +774,41 @@ function openLocSheet(){
   loadLeaflet().then(()=>setTimeout(initMap,50));
 }
 function closeLocSheet(){ hideSheet('locSheet'); $('locErr').classList.add('hidden'); }
+let meMarker = null, meCircle = null, PIN_ICON = null, ME_ICON = null;
+function ensureIcons(){
+  if(PIN_ICON) return;
+  PIN_ICON = L.divIcon({className:'', iconSize:[30,40], iconAnchor:[15,40],
+    html:'<svg class="gs-pin" width="30" height="40" viewBox="0 0 30 40"><path d="M15 1C7.8 1 2 6.8 2 14c0 9.5 12 24 13 25 1-1 13-15.5 13-25C28 6.8 22.2 1 15 1z" fill="#7c3aed"/><circle cx="15" cy="14" r="5.5" fill="#fff"/></svg>'});
+  ME_ICON = L.divIcon({className:'', iconSize:[18,18], iconAnchor:[9,9], html:'<div class="me-dot"></div>'});
+}
+function showMe(lat,lng,acc){
+  if(!map) return;
+  if(meMarker) meMarker.setLatLng([lat,lng]);
+  else meMarker = L.marker([lat,lng], {icon:ME_ICON, interactive:false}).addTo(map);
+  if(meCircle){ map.removeLayer(meCircle); meCircle = null; }
+  if(acc) meCircle = L.circle([lat,lng], {radius:acc, color:'#1a73e8', weight:1, opacity:.5, fillColor:'#1a73e8', fillOpacity:.12, interactive:false}).addTo(map);
+}
 function initMap(){
   if(map) { map.invalidateSize(); return; }
+  ensureIcons();
   const center = userLoc ? [userLoc.lat,userLoc.lng] : [17.726,83.302];
-  map = L.map('mapbox').setView(center, 12);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  map = L.map('mapbox', {zoomControl:true}).setView(center, 12);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {maxZoom:20, subdomains:'abcd', attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'}).addTo(map);
   setPin(center[0], center[1]);
   map.on('click', e=> setPin(e.latlng.lat, e.latlng.lng));
+  const fab = L.control({position:'bottomright'});
+  fab.onAdd = function(){
+    const b = L.DomUtil.create('button','locfab');
+    b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg>';
+    L.DomEvent.disableClickPropagation(b);
+    b.addEventListener('click', useGPS);
+    return b;
+  };
+  fab.addTo(map);
 }
 function setPin(lat,lng){
   if(pin) pin.setLatLng([lat,lng]);
-  else pin = L.marker([lat,lng], {draggable:true}).addTo(map);
+  else pin = L.marker([lat,lng], {draggable:true, icon:PIN_ICON}).addTo(map);
 }
 function confirmPin(){
   const ll = pin ? pin.getLatLng() : {lat:17.726,lng:83.302};
@@ -814,12 +845,13 @@ function showOnMap(lat,lng,z){
 }
 function gpsWin(pos){
   userLoc = {exact:true, lat:pos.coords.latitude, lng:pos.coords.longitude, label:(lang==='te'?'\u0c28\u0c3e \u0c2a\u0c4d\u0c30\u0c38\u0c4d\u0c24\u0c41\u0c24 \u0c32\u0c4a\u0c15\u0c47\u0c37\u0c28\u0c4d':'My live location')};
-  showOnMap(userLoc.lat, userLoc.lng, 15);
-  setTimeout(()=>{ applyLoc(); closeLocSheet(); }, 1200);
+  showMe(userLoc.lat, userLoc.lng, pos.coords.accuracy || 60);
+  showOnMap(userLoc.lat, userLoc.lng, 16);
+  setTimeout(()=>{ applyLoc(); closeLocSheet(); }, 1300);
 }
 async function gpsFallback(){
   const ok = await ipLoc();
-  if(ok){ showOnMap(userLoc.lat, userLoc.lng, 13); setTimeout(()=>{ applyLoc(); closeLocSheet(); }, 1200); return; }
+  if(ok){ showMe(userLoc.lat, userLoc.lng, 900); showOnMap(userLoc.lat, userLoc.lng, 13); setTimeout(()=>{ applyLoc(); closeLocSheet(); }, 1300); return; }
   showLocErr('pick');
 }
 function locFail(err, retried){
