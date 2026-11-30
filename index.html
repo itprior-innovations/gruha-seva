@@ -573,8 +573,8 @@ function show(id){
   window.scrollTo(0,0);
 }
 function goHome(){ curService=null; $('searchBox').value=''; hideSugs(); setTab('tabHome'); show('viewHome'); }
-function goHelp(){ $('helpSheet').classList.remove('hidden'); }
-function closeHelp(){ $('helpSheet').classList.add('hidden'); }
+function goHelp(){ $('helpSheet').classList.remove('hidden'); sheetOpened('helpSheet'); }
+function closeHelp(){ hideSheet('helpSheet'); }
 
 /* ================= SERVICES ================= */
 function renderServices(){
@@ -698,9 +698,9 @@ function openProfile(){
   $('pfName').textContent=u.name;
   const viaLabel={google:'Google'}[u.via]||u.via;
   $('pfVia').textContent=(lang==='te'?'లాగిన్: ':'Signed in with ')+viaLabel;
-  $('profileSheet').classList.remove('hidden');
+  $('profileSheet').classList.remove('hidden'); sheetOpened('profileSheet');
 }
-function closeProfile(){ $('profileSheet').classList.add('hidden'); }
+function closeProfile(){ hideSheet('profileSheet'); }
 function signOut(){
   localStorage.removeItem('gs_user'); closeProfile(); requireLogin();
 }
@@ -732,14 +732,14 @@ $('searchBox').addEventListener('blur', ()=> setTimeout(hideSugs, 180));
 
 /* ================= ADVANCED FILTERS ================= */
 const FILTERS={maxPrice:null,minRating:null,minExp:null,maxDist:null};
-function openFilters(){ $('filterSheet').classList.remove('hidden'); }
+function openFilters(){ $('filterSheet').classList.remove('hidden'); sheetOpened('filterSheet'); }
 function pickF(el){
   const k=el.dataset.k, v=el.dataset.v;
   if(FILTERS[k]===v){ FILTERS[k]=null; el.classList.remove('on'); }
   else{ FILTERS[k]=v; document.querySelectorAll(`#filterSheet .chip[data-k="${k}"]`).forEach(c=>c.classList.toggle('on',c===el)); }
 }
 function applyFilters(){
-  $('filterSheet').classList.add('hidden');
+  hideSheet('filterSheet');
   $('fDot').classList.toggle('hidden', !Object.values(FILTERS).some(v=>v!==null));
   renderWorkers();
 }
@@ -762,10 +762,11 @@ function loadLeaflet(){
 }
 function openLocSheet(){
   $('locSheet').classList.remove('hidden');
+  sheetOpened('locSheet');
   $('locErr').classList.add('hidden');
   loadLeaflet().then(()=>setTimeout(initMap,50));
 }
-function closeLocSheet(){ $('locSheet').classList.add('hidden'); $('locErr').classList.add('hidden'); }
+function closeLocSheet(){ hideSheet('locSheet'); $('locErr').classList.add('hidden'); }
 function initMap(){
   if(map) { map.invalidateSize(); return; }
   const center = userLoc ? [userLoc.lat,userLoc.lng] : [17.726,83.302];
@@ -849,6 +850,44 @@ function applyLoc(){
   if(!curService){ curService='all'; setTab('tabHome'); show('viewWorkers'); }
   renderWorkers();
 }
+
+/* ===== sheet manager: backdrop tap, swipe-down, Android back button ===== */
+let openSheetId = null;
+function sheetOpened(id){
+  openSheetId = id;
+  try{ history.pushState({gsSheet:id}, ''); }catch(e){}
+}
+function hideSheet(id){
+  $(id).classList.add('hidden');
+  if(openSheetId === id){ openSheetId = null; try{ history.back(); }catch(e){} }
+}
+window.addEventListener('popstate', ()=>{
+  if(openSheetId){ $(openSheetId).classList.add('hidden'); openSheetId = null; }
+});
+document.querySelectorAll('.sheetbg').forEach(bg=>{
+  bg.addEventListener('click', e=>{ if(e.target === bg) hideSheet(bg.id); });
+});
+document.querySelectorAll('.sheetbg .sheet').forEach(sh=>{
+  let sy=0, dy=0, dragging=false;
+  sh.addEventListener('touchstart', e=>{
+    if(sh.scrollTop > 2 || e.target.closest('#mapbox')){ dragging=false; return; }
+    sy = e.touches[0].clientY; dy = 0; dragging = true;
+    sh.style.transition = 'none';
+  }, {passive:true});
+  sh.addEventListener('touchmove', e=>{
+    if(!dragging) return;
+    dy = e.touches[0].clientY - sy;
+    if(dy > 0) sh.style.transform = 'translateY(' + dy + 'px)';
+  }, {passive:true});
+  sh.addEventListener('touchend', ()=>{
+    if(!dragging) return;
+    dragging = false;
+    sh.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1)';
+    if(dy > 90){ sh.style.transform=''; hideSheet(sh.closest('.sheetbg').id); }
+    else { sh.style.transform = 'translateY(0)'; setTimeout(()=>{ sh.style.transform=''; }, 260); }
+  });
+});
+
 /* Ask GPS on start and suggest nearby workers */
 function updateLocSub(){
   if(!userLoc) return;
@@ -915,9 +954,9 @@ function openInfo(i){
   ].map(r=>`<div class="inrow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
   $('inCall').href = `tel:+91${(w.phone||'9000000000').replace(/\s/g,'')}`;
   $('inCallTxt').textContent = lang==='te'?'ఇప్పుడే కాల్ చేయండి':'Call now';
-  $('infoSheet').classList.remove('hidden');
+  $('infoSheet').classList.remove('hidden'); sheetOpened('infoSheet');
 }
-function closeInfo(){ $('infoSheet').classList.add('hidden'); }
+function closeInfo(){ hideSheet('infoSheet'); }
 
 /* ================= VOICE ================= */
 const SAY = {
